@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Les morceaux à écouter dans la salle. Un projet qui s'en sert emporte le fichier.
+// Les morceaux à écouter dans la salle. Un projet les cite, sans emporter leurs fichiers.
 import { onMounted, onUnmounted, ref } from "vue";
 import { Pause, Play } from "@lucide/vue";
 import ConfirmButton from "@/components/common/ConfirmButton.vue";
@@ -94,7 +94,7 @@ onUnmounted(silence);
       </ul>
       <p v-else-if="loaded" class="text-sm text-muted-foreground">Aucun son pour l'instant.</p>
       <p class="text-xs text-muted-foreground">
-        Un projet garde sa propre copie des sons qu'il utilise : il s'écoute pareil sur un autre ordinateur, et les supprimer ici ne lui enlève rien.
+        Un projet retient quels sons il utilise, sans en garder de copie. Sur un autre ordinateur, il faut y ajouter les mêmes fichiers pour les écouter.
       </p>
     </div>
   </div>

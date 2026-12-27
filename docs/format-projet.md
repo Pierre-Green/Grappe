@@ -38,8 +38,9 @@ Un élément de `folders` :
 - `mesh.source` : l'empreinte du modèle d'origine, qui n'est pas embarqué.
 
 Un élément de `sounds` : `id`, l'empreinte du fichier WAV, AIFF, FLAC ou MP3 d'origine, puis
-`name`, `format`, `durationS`, `channels`, `sampleRateHz` et `sizeBytes`. Le fichier est
-rangé sans compression. `scene.sounds` donne ceux du projet, dans l'ordre ; un son qui n'y
+`name`, `format`, `durationS`, `channels`, `sampleRateHz` et `sizeBytes`. Le fichier
+n'est **pas** dans le projet : il reste dans la bibliothèque de l'ordinateur. Un projet d'avant
+l'emportait ; à l'ouverture il passe dans la bibliothèque. `scene.sounds` donne ceux du projet, dans l'ordre ; un son qui n'y
 est plus est retiré à l'enregistrement, même si la bibliothèque ne l'a pas.
 
 Chaque grappe et chaque enceinte posée porte `matrix`, ce qu'elle reçoit du programme en

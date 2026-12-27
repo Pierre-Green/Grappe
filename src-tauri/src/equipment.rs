@@ -3,7 +3,7 @@
 //!
 //! Les relevés réduits, les ballons, les modèles 3D allégés et les sons sont dans `project-files/`, nommés
 //! par leur empreinte. Les brouillons et la bibliothèque de sons les y laissent ; un fichier projet les
-//! emporte, et les y remet à l'ouverture. La bibliothèque n'est jamais modifiée.
+//! emporte, sauf les sons, et les y remet à l'ouverture.
 
 use crate::persistence;
 use crate::speaker_files;

@@ -1,7 +1,7 @@
 //! Les morceaux qu'on écoute dans la salle : WAV, AIFF, FLAC ou MP3, gardés tels quels.
 //!
-//! Un son est désigné par l'empreinte de son fichier : le même, importé deux fois ou reçu
-//! avec un projet, n'existe qu'une fois.
+//! Un son est désigné par l'empreinte de son fichier : le même, importé deux fois, n'existe
+//! qu'une fois. Un projet cite ses sons sans emporter leurs fichiers.
 
 use crate::equipment::{fingerprint, is_fingerprint};
 use serde::{Deserialize, Serialize};
@@ -13,7 +13,7 @@ use symphonia::core::formats::TrackType;
 use symphonia::core::io::MediaSourceStream;
 
 pub const EXTENSIONS: [&str; 5] = ["wav", "aif", "aiff", "flac", "mp3"];
-/// Chaque projet emporte ses sons : un enregistrement entier l'alourdirait trop.
+/// Un son se décode en entier dans la mémoire.
 pub const MAX_BYTES: u64 = 200 << 20;
 const MAX_DURATION_S: usize = 20 * 60;
 

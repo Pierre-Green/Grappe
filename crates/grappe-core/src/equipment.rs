@@ -40,7 +40,8 @@ pub struct Equipment {
     pub targets: Vec<TargetGroup>,
     /// Mesures et modèles 3D des enceintes qui en ont.
     pub folders: Vec<Folder>,
-    /// Les morceaux à écouter ; leur identifiant est l'empreinte de leur fichier.
+    /// Les morceaux à écouter ; leur identifiant est l'empreinte de leur fichier, qui reste
+    /// sur l'ordinateur.
     pub sounds: Vec<Sound>,
 }
 
@@ -190,7 +191,7 @@ impl Equipment {
         keep(&mut self.targets, &library.targets, |id| needs.target.as_deref() == Some(id));
         let bars: BTreeSet<String> = self.bumpers.iter().filter_map(|b| Some(b.bar(&self.bumper_bars)?.id.clone())).collect();
         keep(&mut self.bumper_bars, &library.bumper_bars, |id| bars.contains(id));
-        // Retiré à la main, donc vraiment : un son pèse lourd, et ne sert à aucun calcul.
+        // Retiré à la main, donc vraiment : un son ne sert à aucun calcul.
         self.sounds.retain(|s| needs.sounds.contains(&s.id));
         let Self { speakers, cabinets, folders, .. } = self;
         folders.retain(|f| {
@@ -281,12 +282,12 @@ impl Equipment {
         Ok(())
     }
 
-    /// Empreintes des fichiers que ce matériel désigne.
+    /// Empreintes des fichiers que le projet emporte avec ce matériel. Pas les morceaux : ils
+    /// pèsent lourd, et les envoyer serait les distribuer.
     pub fn files(&self) -> BTreeSet<&str> {
         self.folders
             .iter()
             .flat_map(|f| f.sets.values().chain(f.mesh.iter().filter_map(|m| m.light.as_ref())).chain(&f.balloons))
-            .chain(self.sounds.iter().map(|s| &s.id))
             .map(String::as_str)
             .collect()
     }

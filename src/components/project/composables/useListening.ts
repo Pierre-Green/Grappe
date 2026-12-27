@@ -21,6 +21,8 @@ export function useListening(project: Project, prediction: Prediction, visible: 
   const active = ref(false);
   const playing = ref(false);
   const error = ref<string | null>(null);
+  /** Le morceau choisi ne se lit pas, ou n'est pas sur cet ordinateur. */
+  const soundError = ref<string | null>(null);
   const limited = ref(false);
   /** Niveau de la place écoutée par rapport à la moyenne du public, dB. */
   const placeDb = ref<number | null>(null);
@@ -57,9 +59,9 @@ export function useListening(project: Project, prediction: Prediction, visible: 
     loading.value = true;
     try {
       await api.setPlayerSound(target, sound.value?.id ?? null);
-      if (player.value === target) error.value = null;
+      if (player.value === target) soundError.value = null;
     } catch (e) {
-      if (player.value === target) error.value = String(e);
+      if (player.value === target) soundError.value = String(e);
     } finally {
       loading.value = false;
     }
@@ -125,6 +127,7 @@ export function useListening(project: Project, prediction: Prediction, visible: 
     limited.value = false;
     placeDb.value = null;
     positionS.value = 0;
+    soundError.value = null;
   }
 
   /** Un son de la bibliothèque entre dans le projet dès qu'on s'en sert. */
@@ -140,9 +143,12 @@ export function useListening(project: Project, prediction: Prediction, visible: 
   async function add() {
     try {
       const { sounds, problems } = await api.importSounds();
+      const before = sound.value?.id;
       await library.fetchAll();
       sounds.forEach((s: Sound) => scene.value?.sounds.includes(s.id) || scene.value?.sounds.push(s.id));
       if (sounds.length > 0) choose(sounds[0].id);
+      // Celui qui manquait vient d'arriver : même identifiant, à relire.
+      if (sounds.some((s) => s.id === before) && sound.value?.id === before) void load();
       error.value = problems.join(" · ") || null;
     } catch (e) {
       error.value = String(e);
@@ -172,7 +178,7 @@ export function useListening(project: Project, prediction: Prediction, visible: 
     void status.then((off) => off());
   });
 
-  return { active, playing, loading, error, limited, placeDb, positionS, seek, player, settings, output, sound, own, others, flat, start, stop, toggle, choose, removeFromProject, add };
+  return { active, playing, loading, error: computed(() => soundError.value ?? error.value), limited, placeDb, positionS, seek, player, settings, output, sound, own, others, flat, start, stop, toggle, choose, removeFromProject, add };
 }
 
 export type ListeningMode = ReturnType<typeof useListening>;

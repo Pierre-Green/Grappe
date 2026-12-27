@@ -97,7 +97,7 @@ pub fn get_player_position(listener: State<Listener>, player: u32) -> Option<f64
 #[tauri::command(async)]
 pub fn set_player_sound(app: AppHandle, listener: State<Listener>, player: u32, id: Option<String>) -> Result<(), String> {
     let track = id.map(|id| {
-        let bytes = equipment::get(&app, &id)?.ok_or("le fichier de ce son manque : importe-le de nouveau")?;
+        let bytes = equipment::get(&app, &id)?.ok_or("ce morceau n'est pas sur cet ordinateur : ajoute son fichier pour l'écouter")?;
         let sound = decode(bytes)?;
         Ok::<_, String>(Arc::new(Track { sample_rate_hz: sound.sample_rate_hz, tracks: sound.tracks }))
     });

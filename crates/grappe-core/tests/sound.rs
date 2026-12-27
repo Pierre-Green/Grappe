@@ -1,4 +1,4 @@
-//! Un morceau se lit dans les quatre formats, et part avec le projet qui s'en sert.
+//! Un morceau se lit dans les quatre formats, et reste hors du projet qui s'en sert.
 
 use grappe_core::equipment::{Equipment, Needs};
 use grappe_core::project::{read, write};
@@ -72,7 +72,7 @@ fn scene() -> Scene {
 }
 
 #[test]
-fn a_project_takes_its_sounds_along_and_only_those() {
+fn a_project_names_its_sounds_without_taking_their_files() {
     let files = [wav(100, 1), wav(200, 1)];
     let sheets: Vec<Sound> = files.iter().map(|f| Sound::read("Morceau", "wav", f).unwrap()).collect();
     let library = Equipment { sounds: sheets.clone(), ..Default::default() };
@@ -85,16 +85,24 @@ fn a_project_takes_its_sounds_along_and_only_those() {
     assert_eq!(scene.equipment.sounds, sheets[..1]);
 
     let mut archive = Cursor::new(Vec::new());
-    write(&mut archive, &scene, |hash| Ok(files.iter().zip(&sheets).find(|(_, s)| s.id == hash).map(|(f, _)| f.clone()))).unwrap();
-    let mut kept = Vec::new();
-    let opened = read(archive, "p", |hash, bytes| {
-        kept.push((hash.to_string(), bytes.to_vec()));
-        Ok(())
-    });
-    assert_eq!(opened.unwrap(), scene);
-    assert_eq!(kept, [(sheets[0].id.clone(), files[0].clone())]);
+    write(&mut archive, &scene, |hash| panic!("{hash} ne part pas")).unwrap();
+    let opened = |archive: Cursor<Vec<u8>>| {
+        let mut kept = Vec::new();
+        let scene = read(archive, "p", |hash, bytes| {
+            kept.push((hash.to_string(), bytes.to_vec()));
+            Ok(())
+        });
+        (scene.unwrap(), kept)
+    };
+    assert_eq!(opened(archive.clone()), (scene.clone(), Vec::new()));
 
-    // Retiré, il ne pèse plus, même si la bibliothèque ne l'a pas.
+    // Un projet d'avant emportait le fichier : il se retrouve à l'ouverture.
+    let mut before = zip::ZipWriter::new_append(archive).unwrap();
+    before.start_file(format!("files/{}", sheets[0].id), zip::write::SimpleFileOptions::default()).unwrap();
+    std::io::Write::write_all(&mut before, &files[0]).unwrap();
+    assert_eq!(opened(before.finish().unwrap()), (scene.clone(), vec![(sheets[0].id.clone(), files[0].clone())]));
+
+    // Retiré, il n'est plus cité, même si la bibliothèque ne l'a pas.
     scene.sounds.clear();
     scene.equipment.prune(&Needs::of(&scene), &Equipment::default());
     assert!(scene.equipment.sounds.is_empty());

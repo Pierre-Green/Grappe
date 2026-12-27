@@ -3,7 +3,7 @@
 //!
 //! ```text
 //! project.json          la scène, ses grappes et les fiches de son matériel
-//! files/<empreinte>     relevés réduits, ballons, modèles 3D allégés et sons
+//! files/<empreinte>     relevés réduits, ballons et modèles 3D allégés
 //! ```
 
 use crate::scene::Scene;
@@ -78,7 +78,9 @@ pub fn read(
     let scene = parse(&entry(&mut archive, PROJECT, MAX_PROJECT_BYTES)?, name)?;
     // Seuls les fichiers que le projet désigne sont lus, par leur empreinte : aucun
     // nom de l'archive ne devient un chemin.
-    for hash in scene.files() {
+    // Les projets d'avant emportaient aussi leurs morceaux.
+    let sounds = scene.equipment.sounds.iter().map(|s| s.id.as_str());
+    for hash in scene.files().into_iter().chain(sounds) {
         let path = format!("files/{hash}");
         // Un projet a pu s'écrire alors qu'un fichier manquait déjà.
         if archive.index_for_name(&path).is_none() {
@@ -114,11 +116,10 @@ pub fn write(
     serde_json::to_writer_pretty(&mut archive, &written).map_err(|e| e.to_string())?;
     for hash in scene.files() {
         if let Some(bytes) = open(hash)? {
-            // Un projet s'enregistre à chaque modification : comprimer à chaque fois un son ou
-            // un `.grain`, déjà comprimés, coûterait cher pour presque rien.
-            let sound = scene.equipment.sounds.iter().any(|s| s.id == hash);
+            // Un projet s'enregistre à chaque modification : comprimer à chaque fois un
+            // `.grain`, déjà comprimé, coûterait cher pour presque rien.
             let balloons = scene.equipment.folders.iter().any(|f| f.balloons.as_deref() == Some(hash));
-            let options = if sound || balloons { packed.compression_method(CompressionMethod::Stored) } else { packed };
+            let options = if balloons { packed.compression_method(CompressionMethod::Stored) } else { packed };
             archive.start_file(format!("files/{hash}"), options).map_err(failed)?;
             archive.write_all(&bytes).map_err(io)?;
         }

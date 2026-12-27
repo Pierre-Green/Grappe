@@ -1,9 +1,11 @@
 //! Les projets rangés par l'utilisateur, dans des fichiers qu'il peut envoyer.
 
-use crate::{equipment, speaker_files};
+use super::library::announce;
+use crate::{equipment, persistence, speaker_files};
 use grappe_core::scene::Scene;
 use grappe_core::equipment::{Difference, Equipment, Needs};
 use grappe_core::project::{self, EXTENSION};
+use grappe_core::sound::Sound;
 use std::fs::File;
 use std::io::BufReader;
 use std::path::{Path, PathBuf};
@@ -71,14 +73,21 @@ pub fn save_project_file(app: AppHandle, path: PathBuf, mut scene: Scene) -> Res
 
 /// Lit un projet, et donne un ballon aux enceintes qui n'en ont pas : les projets d'avant les
 /// ballons se convertissent ici, et leur fichier au prochain enregistrement. La bibliothèque
-/// n'est pas touchée : ses fichiers vont avec ceux des autres projets.
+/// n'est pas touchée, sauf pour les morceaux d'un projet d'avant : elle les reçoit.
 #[tauri::command(async)]
 pub fn open_project_file(app: AppHandle, path: PathBuf) -> Result<Scene, String> {
     let name = name_of(&path);
     let open = || {
         let file = File::open(&path).map_err(|e| e.to_string())?;
-        let keep = |_: &str, bytes: &[u8]| equipment::put(&app, bytes).map(drop);
+        let mut found = Vec::new();
+        let keep = |hash: &str, bytes: &[u8]| {
+            found.push(hash.to_string());
+            equipment::put(&app, bytes).map(drop)
+        };
         let mut scene = project::read(BufReader::new(file), &name, keep)?;
+        if let Err(e) = keep_sounds(&app, &scene.equipment.sounds, &found) {
+            eprintln!("sons du projet « {name} » : {e}");
+        }
         // Un échec n'empêche pas d'ouvrir : la prédiction le dira.
         for e in equipment::give_balloons(&app, &mut scene.equipment) {
             eprintln!("projet « {name} » : {e}");
@@ -86,6 +95,15 @@ pub fn open_project_file(app: AppHandle, path: PathBuf) -> Result<Scene, String>
         Ok(scene)
     };
     open().map_err(|e: String| format!("« {name} » ne s'ouvre pas : {e}"))
+}
+
+/// Range dans la bibliothèque les morceaux dont le fichier était dans le projet : il ne les
+/// emportera plus au prochain enregistrement, et ils seraient perdus.
+fn keep_sounds(app: &AppHandle, sounds: &[Sound], found: &[String]) -> Result<(), String> {
+    let known = persistence::list::<Sound>(app)?;
+    let new: Vec<_> = sounds.iter().filter(|s| found.contains(&s.id) && !known.iter().any(|k| k.id == s.id)).collect();
+    new.iter().try_for_each(|s| persistence::save(app, *s))?;
+    if new.is_empty() { Ok(()) } else { announce(app) }
 }
 
 /// Ajoute au matériel ce que la scène utilise et qui y manque, pris dans `extra`

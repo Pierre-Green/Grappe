@@ -56,8 +56,8 @@ tests lisent ce fichier. Tout s'enregistre de soi-même dans un projet : dans so
 le dossier de l'application tant qu'il n'en a pas. Ctrl+Z et
 Ctrl+Y (⌘ sur Mac) annulent et rétablissent, tant qu'on reste sur la page.
 
-Un projet emporte tout son matériel : fiches, accroche, targets, mesures, modèles 3D et
-morceaux à écouter.
+Un projet emporte tout son matériel : fiches, accroche, targets, mesures et modèles 3D.
+Seuls les morceaux à écouter n'y sont pas : il retient lesquels, et chacun ajoute ses fichiers.
 Il s'ouvre et se calcule donc pareil partout, sans toucher à la bibliothèque. Si
 celle-ci a une autre version d'une pièce, l'application propose la mise à jour. Format
 décrit dans [docs/format-projet.md](docs/format-projet.md).
