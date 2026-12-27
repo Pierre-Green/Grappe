@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "id": "a-series-a10-horizontal",
+      "name": "A SERIES A10 Horizontal",
+      "file": "A SERIES A10 Horizontal.gll",
+      "bytes": 6298053,
+      "sha256": "928db2a916116fc03cd67b525d4c42ff85aacc2895332ccee6c00d385ff22c08"
+    },
+    {
+      "id": "a-series-a10-vertical",
+      "name": "A SERIES A10 Vertical",
+      "file": "A SERIES A10 Vertical.gll",
+      "bytes": 20663310,
+      "sha256": "ee53d3aa3d85a6af35b391df6bca8a29ea8f46705bca563fb239b3b619bd14a2"
+    },
+    {
+      "id": "a-series-a10i-horizontal",
+      "name": "A SERIES A10i Horizontal",
+      "file": "A SERIES A10i Horizontal.gll",
+      "bytes": 6298951,
+      "sha256": "6ab9ff9133034a0c60cbef5aad50462e0c262e12b212db16e51f6fe2fda94e2d"
+    },
+    {
+      "id": "a-series-a10i-vertical",
+      "name": "A SERIES A10i Vertical",
+      "file": "A SERIES A10i Vertical.gll",
+      "bytes": 20602873,
+      "sha256": "cd1bf985a4b52f40791de72ce490b1a1c321867e7ab62b1cd7aaf69d51b8518b"
+    },
+    {
+      "id": "a-series-a15-horizontal",
+      "name": "A SERIES A15 Horizontal",
+      "file": "A SERIES A15 Horizontal.gll",
+      "bytes": 6445437,
+      "sha256": "5651733247fedf04b5707416d1d83366f03a15772d07723ba4f2337ad50801d0"
+    },
+    {
+      "id": "a-series-a15-vertical",
+      "name": "A SERIES A15 Vertical",
+      "file": "A SERIES A15 Vertical.gll",
+      "bytes": 22524154,
+      "sha256": "c5ff7d6f7dd47d03890ed7df0a96ad1b740428b3bb75909a19e9b87716eb0ed5"
+    },
+    {
+      "id": "a-series-a15i-horizontal",
+      "name": "A SERIES A15i Horizontal",
+      "file": "A SERIES A15i Horizontal.gll",
+      "bytes": 6446290,
+      "sha256": "2b3eeb43d62d5c76fe1c3118219d5c5cfc0ed0d847d0161abb051377d7be51dc"
+    },
+    {
+      "id": "a-series-a15i-vertical",
+      "name": "A SERIES A15i Vertical",
+      "file": "A SERIES A15i Vertical.gll",
+      "bytes": 22582258,
+      "sha256": "1e875c95f2dead3ff7177a9f9f2830f0516b14102d8608538fb1a49ec6ac166c"
+    },
+    {
+      "id": "k-series-k1-sb",
+      "name": "K SERIES K1-SB",
+      "file": "K SERIES K1-SB.gll",
+      "bytes": 3497114,
+      "sha256": "5d76679a4f8cdce0c1fb0fb56ec3c3dba93ad6f742094794d5116414b79f9cec"
+    },
+    {
+      "id": "k-series-k1",
+      "name": "K SERIES K1",
+      "file": "K SERIES K1.gll",
+      "bytes": 7441845,
+      "sha256": "f7ffe17e28bddddad59083b3ee94c1760414514cecaa7430ec7675958137f302"
+    },
+    {
+      "id": "k-series-k2",
+      "name": "K SERIES K2",
+      "file": "K SERIES K2.gll",
+      "bytes": 7498326,
+      "sha256": "1d8b2bc27f9e5b5ae9ade7e47db251b3fba9e2ea33ee6469bc9ca66ec434b40f"
+    },
+    {
+      "id": "k-series-k3",
+      "name": "K SERIES K3",
+      "file": "K SERIES K3.gll",
+      "bytes": 14211889,
+      "sha256": "0eb267783e2f81b60f0432e2602486157fc1d2846f5c42f9cfae4eb4a05daef1"
+    },
+    {
+      "id": "k-series-k3i",
+      "name": "K SERIES K3i",
+      "file": "K SERIES K3i.gll",
+      "bytes": 6038182,
+      "sha256": "55e9535bb7deb0cdb8694255f63ea5bda01c857f9635ea0d6160eb0012831da2"
+    },
+    {
+      "id": "k-series-kara-ii",
+      "name": "K SERIES KARA II",
+      "file": "K SERIES KARA II.gll",
+      "bytes": 9116101,
+      "sha256": "a80cb48071fc86473466ee7200bb398ad4bee26280d7fb97f90288b916d49763"
+    },
+    {
+      "id": "k-series-kara-iii",
+      "name": "K SERIES KARA IIi",
+      "file": "K SERIES KARA IIi.gll",
+      "bytes": 8095128,
+      "sha256": "cd4c1e00ebebd767943ee6c29446ad33fdaa3a1936627ace78b8e4af8e462ed6"
+    },
+    {
+      "id": "k-series-kiva-ii",
+      "name": "K SERIES KIVA II",
+      "file": "K SERIES KIVA II.gll",
+      "bytes": 5116209,
+      "sha256": "f2955cf0bdbb990a8e0f45e92aa9c36ee40ca4e5a236d9b81c95ecc545a2ebd5"
+    },
+    {
+      "id": "l-series-l1",
+      "name": "L SERIES L1",
+      "file": "L SERIES L1.gll",
+      "bytes": 47369994,
+      "sha256": "10e688f949e4a3cc1b219e8c269c992fb501a30700dda81bcb03473f73aad9ef"
+    },
+    {
+      "id": "l-series-l2",
+      "name": "L SERIES L2",
+      "file": "L SERIES L2.gll",
+      "bytes": 17562486,
+      "sha256": "776c62a29162a4b2a0b1a429f301fe19da61304f944b4344cae8e1f5ff6b37b1"
+    },
+    {
+      "id": "s-series-soka",
+      "name": "S SERIES SOKA",
+      "file": "S SERIES SOKA.gll",
+      "bytes": 2400765,
+      "sha256": "506290f317b37829cc08169ee0164660d18752c8ae6e83e14b18297e85b92e80"
+    },
+    {
+      "id": "s-series-syva",
+      "name": "S SERIES SYVA",
+      "file": "S SERIES SYVA.gll",
+      "bytes": 8769536,
+      "sha256": "2ff7a71a9981bb7d7b75154ba8f802bea4dab3131f0de4c527f54bfb199af3b7"
+    },
+    {
+      "id": "sub-series-cs1",
+      "name": "SUB SERIES CS1",
+      "file": "SUB SERIES CS1.gll",
+      "bytes": 11151977,
+      "sha256": "775e92599c95bcffee0b40f4e926de775e2037649aeaf7fe4e411fa2e0be53a1"
+    },
+    {
+      "id": "sub-series-ks21",
+      "name": "SUB SERIES KS21",
+      "file": "SUB SERIES KS21.gll",
+      "bytes": 16656858,
+      "sha256": "b8cb2099ddcedaa6272cdeb6cdf181f915856a5021bc33821f206734050a0a1e"
+    },
+    {
+      "id": "sub-series-ks21i",
+      "name": "SUB SERIES KS21i",
+      "file": "SUB SERIES KS21i.gll",
+      "bytes": 16656645,
+      "sha256": "cb39ece8abd91e1a5c9795a8e85eff38b862dd89b1205bf295f337f3041f8809"
+    },
+    {
+      "id": "sub-series-ks28",
+      "name": "SUB SERIES KS28",
+      "file": "SUB SERIES KS28.gll",
+      "bytes": 12895680,
+      "sha256": "2f19e80c0569e754f49301bce6d2033fe6fb984f70c7bdc674412d7bd0613010"
+    },
+    {
+      "id": "sub-series-sb10i",
+      "name": "SUB SERIES SB10i",
+      "file": "SUB SERIES SB10i.gll",
+      "bytes": 2458855,
+      "sha256": "a1c3706d98eff82c3b62cc4fe1accfa5c5fa54736425da3858e217beca3ab8d7"
+    },
+    {
+      "id": "sub-series-sb15m",
+      "name": "SUB SERIES SB15m",
+      "file": "SUB SERIES SB15m.gll",
+      "bytes": 4071838,
+      "sha256": "629657e5055c7147880410e8bddd32ea2810297e6d6680b940adae9262f0fb1f"
+    },
+    {
+      "id": "sub-series-sb18-iii",
+      "name": "SUB SERIES SB18 IIi",
+      "file": "SUB SERIES SB18 IIi.gll",
+      "bytes": 8619725,
+      "sha256": "43d9bf704755b29029f97ddd96959af8ef1f335860dec45f0b1df1ce130d7aa0"
+    },
+    {
+      "id": "sub-series-sb18",
+      "name": "SUB SERIES SB18",
+      "file": "SUB SERIES SB18.gll",
+      "bytes": 8619677,
+      "sha256": "afb10051fedd78d508f2e3e8ea27852c8e1de11c605814163c427869c6a2e7ec"
+    },
+    {
+      "id": "sub-series-sb6i",
+      "name": "SUB SERIES SB6i",
+      "file": "SUB SERIES SB6i.gll",
+      "bytes": 2240667,
+      "sha256": "b2df25bc5e5c913da82cb456a3346b04d1157942ab615127e36c180de1a28ebe"
+    },
+    {
+      "id": "x-series-5xt",
+      "name": "X SERIES 5XT",
+      "file": "X SERIES 5XT.gll",
+      "bytes": 1469370,
+      "sha256": "4767bf7d2c3333e4157bc2be301cf517e1b499e03fdec0acee0131346900eb3f"
+    },
+    {
+      "id": "x-series-x12",
+      "name": "X SERIES X12",
+      "file": "X SERIES X12.gll",
+      "bytes": 1601166,
+      "sha256": "d9cd3435a024ab601d3b263c246bcf07ab5198b3c150069294b022ecd9036e57"
+    },
+    {
+      "id": "x-series-x15-hiq",
+      "name": "X SERIES X15 HiQ",
+      "file": "X SERIES X15 HiQ.gll",
+      "bytes": 1607032,
+      "sha256": "9d7f068c9ecc84667293b9d362fd5bd3449ccdd3ec6e656e3df09fd2ebaee60a"
+    },
+    {
+      "id": "x-series-x4i",
+      "name": "X SERIES X4i",
+      "file": "X SERIES X4i.gll",
+      "bytes": 1512769,
+      "sha256": "8cb46a80d62511d23017755b9790f40af7cde41fb0d5f07fe89ec54b9e1ec919"
+    },
+    {
+      "id": "x-series-x6i",
+      "name": "X SERIES X6i",
+      "file": "X SERIES X6i.gll",
+      "bytes": 1620925,
+      "sha256": "0308d15b50862f6500f5ed5d11208b7528974ce5c2942d37600235d58a161fa7"
+    },
+    {
+      "id": "x-series-x8",
+      "name": "X SERIES X8",
+      "file": "X SERIES X8.gll",
+      "bytes": 1603688,
+      "sha256": "569fe55ae76df07607404d93a02fdec6b1fe0c81abeede6a40954423635cbde3"
+    },
+    {
+      "id": "x-series-x8i",
+      "name": "X SERIES X8i",
+      "file": "X SERIES X8i.gll",
+      "bytes": 1595000,
+      "sha256": "be36c36c5d19d569c47cdf906ccffbd79d0d47c8aa5f623d240d34de06ea2d86"
+    }
+  ]
+}

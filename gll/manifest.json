@@ -1,4 +1,25 @@
 {
   "format": 1,
-  "brands": []
+  "brands": [
+    {
+      "id": "adamson",
+      "name": "Adamson",
+      "version": "17"
+    },
+    {
+      "id": "d-b-audiotechnik",
+      "name": "d&b audiotechnik",
+      "version": "4.4"
+    },
+    {
+      "id": "l-acoustics",
+      "name": "L-Acoustics",
+      "version": "17"
+    },
+    {
+      "id": "meyer-sound",
+      "name": "Meyer Sound",
+      "version": "2025.10"
+    }
+  ]
 }

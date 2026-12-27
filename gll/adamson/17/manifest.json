@@ -1,0 +1,278 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "id": "adamson-m12a-v12-65hx65v",
+      "name": "ADAMSON M12A V12_65Hx65V",
+      "file": "ADAMSON M12A V12_65Hx65V.gll",
+      "bytes": 2043260,
+      "sha256": "10cc8335bfcc756b10d5f685e272abcb406126f97364114951e68fcef5c696ef"
+    },
+    {
+      "id": "adamson-m15a-v12-50hx50v",
+      "name": "ADAMSON M15A V12_50Hx50V",
+      "file": "ADAMSON M15A V12_50Hx50V.gll",
+      "bytes": 2046505,
+      "sha256": "d7ffb850160ace7ecb399de45768801043bb3ecfd5d6975ea1105b1665c3591a"
+    },
+    {
+      "id": "adamson-m15p-v12-50hx50v",
+      "name": "ADAMSON M15P V12_50Hx50V",
+      "file": "ADAMSON M15P V12_50Hx50V.gll",
+      "bytes": 2046523,
+      "sha256": "cfee539f550937030e9dee3ef8526a32fce2fca102d2b0e1fa530a2436781bff"
+    },
+    {
+      "id": "adamson-m215-v12-50hx50v",
+      "name": "ADAMSON M215 V12_50Hx50V",
+      "file": "ADAMSON M215 V12_50Hx50V.gll",
+      "bytes": 2037469,
+      "sha256": "d9f977fb5c92b1d575e3198ee529a8436b0d807a889501a119d3e10c75e8b3b5"
+    },
+    {
+      "id": "adamson-metrix-hi-res",
+      "name": "ADAMSON Metrix Hi Res 16_01_2015",
+      "file": "ADAMSON Metrix Hi Res 16_01_2015.gll",
+      "bytes": 9644860,
+      "sha256": "28941dcd49cb34017341d6c730c81d1794aea837f87fe272b012ed51b814b616"
+    },
+    {
+      "id": "adamson-p12a-v12-40hx60v",
+      "name": "ADAMSON P12A V12_40Hx60V",
+      "file": "ADAMSON P12A V12_40Hx60V.gll",
+      "bytes": 2087681,
+      "sha256": "e92741eee04cb8003254ba1f4f768c56685f245aa295ac8c792c4d1bdc28b234"
+    },
+    {
+      "id": "adamson-p12a-v12-60hx40v",
+      "name": "ADAMSON P12A V12_60Hx40V",
+      "file": "ADAMSON P12A V12_60Hx40V.gll",
+      "bytes": 2087681,
+      "sha256": "87b320d41f0206910e040f5ce92cb3a6bf653964a57b42cb3f02c674d7f619c1"
+    },
+    {
+      "id": "adamson-p12p-v12-40hx60v",
+      "name": "ADAMSON P12P V12_40Hx60V",
+      "file": "ADAMSON P12P V12_40Hx60V.gll",
+      "bytes": 2087693,
+      "sha256": "dfe928d7385ed0728c6c8869c3e879881fcfe3e6c28bffd49b12f6e43c2016e8"
+    },
+    {
+      "id": "adamson-p12p-v12-60hx40v",
+      "name": "ADAMSON P12P V12_60Hx40V",
+      "file": "ADAMSON P12P V12_60Hx40V.gll",
+      "bytes": 2087693,
+      "sha256": "a793bd9cfa1b8565a7e72a683ec430caf645af422bb0cb6bc44eae7a898ac1db"
+    },
+    {
+      "id": "adamson-p12p-v12-60hx90v",
+      "name": "ADAMSON P12P V12_60Hx90V",
+      "file": "ADAMSON P12P V12_60Hx90V.gll",
+      "bytes": 1655979,
+      "sha256": "ba8a85589db54e319c458cf43ca6df5600f09f2092f1fa3ed41ebc19806b1a8c"
+    },
+    {
+      "id": "adamson-p12p-v12-90hx60v",
+      "name": "ADAMSON P12P V12_90Hx60V",
+      "file": "ADAMSON P12P V12_90Hx60V.gll",
+      "bytes": 1654317,
+      "sha256": "e372b2d354a1e5df85b9e1eea12917d1b2a8f7e620918b8237002f20a2a63ae3"
+    },
+    {
+      "id": "adamson-p15a-v12-40hx60v",
+      "name": "ADAMSON P15A V12_40Hx60V",
+      "file": "ADAMSON P15A V12_40Hx60V.gll",
+      "bytes": 2152743,
+      "sha256": "f809b40b501dcd7f59d8eb040b2d8831f543342c97bf6004386d3181e51a4191"
+    },
+    {
+      "id": "adamson-p15a-v12-60hx40v",
+      "name": "ADAMSON P15A V12_60Hx40V",
+      "file": "ADAMSON P15A V12_60Hx40V.gll",
+      "bytes": 2152743,
+      "sha256": "39efe9cbdf7735ac99e36247b2222f81eb5639cd091d39a205da83ac117f69e5"
+    },
+    {
+      "id": "adamson-p15p-v12-40hx60v",
+      "name": "ADAMSON P15P V12_40Hx60V",
+      "file": "ADAMSON P15P V12_40Hx60V.gll",
+      "bytes": 2152755,
+      "sha256": "640725314fec85c4ebbb2481d7de0bbd15d54e66a86a6dcb0c18d7611b283ded"
+    },
+    {
+      "id": "adamson-p15p-v12-60hx40v",
+      "name": "ADAMSON P15P V12_60Hx40V",
+      "file": "ADAMSON P15P V12_60Hx40V.gll",
+      "bytes": 2152755,
+      "sha256": "89684d1daa534b1559df7914658c7378346889b791e4e6b1ffc0a65f03668b3d"
+    },
+    {
+      "id": "adamson-p8p-v12-60hx90v",
+      "name": "ADAMSON P8P V12_60Hx90V",
+      "file": "ADAMSON P8P V12_60Hx90V.gll",
+      "bytes": 2134195,
+      "sha256": "7a6978c2d4b83470dfa0c6a74364383ca36c3f81d64a47463adc6ca2e0127571"
+    },
+    {
+      "id": "adamson-p8p-v12-90hx60v",
+      "name": "ADAMSON P8P V12_90Hx60V",
+      "file": "ADAMSON P8P V12_90Hx60V.gll",
+      "bytes": 2134195,
+      "sha256": "0c06c33638e250ec4f1e467a0f429474e4f4d87752488e4bdb69528a6fef16f0"
+    },
+    {
+      "id": "adamson-pc10-v12-70hx70v",
+      "name": "ADAMSON PC10 V12_70Hx70V",
+      "file": "ADAMSON PC10 V12_70Hx70V.gll",
+      "bytes": 2139799,
+      "sha256": "06895f7ac31397d80b083ed871cbe86036e23f7ddcfaa5bbb989e6a623c3327a"
+    },
+    {
+      "id": "adamson-pc12-v12-60hx40v",
+      "name": "ADAMSON PC12 V12_60Hx40V",
+      "file": "ADAMSON PC12 V12_60Hx40V.gll",
+      "bytes": 2140624,
+      "sha256": "a9f3c94bb7ff4b1506e25684e6a00fe02e2c81ba349639e137a2fcfcd7c12ab2"
+    },
+    {
+      "id": "adamson-pc5-v12-70hx70v",
+      "name": "ADAMSON PC5 V12_70Hx70V",
+      "file": "ADAMSON PC5 V12_70Hx70V.gll",
+      "bytes": 2166925,
+      "sha256": "047ff4f1428fea2461325c77fd8ca49e78d04314a401233b71de7e8704ca655a"
+    },
+    {
+      "id": "adamson-pc6-v12-70hx70v",
+      "name": "ADAMSON PC6 V12_70Hx70V",
+      "file": "ADAMSON PC6 V12_70Hx70V.gll",
+      "bytes": 2177428,
+      "sha256": "73ab57e9beeb86596cc0a86294fbe38180d90cb6b0196f9686a636792f0017b4"
+    },
+    {
+      "id": "adamson-pc8-beta-v1-100hx100v",
+      "name": "ADAMSON PC8 BETA V1_100Hx100V",
+      "file": "ADAMSON PC8 BETA V1_100Hx100V.gll",
+      "bytes": 2136492,
+      "sha256": "ee30f2d4f72d7fa6a8f2d0f6c0a4c2653c3d4c9bacb1063692e0170c77319a3a"
+    },
+    {
+      "id": "adamson-spektrix-hi-res-w-strap",
+      "name": "ADAMSON SpekTrix Hi Res w strap 16_01_2015",
+      "file": "ADAMSON SpekTrix Hi Res w strap 16_01_2015.gll",
+      "bytes": 9121279,
+      "sha256": "d08811fa445d6e7dcdefb572a4f10b17df8bfc72ca4eecddb0e3f0c0c17d35ba"
+    },
+    {
+      "id": "adamson-y-axis-hi-res-including-extended-angles-and-spk-strap",
+      "name": "ADAMSON Y-AXIS Hi Res including extended angles and SPK strap 30_03_2015",
+      "file": "ADAMSON Y-AXIS Hi Res including extended angles and SPK strap 30_03_2015.gll",
+      "bytes": 18815834,
+      "sha256": "8733e13635df6cd85ba919faef4a9e74d2047e3687c0bde2ac271a4735c46870"
+    },
+    {
+      "id": "cs10",
+      "name": "CS10 V5.0",
+      "file": "CS10 V5.0.gll",
+      "bytes": 10428763,
+      "sha256": "0b8716daac3ecac106630ee3e51b79e6237da1c36b827dc55499e7a12f3bc6ca"
+    },
+    {
+      "id": "cs10p",
+      "name": "CS10p V5.1",
+      "file": "CS10p V5.1.gll",
+      "bytes": 4752191,
+      "sha256": "d557876832953049056b9aabd82d7ad96237d825133d1598a28e73914750ba29"
+    },
+    {
+      "id": "cs7",
+      "name": "CS7 V5.0",
+      "file": "CS7 V5.0.gll",
+      "bytes": 657792,
+      "sha256": "e182c110335476a07fd4487599a354f79c9601d004a973bf0e931f2221cdbb11"
+    },
+    {
+      "id": "cs7p",
+      "name": "CS7p V5.1",
+      "file": "CS7p V5.1.gll",
+      "bytes": 2503729,
+      "sha256": "bd708fba920866119cbe96a7b0420d9335ec855ad81d5b24b757dba56992a88b"
+    },
+    {
+      "id": "e-series",
+      "name": "E-Series V5.0",
+      "file": "E-Series V5.0.gll",
+      "bytes": 20273159,
+      "sha256": "89a44b66fa3b44469d3cb9fc34f50137ae313fe6bccdebf5edcc786a24844145"
+    },
+    {
+      "id": "is10",
+      "name": "IS10 V5.0",
+      "file": "IS10 V5.0.gll",
+      "bytes": 10409619,
+      "sha256": "7ce28f94a4132d9d790d9eca3695998d90689f62ab3ed748a82db7565227d165"
+    },
+    {
+      "id": "is10p",
+      "name": "IS10p V5.1",
+      "file": "IS10p V5.1.gll",
+      "bytes": 4734068,
+      "sha256": "a0d2f5ff21c18ec2aa627e373b408d61a9792bb62b798f3120e9327f66a86067"
+    },
+    {
+      "id": "is5c",
+      "name": "IS5c V5.4",
+      "file": "IS5c V5.4.gll",
+      "bytes": 487150,
+      "sha256": "1032c98a0253e14854353240ec565acedc60736f1739e9c4f42a388945602a79"
+    },
+    {
+      "id": "is7",
+      "name": "IS7 V5.0",
+      "file": "IS7 V5.0.gll",
+      "bytes": 10124768,
+      "sha256": "2e9586ef6ff04e7a53440563112afcf495cbee613b6a817782b6cd7851abcdab"
+    },
+    {
+      "id": "is7c",
+      "name": "IS7c V5.5",
+      "file": "IS7c V5.5.gll",
+      "bytes": 454110,
+      "sha256": "4b93779e9329a58b1d7c490626c3e43390916e07a543608c19fcd19f98a67ef4"
+    },
+    {
+      "id": "is7p",
+      "name": "IS7p V5.1",
+      "file": "IS7p V5.1.gll",
+      "bytes": 3762766,
+      "sha256": "95605b68698873c5d5a337ded84d39ecc80889439f9f619ed0a52a2b38459a59"
+    },
+    {
+      "id": "s10",
+      "name": "S10 V5.0",
+      "file": "S10 V5.0.gll",
+      "bytes": 10409973,
+      "sha256": "d5dbee6d89c75e75497784f6510a99ccae4e09d300684146ff9df226e0db0b90"
+    },
+    {
+      "id": "s10p",
+      "name": "S10p V5.1",
+      "file": "S10p V5.1.gll",
+      "bytes": 4749332,
+      "sha256": "e7b2c06d3ee41d7333a34d1b86d91be54b0b74bcc45e515edbe55f984b3e07ba"
+    },
+    {
+      "id": "s7",
+      "name": "S7 V5.0",
+      "file": "S7 V5.0.gll",
+      "bytes": 639946,
+      "sha256": "7427014bf6dc1ef3fd71aae06c6d237049254f9e82d732b27e03c6a45f795228"
+    },
+    {
+      "id": "s7p",
+      "name": "S7p V5.1",
+      "file": "S7p V5.1.gll",
+      "bytes": 3777488,
+      "sha256": "f180a4414d6dc4c33de5276a271cf882b60370f2d6b8e2fc9815bbe763bbe291"
+    }
+  ]
+}

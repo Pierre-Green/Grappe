@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "id": "a-series-la",
+      "name": "A-Series LA",
+      "file": "A-Series LA.gll",
+      "bytes": 16612018,
+      "sha256": "8e305c36e3d46ed970233d0812bc6f0910d65d48a861d15b7ea032dbfe63b682"
+    },
+    {
+      "id": "a-series-ps",
+      "name": "A-Series PS",
+      "file": "A-Series PS.gll",
+      "bytes": 9605805,
+      "sha256": "23ff014305a0a90cc532989331315d1b2bada71c37e2819748e1f411ed79cd9d"
+    },
+    {
+      "id": "ccl-la",
+      "name": "CCL LA",
+      "file": "CCL LA.gll",
+      "bytes": 20626147,
+      "sha256": "2230a532d7ec9f9f38047d0c50c3722fdfd83017b4a5e1a1ea4af0adedae58eb"
+    },
+    {
+      "id": "ccli-la",
+      "name": "CCLi LA",
+      "file": "CCLi LA.gll",
+      "bytes": 10238598,
+      "sha256": "61d75a127a0ee6655082a0443d48a9d91c0dd1fc0386c360783a25468363356c"
+    },
+    {
+      "id": "e-series-ps",
+      "name": "E-Series PS",
+      "file": "E-Series PS.gll",
+      "bytes": 16827746,
+      "sha256": "b1a9ffa635de55cfcbad9e340f2f7804e0bd7569d4a07d12cda993c4bff11cd6"
+    },
+    {
+      "id": "gsl-la",
+      "name": "GSL LA",
+      "file": "GSL LA.gll",
+      "bytes": 13622282,
+      "sha256": "362fcdd4f0f2f6f1497da531258cc443a56fa80a93f6bfabd5cd4357c0bf1d91"
+    },
+    {
+      "id": "j-series-la",
+      "name": "J-Series LA",
+      "file": "J-Series LA.gll",
+      "bytes": 21007837,
+      "sha256": "9c23eb5424f3ffd25df1247e02cf4dbacf067c405878fb2b9baa967dd07dcba6"
+    },
+    {
+      "id": "ksl-la",
+      "name": "KSL LA",
+      "file": "KSL LA.gll",
+      "bytes": 33048479,
+      "sha256": "94dbfb55fa2cdcfbe16489c7c784a5df4e0c0fcd4c490484a69e9cab906b6681"
+    },
+    {
+      "id": "ksli-la",
+      "name": "KSLi LA",
+      "file": "KSLi LA.gll",
+      "bytes": 27273677,
+      "sha256": "8349a329d6beb85d16a21b35e7691eb379a36341bacd54d862c597fbb6235686"
+    },
+    {
+      "id": "m4",
+      "name": "M4",
+      "file": "M4.gll",
+      "bytes": 634875,
+      "sha256": "23e72635cf764efc63c4447e7bea8adad4dfdb9f5ca85680caeda9c242210725"
+    },
+    {
+      "id": "m6",
+      "name": "M6",
+      "file": "M6.gll",
+      "bytes": 641061,
+      "sha256": "d666f91d38bf48ca265d6f349aef6fb8a4851d8beec79197cac3bb3870c3e0ab"
+    },
+    {
+      "id": "max2",
+      "name": "MAX2",
+      "file": "MAX2.gll",
+      "bytes": 1243175,
+      "sha256": "13beca129712a5b2411cc14b458077e9df14f13708c384a43eb8b5a7f3ec8e75"
+    },
+    {
+      "id": "q-series-ps",
+      "name": "Q-Series PS",
+      "file": "Q-Series PS.gll",
+      "bytes": 2782203,
+      "sha256": "4d173ca96f522e9749519ecfeb3c1f3f7512d944e75b64db604ad1d0602d937f"
+    },
+    {
+      "id": "sl-sub",
+      "name": "SL-SUB",
+      "file": "SL-SUB.gll",
+      "bytes": 1328949,
+      "sha256": "805b42c1851c7eb018b53be1f9fad86ef915a8bc38627c2193ebd2c0e549f453"
+    },
+    {
+      "id": "t-series-la",
+      "name": "T-Series LA",
+      "file": "T-Series LA.gll",
+      "bytes": 6723285,
+      "sha256": "787ce7a86a6221ef8ebfbcec9aeb673cf8100869a43ff57d0f283fdbfae691c3"
+    },
+    {
+      "id": "t-series-ps",
+      "name": "T-Series PS",
+      "file": "T-Series PS.gll",
+      "bytes": 1540019,
+      "sha256": "6d649a4634b6b37a6788b5996d69c27a6a115c78ef3dcb48c27cb24efb5941d6"
+    },
+    {
+      "id": "u-series-ps",
+      "name": "U-Series PS",
+      "file": "U-Series PS.gll",
+      "bytes": 19734307,
+      "sha256": "73a87d466eec6c6804f5eac411ec96047254d213a6524453691619bfaa5aae39"
+    },
+    {
+      "id": "v-series-la",
+      "name": "V-Series LA",
+      "file": "V-Series LA.gll",
+      "bytes": 12849391,
+      "sha256": "3dc6d033400a6d5a6f6a3a7bd1f47eda4244b3705e9485aca26cb635a31232d6"
+    },
+    {
+      "id": "v-series-ps",
+      "name": "V-Series PS",
+      "file": "V-Series PS.gll",
+      "bytes": 2627748,
+      "sha256": "96f05a51fbea80b6e3559d447e725311d588987b08e5247afc2dac495272beed"
+    },
+    {
+      "id": "xa-series-la",
+      "name": "xA-Series LA",
+      "file": "xA-Series LA.gll",
+      "bytes": 12661069,
+      "sha256": "a71c1797cf07b340e4d208493e76afee6e884cac2bedc3c02bce2a3e45f95534"
+    },
+    {
+      "id": "xa-series-ps",
+      "name": "xA-Series PS",
+      "file": "xA-Series PS.gll",
+      "bytes": 4291544,
+      "sha256": "1844c8b2108f862d01089c65cde46edd24215c193100f9c9280a17d341b9f3c3"
+    },
+    {
+      "id": "xc-series",
+      "name": "xC-Series",
+      "file": "xC-Series.gll",
+      "bytes": 16473628,
+      "sha256": "853c85044457ea1ca1116785ec3d76b88c74e786e72cd6e7d8df4a8c9ac51127"
+    },
+    {
+      "id": "xs-series-ps",
+      "name": "xS-Series PS",
+      "file": "xS-Series PS.gll",
+      "bytes": 45470378,
+      "sha256": "79644b837751e59082a2e6878016d2f573a9e245bfe49dae86e1c968fcad6b34"
+    },
+    {
+      "id": "xsl-la",
+      "name": "XSL LA",
+      "file": "XSL LA.gll",
+      "bytes": 28782785,
+      "sha256": "993eab245f2d1ad16733e5517bcb8308def595f70205d26051d5ec1278b1e3db"
+    },
+    {
+      "id": "xsli-la",
+      "name": "XSLi LA",
+      "file": "XSLi LA.gll",
+      "bytes": 20896794,
+      "sha256": "b4de4270957cfa784abaa88deb59a523d983ffb4bd3c2c7a5cd24985ff370fe1"
+    },
+    {
+      "id": "y-series-la",
+      "name": "Y-Series LA",
+      "file": "Y-Series LA.gll",
+      "bytes": 10755810,
+      "sha256": "23c5fdb1a5f1f0e94a651542ddaf8eec27cba6b3826ed4b2f235b445fbeddbef"
+    },
+    {
+      "id": "y-series-ps",
+      "name": "Y-Series PS",
+      "file": "Y-Series PS.gll",
+      "bytes": 3642449,
+      "sha256": "4aebd475ba34ca28ed03007883d60499393d57c604ba6a6994300e7d6f184b20"
+    }
+  ]
+}
