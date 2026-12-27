@@ -39,3 +39,20 @@ Une ligne par point et par fréquence : niveau (dB re 20 µPa), phase (degrés),
   dimensions de la source sont inconnues.
 
 À côté du CSV, `resultat.report.json` garde l'empreinte des `.grain` et tous les avertissements.
+
+## Limites mesurées
+
+- **La grille du ballon compte plus que le calcul.** Trois voies à 5° : 0,3 dB d'écart à 8 kHz, 2,9 dB
+  à 16 kHz. À 10° : 4 dB à 8 kHz. Un avertissement prévient dès 8 et 4 kHz.
+- **Une source haute n'a pas un ballon valable partout.** Ruban de 464 mm relevé à 8 m, à 10 kHz :
+  9,5 dB d'erreur à 3 m, 3,6 dB à 50 m. `far_field` prévient tard : à 50 m l'erreur atteint déjà
+  0,6 dB vers 4 kHz, pour une limite annoncée à 6,4 kHz.
+- **La directivité n'est pas transposée en température.** Relevé à 20 °C, salle à 12 °C : 0,006 dB et
+  0,45° à 800 Hz.
+- Aucune comparaison à une mesure réelle : tout est vérifié contre des solutions exactes.
+
+Le détail par tiers d'octave se recalcule :
+
+```sh
+cargo run --release -p grappe-acoustics --example errors
+```

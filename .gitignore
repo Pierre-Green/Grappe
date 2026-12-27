@@ -30,3 +30,8 @@ target/
 
 # Fabriqué par la commande de docs/commande-predict.md
 /docs/exemples/*.grain
+
+__pycache__/
+
+# Export d'audit, régénéré par le test dump_audit_export_file
+/docs/audit/sa303-audit-28-*.json

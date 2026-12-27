@@ -61,7 +61,7 @@ restent à étudier une par une.
 
 ### Réserves sur le calcul
 
-Elles viennent de `docs/cadrage/phase-0.md` et du rapport de septembre. La relecture les retrouve
+Elles viennent du [rapport de septembre](validation-2026-09/rapport-validation.md). La relecture les retrouve
 dans le code, sans les corriger : elles changent les résultats.
 
 | Réserve | Effet |
@@ -81,6 +81,13 @@ S'y ajoutent, vus pendant la relecture :
 - Une surcharge au levage n'entre pas dans le taux de travail affiché.
 - L'import GLL ignore le centre de gravité (mis au centre) et le jeu entre boîtes à charnière avant.
 - Un résultat non numérique ferait planter le choix des cas défavorables (`worst_cases_selector.rs:66`).
+
+### Données de la SA303 encore inconnues
+
+- La masse de 83,695 kg comprend-elle les barres arrière ?
+- Charge admissible des interfaces, diamètre des perçages, limite d'élasticité des goupilles et des flancs.
+- Positions des haut-parleurs, et si les deux 12 pouces partagent le même volume.
+- Un angle par variante est un conseil, pas une interdiction. Aucun nombre maximal de boîtes.
 
 ## Application : tout est corrigé
 
