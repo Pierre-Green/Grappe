@@ -1,0 +1,16 @@
+#!/bin/sh
+# Un commit dit s'il apporte une nouveauté (`feat`), une correction (`fix`) ou autre chose : le
+# numéro de version et le changelog en viennent. Lancé par git, et par la CI.
+title=$(head -n 1 "$1")
+types='feat|fix|perf|refactor|docs|test|build|ci|chore|revert'
+if printf '%s\n' "$title" | grep -Eq "^($types)(\([^)]+\))?!?: .+|^(Merge|Revert|fixup!|squash!) "; then
+  exit 0
+fi
+cat >&2 <<EOF
+Message refusé : « $title »
+Il doit commencer par un type, par exemple :
+  feat: écouter la salle au casque
+  fix: ouvrir un projet dont un son manque
+Types : $(echo "$types" | tr '|' ' '). Un « ! » avant les deux-points : ça casse l'existant.
+EOF
+exit 1

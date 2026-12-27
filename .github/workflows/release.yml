@@ -1,0 +1,93 @@
+name: Version
+
+# À chaque push sur `main` : les tests, puis la PR qui prépare la prochaine version. La fusionner
+# crée le tag et la release en brouillon, qui n'est publiée qu'avec tous ses installeurs.
+# À la main : seulement les installeurs, à télécharger depuis la page du lancement.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: version-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  version:
+    name: Préparer la version
+    needs: tests
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+      id: ${{ steps.release.outputs.id }}
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+
+  installers:
+    name: Installeur ${{ matrix.name }}
+    needs: [tests, version]
+    # `version` est sautée quand on lance à la main.
+    if: ${{ !cancelled() && needs.tests.result == 'success' && (github.event_name == 'workflow_dispatch' || needs.version.outputs.created == 'true') }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Mac Apple Silicon, os: macos-latest, target: aarch64-apple-darwin }
+          - { name: Mac Intel, os: macos-latest, target: x86_64-apple-darwin }
+          - { name: Windows, os: windows-latest, target: x86_64-pc-windows-msvc }
+          - { name: Linux, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { name: Linux ARM, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.tag || github.sha }}
+      - uses: ./.github/actions/linux
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.target }}
+      - run: pnpm install --frozen-lockfile
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Signature locale, sans compte Apple : sans elle, un Mac Apple Silicon dit l'app endommagée.
+          APPLE_SIGNING_IDENTITY: '-'
+        with:
+          releaseId: ${{ needs.version.outputs.id }}
+          args: --target ${{ matrix.target }}
+          uploadUpdaterJson: false
+          uploadWorkflowArtifacts: ${{ github.event_name == 'workflow_dispatch' }}
+
+  publish:
+    name: Publier la version
+    needs: [version, installers]
+    if: ${{ !cancelled() && needs.version.outputs.created == 'true' && needs.installers.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}

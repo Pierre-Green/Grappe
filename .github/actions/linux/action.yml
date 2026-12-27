@@ -1,0 +1,10 @@
+name: Bibliothèques Linux
+description: Ce que demandent Tauri et la carte son pour compiler. Sans effet ailleurs.
+runs:
+  using: composite
+  steps:
+    - if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev libasound2-dev patchelf xdg-utils

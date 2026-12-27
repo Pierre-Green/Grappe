@@ -147,6 +147,31 @@ cargo run -p grappe-cli --bin grain -- validate sa303.grain
 cargo run -p grappe-cli --bin grain -- inspect sa303.grain
 ```
 
+## Versions
+
+Le numéro de version, le tag et `CHANGELOG.md` se font seuls, à partir des messages de commit :
+
+| Début du message | Effet avant la 1.0 |
+| --- | --- |
+| `feat: …` | 0.7.0 → 0.8.0, sous « Nouveautés » |
+| `fix: …`, `perf: …` | 0.7.0 → 0.7.1, sous « Corrections » ou « Performances » |
+| `feat!: …` | Casse l'existant : 0.7.0 → 0.8.0, signalé en tête |
+| `docs:`, `refactor:`, `test:`, `build:`, `ci:`, `chore:` | Ni version, ni ligne au changelog |
+
+Un message sans type est refusé, par git (le crochet `.githooks` s'active avec `pnpm install`) et par
+la CI.
+
+1. Chaque push sur `main` lance les tests sur Mac, Windows et Linux, puis met à jour une pull request
+   « release » : le prochain numéro et son changelog.
+2. **La fusionner sort la version** : tag `vX.Y.Z`, installeurs Mac, Windows et Linux, puis publication.
+   Si un installeur échoue, la release reste en brouillon : relancer les étapes échouées suffit.
+
+Pour essayer les installeurs sans sortir de version : onglet *Actions*, *Version*, *Run workflow*. Le
+numéro ne s'écrit que dans `package.json` ; `src-tauri` et `Cargo.lock` suivent.
+
+Les installeurs ne sont pas signés par un compte Apple ou Microsoft : au premier lancement, macOS et
+Windows demandent une confirmation.
+
 ## Autres modèles d'enceintes
 
 - **Sub ou point source posé** : Bibliothèque, puis « Nouvelle pièce ».

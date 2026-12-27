@@ -1,0 +1,65 @@
+name: Tests
+
+on:
+  pull_request:
+  # `release.yml` les lance avant toute version, à chaque push sur `main`.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  commits:
+    name: Messages de commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Le changelog se fabrique à partir d'eux
+        env:
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # Lancé à la main, ou historique réécrit : rien à comparer.
+          git cat-file -e "$FROM^{commit}" 2>/dev/null || exit 0
+          failed=0
+          for commit in $(git rev-list --no-merges "$FROM..$TO"); do
+            git log -1 --format=%B "$commit" > message
+            sh .githooks/commit-msg message || failed=1
+          done
+          exit $failed
+
+  interface:
+    name: Interface
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+  rust:
+    name: Rust, ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/linux
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test --workspace --locked
+      # Le style n'est pas bloquant : chaque version de Rust apporte de nouvelles remarques.
+      - run: cargo clippy --workspace --all-targets --locked -- -A clippy::all -D clippy::correctness -D clippy::suspicious
+        if: matrix.os == 'macos-latest'
