@@ -12,6 +12,7 @@ pub mod parts;
 pub mod project;
 pub mod rigging;
 pub mod sounds;
+pub mod update;
 
 use serde::Serialize;
 use tauri::AppHandle;

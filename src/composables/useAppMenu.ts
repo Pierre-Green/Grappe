@@ -6,6 +6,7 @@ import { useRouter } from "vue-router";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { inOtherText, useActiveHistory } from "./useHistory";
 import { usePanels, viewOf } from "./usePanels";
+import { useUpdate } from "./useUpdate";
 
 export type ProjectCommand =
   | { kind: "new" | "open" | "asked" | "save" | "saveAs" | "settings" | "delete" }
@@ -20,6 +21,7 @@ export function useAppMenu() {
   const router = useRouter();
   const history = useActiveHistory();
   const panels = usePanels();
+  const update = useUpdate();
 
   async function run(id: string) {
     if (id === "undo" || id === "redo") {
@@ -34,6 +36,7 @@ export function useAppMenu() {
       shown[side] = !shown[side];
       return;
     }
+    if (id === "update-check") return void update.check(true);
     const [, family, rest] = /^(\w+)[-:](.*)$/s.exec(id)!;
     pending.value = (family === "project" ? { kind: rest } : { kind: family, id: rest }) as ProjectCommand;
     // Les réglages sont avec la salle ; le reste vaut sur toutes les vues du projet.

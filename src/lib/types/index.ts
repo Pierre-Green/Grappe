@@ -10,3 +10,4 @@ export * from "./wst";
 export * from "./measure";
 export * from "./parts";
 export * from "./sounds";
+export * from "./update";

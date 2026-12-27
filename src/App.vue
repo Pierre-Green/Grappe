@@ -9,6 +9,7 @@ import { useActiveHistory, useHistoryShortcuts } from "@/composables/useHistory"
 import { useLibrarySync } from "@/composables/useLibrarySync";
 import { useLoadsFeed } from "@/composables/useLoadsProject";
 import UnreadableNotice from "@/components/common/UnreadableNotice.vue";
+import UpdateNotice from "@/components/common/UpdateNotice.vue";
 import HistoryButtons from "@/components/common/HistoryButtons.vue";
 import { Button } from "@/components/ui/button";
 import { usePanels, viewOf } from "@/composables/usePanels";
@@ -57,6 +58,7 @@ const modifier = navigator.userAgent.includes("Mac") ? "⌥⌘" : "Ctrl+Alt+";
           <PanelRightIcon />
         </Button>
       </header>
+      <UpdateNotice v-if="!route.meta.standalone" />
       <UnreadableNotice v-if="!route.meta.standalone" />
       <main class="min-h-0 flex-1">
         <RouterView />

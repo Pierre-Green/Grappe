@@ -13,6 +13,7 @@ import type {
   Cluster,
   ClusterResult,
   Point3,
+  Release,
   PointResponse,
   TargetGroup,
   AutofilterResult,
@@ -101,6 +102,11 @@ export const api = {
   importParts: (path: string, choices: PartChoice[]) => invoke<void>("import_parts", { path, choices }),
 
   /** La bibliothèque dans sa fenêtre. */
+  /** `null` : à jour. */
+  checkUpdate: () => invoke<Release | null>("check_update"),
+  downloadUpdate: () => invoke<void>("download_update"),
+  /** Ferme les autres fenêtres, installe et relance. */
+  installUpdate: () => invoke<void>("install_update"),
   openLibrary: (part: "parts" | "targets" | "sounds") => invoke<void>("open_library", { part }),
   // Éditeurs, chacun dans sa fenêtre, et ce que donne la pièce telle qu'éditée.
   openEditor: (kind: PartKind, id: string) => invoke<void>("open_editor", { kind, id }),

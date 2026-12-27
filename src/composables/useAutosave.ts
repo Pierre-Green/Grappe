@@ -8,6 +8,15 @@ const DELAY_MS = 500;
 
 export type SaveStatus = "saved" | "pending" | "error";
 
+/** Ceux de cette fenêtre. */
+const active = new Set<() => Promise<string | null>>();
+
+/** Écrit tout ce qui attend dans cette fenêtre ; échoue si quelque chose ne s'enregistre pas. */
+export async function saveAll() {
+  const failed = (await Promise.all([...active].map((save) => save()))).find((e) => e !== null);
+  if (failed) throw new Error(`une modification ne s'enregistre pas (${failed})`);
+}
+
 export function useAutosave<T>(save: (value: T) => Promise<void>) {
   const status = ref<SaveStatus>("saved");
   const error = ref<string | null>(null);
@@ -55,7 +64,15 @@ export function useAutosave<T>(save: (value: T) => Promise<void>) {
     error.value = null;
   }
 
-  onBeforeUnmount(flush);
+  const settle = async () => {
+    await flush();
+    return error.value;
+  };
+  active.add(settle);
+  onBeforeUnmount(() => {
+    active.delete(settle);
+    void flush();
+  });
 
   return { status, error, schedule, flush, cancel };
 }

@@ -47,5 +47,11 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUxMThDN0I5NUJEMTdGNwpSV1QzRjcyVmU0d1JEdXBKWjJpcjFhV1dwK2lIVE5FTGtHQjliR1BBNEZ4QmJTTHZSMzlnT0FUVgo=",
+      "endpoints": ["https://github.com/Pierre-Green/Grappe/releases/latest/download/latest.json"]
+    }
   }
 }

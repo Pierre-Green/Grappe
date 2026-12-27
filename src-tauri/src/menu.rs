@@ -86,10 +86,12 @@ pub fn install(app: &AppHandle) -> tauri::Result<()> {
     let name = app.config().app.windows.first().map_or("", |w| w.title.as_str()).to_uppercase();
     let about = AboutMetadata { name: Some(name.clone()), version: Some(app.package_info().version.to_string()), ..Default::default() };
     let about = Native::about(app, Some(&format!("À propos de {name}")), Some(about))?;
+    let update = item(app, "update-check", "Rechercher les mises à jour…", None)?;
     let quit = Native::quit(app, Some(&format!("Quitter {name}")))?;
     #[cfg(target_os = "macos")]
     let own = Submenu::with_items(app, &name, true, &[
         &about,
+        &update,
         &line()?,
         &Native::services(app, Some("Services"))?,
         &line()?,
@@ -104,7 +106,7 @@ pub fn install(app: &AppHandle) -> tauri::Result<()> {
     #[cfg(not(target_os = "macos"))]
     let help = {
         file.append(&quit)?;
-        Submenu::with_items(app, "Aide", true, &[&about])?
+        Submenu::with_items(app, "Aide", true, &[&update, &about])?
     };
     #[cfg(not(target_os = "macos"))]
     let menus: [&dyn IsMenuItem<Wry>; 6] = [&file, &edit, &view, &toolbox, &window, &help];
@@ -127,7 +129,7 @@ fn dispatch(app: &AppHandle, id: &str) {
     // Annuler vise la fenêtre où l'on travaille, le projet la fenêtre principale.
     let target = if id == "undo" || id == "redo" {
         windows.values().find(|w| w.is_focused().unwrap_or(false))
-    } else if ["project-", "view-", RECENT, DRAFT].iter().any(|p| id.starts_with(p)) {
+    } else if ["project-", "view-", "update-", RECENT, DRAFT].iter().any(|p| id.starts_with(p)) {
         windows.get("main")
     } else {
         None

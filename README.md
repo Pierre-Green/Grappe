@@ -169,6 +169,11 @@ la CI.
 Pour essayer les installeurs sans sortir de version : onglet *Actions*, *Version*, *Run workflow*. Le
 numéro ne s'écrit que dans `package.json` ; `src-tauri` et `Cargo.lock` suivent.
 
+Une application installée cherche la dernière release au lancement, et par *Rechercher les mises à
+jour…* ; elle ne l'installe que sur demande. Les mises à jour sont signées : la clé publique est dans
+`tauri.conf.json`, la clé privée dans les secrets du dépôt (`TAURI_SIGNING_PRIVATE_KEY` et
+`TAURI_SIGNING_PRIVATE_KEY_PASSWORD`). Perdue, plus aucune application installée ne se met à jour.
+
 Les installeurs ne sont pas signés par un compte Apple ou Microsoft : au premier lancement, macOS et
 Windows demandent une confirmation.
 

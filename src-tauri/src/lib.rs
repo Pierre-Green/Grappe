@@ -17,6 +17,7 @@ pub fn run() {
         // Sans cette ligne, `app.dialog()` panique : le plugin est déclaré en
         // dépendance mais son état n'est enregistré qu'ici.
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             persistence::ensure_seeded(&app.handle().clone())?;
             menu::install(app.handle())?;
@@ -43,9 +44,13 @@ pub fn run() {
         .manage(commands::gll::OpenGll::default())
         .manage(commands::measure::Bench::default())
         .manage(commands::listening::Listener::default())
+        .manage(commands::update::PendingUpdate::default())
         .invoke_handler(tauri::generate_handler![
             menu::update_project_menu,
             tools::open_library,
+            commands::update::check_update,
+            commands::update::download_update,
+            commands::update::install_update,
             commands::project::take_asked_file,
             commands::project::pick_project,
             commands::project::pick_project_destination,
