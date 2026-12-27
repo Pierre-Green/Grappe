@@ -1,0 +1,10 @@
+{
+  "format": "grain",
+  "grain_version": "0.1.0",
+  "id": "sa303-bumper",
+  "name": "SA303-BUMPER",
+  "version": "1.0.0",
+  "synthetic": false,
+  "data_license": null,
+  "files": []
+}

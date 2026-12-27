@@ -1,0 +1,84 @@
+{
+  "atmosphere": {
+    "temperature_c": 20,
+    "humidity_pct": 50,
+    "pressure_pa": 101325
+  },
+  "frequencies": {
+    "per_octave": 3,
+    "from_hz": 50,
+    "to_hz": 16000
+  },
+  "elements": [
+    {
+      "id": "haut",
+      "grain": "enceinte.grain",
+      "variant": "isophase",
+      "position_m": [
+        0,
+        0,
+        6.0
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0,
+        0.0,
+        0
+      ],
+      "inputs": {
+        "lf": {
+          "voltage_v": 10
+        },
+        "hf": {
+          "voltage_v": 2,
+          "gain_db": -3,
+          "delay_s": 0.0005
+        }
+      }
+    },
+    {
+      "id": "bas",
+      "grain": "enceinte.grain",
+      "variant": "isophase",
+      "position_m": [
+        -0.02,
+        0,
+        5.4
+      ],
+      "orientation_wxyz": [
+        0.9993908270190958,
+        0,
+        0.03489949670250097,
+        0
+      ],
+      "inputs": {
+        "lf": {
+          "voltage_v": 10
+        },
+        "hf": {
+          "voltage_v": 2,
+          "gain_db": -3,
+          "delay_s": 0.0005
+        }
+      }
+    }
+  ],
+  "points": [
+    {
+      "id": "fosse",
+      "position_m": [
+        8,
+        1,
+        1.7
+      ]
+    },
+    {
+      "id": "régie",
+      "position_m": [
+        30,
+        0,
+        1.7
+      ]
+    }
+  ]
+}

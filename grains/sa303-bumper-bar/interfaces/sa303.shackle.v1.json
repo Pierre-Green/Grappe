@@ -1,0 +1,48 @@
+{
+  "grain_version": "0.1.0",
+  "synthetic": false,
+  "type": "sa303.shackle",
+  "type_version": 1,
+  "name": "Trou de manille",
+  "joint_model": {
+    "id": "shackle_point",
+    "version": 1
+  },
+  "sides": {
+    "upper": {
+      "holes": [
+        {
+          "id": "hole",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "diameter_m": null
+        }
+      ],
+      "plate_thickness_m": null,
+      "plate_count": null,
+      "material": null
+    },
+    "lower": {
+      "holes": [
+        {
+          "id": "hole",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "diameter_m": null
+        }
+      ],
+      "plate_thickness_m": null,
+      "plate_count": null,
+      "material": null
+    }
+  },
+  "pins": [],
+  "materials": {},
+  "parameters": {}
+}

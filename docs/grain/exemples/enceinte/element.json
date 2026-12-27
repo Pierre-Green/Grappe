@@ -1,0 +1,289 @@
+{
+  "acoustic": {
+    "contexts": {
+      "alone": {
+        "distance_m": 8.0,
+        "humidity_pct": 50,
+        "muted_drivers": "amplifier_on",
+        "neighbours": [],
+        "pressure_pa": 101325,
+        "reference_voltage_v": 1,
+        "removed_delay_s": 0.023310023310023312,
+        "rotation_center_m": [
+          0,
+          0,
+          0
+        ],
+        "temperature_c": 20
+      }
+    },
+    "inputs": [
+      {
+        "id": "lf"
+      },
+      {
+        "id": "hf"
+      }
+    ],
+    "sources": [
+      {
+        "balloons": [
+          {
+            "calibration": "absolute",
+            "context": "alone",
+            "file": "balloons/lf_left.npy",
+            "frequencies": {
+              "file": "balloons/frequencies.npy",
+              "type": "list"
+            },
+            "grid": {
+              "polar_count": 19,
+              "polar_start_deg": 0,
+              "polar_step_deg": 10,
+              "roll_count": 12,
+              "roll_start_deg": 0,
+              "roll_step_deg": 30,
+              "type": "polar"
+            },
+            "origin": "synthetic",
+            "symmetry": "none"
+          }
+        ],
+        "id": "lf_left",
+        "input": "lf",
+        "limits": "limits/lf.json",
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "passive": {
+          "kind": "none"
+        },
+        "position_m": [
+          0.0,
+          0.425,
+          0.0
+        ],
+        "radiating_height_m": 0.3,
+        "radiating_width_m": 0.3
+      },
+      {
+        "balloons": [
+          {
+            "calibration": "absolute",
+            "context": "alone",
+            "file": "balloons/lf_right.npy",
+            "frequencies": {
+              "file": "balloons/frequencies.npy",
+              "type": "list"
+            },
+            "grid": {
+              "polar_count": 19,
+              "polar_start_deg": 0,
+              "polar_step_deg": 10,
+              "roll_count": 12,
+              "roll_start_deg": 0,
+              "roll_step_deg": 30,
+              "type": "polar"
+            },
+            "origin": "synthetic",
+            "symmetry": "none"
+          }
+        ],
+        "id": "lf_right",
+        "input": "lf",
+        "limits": "limits/lf.json",
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "passive": {
+          "file": "filters/lf_right_passive.json",
+          "kind": "measured"
+        },
+        "position_m": [
+          0.0,
+          -0.425,
+          0.0
+        ],
+        "radiating_height_m": 0.3,
+        "radiating_width_m": 0.3
+      },
+      {
+        "balloons": [
+          {
+            "calibration": "absolute",
+            "context": "alone",
+            "file": "balloons/hf_isophase.npy",
+            "frequencies": {
+              "file": "balloons/frequencies.npy",
+              "type": "list"
+            },
+            "grid": {
+              "polar_count": 19,
+              "polar_start_deg": 0,
+              "polar_step_deg": 10,
+              "roll_count": 12,
+              "roll_start_deg": 0,
+              "roll_step_deg": 30,
+              "type": "polar"
+            },
+            "origin": "synthetic",
+            "symmetry": "none"
+          }
+        ],
+        "id": "hf",
+        "input": "hf",
+        "limits": null,
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "passive": {
+          "kind": "none"
+        },
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "radiating_height_m": 0.1,
+        "radiating_width_m": 0.1
+      }
+    ]
+  },
+  "grain_version": "0.1.0",
+  "id": "exemple.enceinte",
+  "interfaces": [
+    {
+      "allowed_splay_deg": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10.5,
+        20
+      ],
+      "frame": {
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "position_m": [
+          0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "id": "top",
+      "pin_diameter_m": 0.012,
+      "side": "upper",
+      "type": "exemple.flown",
+      "type_version": 1,
+      "working_load_n": null
+    },
+    {
+      "allowed_splay_deg": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10.5,
+        20
+      ],
+      "frame": {
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "position_m": [
+          0.25,
+          0.0,
+          -0.25
+        ]
+      },
+      "id": "bottom",
+      "pin_diameter_m": 0.012,
+      "side": "lower",
+      "type": "exemple.flown",
+      "type_version": 1,
+      "working_load_n": null
+    }
+  ],
+  "kind": "loudspeaker",
+  "mechanical": {
+    "cog_m": [
+      0,
+      0,
+      0
+    ],
+    "dihedral_deg": 0,
+    "dimensions_m": [
+      0.6,
+      1.2,
+      0.5
+    ],
+    "mass_kg": 50
+  },
+  "origin_note": "Centre de la caisse",
+  "synthetic": true,
+  "variants": [
+    {
+      "id": "isophase"
+    },
+    {
+      "id": "cca",
+      "modify_sources": [
+        {
+          "balloons": [
+            {
+              "calibration": "absolute",
+              "context": "alone",
+              "file": "balloons/hf_cca.npy",
+              "frequencies": {
+                "file": "balloons/frequencies.npy",
+                "type": "list"
+              },
+              "grid": {
+                "polar_count": 19,
+                "polar_start_deg": 0,
+                "polar_step_deg": 10,
+                "roll_count": 12,
+                "roll_start_deg": 0,
+                "roll_step_deg": 30,
+                "type": "polar"
+              },
+              "origin": "synthetic",
+              "symmetry": "none"
+            }
+          ],
+          "id": "hf"
+        }
+      ]
+    },
+    {
+      "id": "lf_only",
+      "mechanical": {
+        "cog_m": null,
+        "mass_kg": null
+      },
+      "remove_sources": [
+        "hf"
+      ]
+    }
+  ]
+}

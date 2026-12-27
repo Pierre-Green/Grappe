@@ -1,0 +1,18 @@
+[package]
+name = "grappe-acoustics"
+version = "0.2.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Prédiction acoustique, réglage des systèmes et critères de line source"
+
+[dependencies]
+glam = { version = "0.33.7", features = ["serde"] }
+grain-format = { path = "../grain-format" }
+grappe-loudspeaker = { path = "../grappe-loudspeaker" }
+num-complex = "0.4"
+realfft = "3.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

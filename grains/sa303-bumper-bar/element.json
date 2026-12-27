@@ -1,0 +1,647 @@
+{
+  "grain_version": "0.1.0",
+  "synthetic": false,
+  "id": "sa303-bumper-bar",
+  "kind": "link_bar",
+  "origin_note": "Centre de la barre, dans son sens normal",
+  "mechanical": {
+    "mass_kg": 26.760711,
+    "cog_m": [
+      0.009477,
+      0.0,
+      -0.029337
+    ]
+  },
+  "interfaces": [
+    {
+      "id": "bumper",
+      "type": "sa303.bumper-bar",
+      "type_version": 1,
+      "side": "lower",
+      "frame": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": [
+        0
+      ],
+      "working_load_n": null,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      },
+      "joint_parameters": {
+        "link_pins_m": [
+          [
+            0.468,
+            0.0,
+            -0.133
+          ],
+          [
+            0.078,
+            0.0,
+            -0.133
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shackle_1",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.701411,
+          0.0,
+          -0.016518
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_2",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.63127,
+          0.0,
+          -0.010382
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_3",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.561129,
+          0.0,
+          -0.004245
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_4",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.490988,
+          0.0,
+          0.001891
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_5",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.420847,
+          0.0,
+          0.008028
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_6",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.350706,
+          0.0,
+          0.014164
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_7",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.280565,
+          0.0,
+          0.020301
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_8",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.210423,
+          0.0,
+          0.026438
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_9",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.140282,
+          0.0,
+          0.032574
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_10",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.070141,
+          0.0,
+          0.038711
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_11",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.044847
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_12",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.070141,
+          0.0,
+          0.038711
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_13",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.140282,
+          0.0,
+          0.032574
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_14",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.210423,
+          0.0,
+          0.026438
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_15",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.280565,
+          0.0,
+          0.020301
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_16",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.350706,
+          0.0,
+          0.014164
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_17",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.420847,
+          0.0,
+          0.008028
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_18",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.490988,
+          0.0,
+          0.001891
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_19",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.561129,
+          0.0,
+          -0.004245
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_20",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.63127,
+          0.0,
+          -0.010382
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_21",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.701411,
+          0.0,
+          -0.016518
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    }
+  ]
+}

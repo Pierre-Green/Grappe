@@ -1,0 +1,13 @@
+[package]
+name = "grappe-cli"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Commandes de Grappe, sans interface"
+
+[dependencies]
+glam = "0.33.7"
+grain-format = { path = "../grain-format" }
+grappe-acoustics = { path = "../grappe-acoustics" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }

@@ -1,0 +1,2878 @@
+{
+  "configs": 12267,
+  "boxes": 107842,
+  "skipped": [
+    [
+      "flown 2u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 2 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 3 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 3 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 4 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 4 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 4 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 5 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 5 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 10.5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 10.5 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 10.5 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 20 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 2u splay 20 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 2 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 3 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 3 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 4 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 4 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 4 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 5 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 5 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 10.5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 10.5 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 3u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 3u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 2 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 3 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 3 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 4 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 4 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 4 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 5 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 10.5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 4u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 4u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 2 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 3 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 3 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 4 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 4 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 5 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 5u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 5u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 2 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 3 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 3 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 4 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 4 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 6u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 6u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 3 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 3 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 4 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 5 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 7u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 7u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 3 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 4 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 8u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 8u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 9u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 9u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 1 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 3 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 10u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 10.5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 10u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 1 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 1 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 2 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 3 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 3 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 11u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 4 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 11u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 12u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 12u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 12u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 1 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 12u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 12u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 12u splay 3 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 3 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 4 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 4 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 12u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 13u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 13u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 13u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 1 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 13u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 13u splay 2 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 2 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 2 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 13u splay 3 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 3 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 4 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 4 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 4 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 13u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 0 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 14u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 14u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 14u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 1 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 14u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 14u splay 2 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 2 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 14u splay 3 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 3 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 3 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 3 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 4 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 4 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 4 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 14u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 0 pullback tilt -15",
+      "Assiette impossible à tenir : le pull-back à 180° traverserait une autre enceinte de la grappe. Choisis un autre angle entre 170° et 186°, ou réduis l'assiette imposée."
+    ],
+    [
+      "flown 15u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 15u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 15u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 1 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 1 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 15u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 15u splay 2 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 2 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 15u splay 3 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 3 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 3 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 3 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 4 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 15u splay 20 pullback tilt 10",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ],
+    [
+      "flown 15u splay 20 pullback tilt 15",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ],
+    [
+      "flown 16u splay 0 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 0 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 0 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 0 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 0 pullback tilt -15",
+      "Assiette impossible à tenir : le pull-back à 180° traverserait une autre enceinte de la grappe. Choisis un autre angle entre 170° et 187°, ou réduis l'assiette imposée."
+    ],
+    [
+      "flown 16u splay 0 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 16u splay 0 pullback tilt -5",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 16u splay 1 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 1 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 1 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 1 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 1 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 1 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 16u splay 1 pullback tilt -10",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 16u splay 2 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 2 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 2 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 2 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 2 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 2 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 2 pullback tilt -15",
+      "Pull-back impossible : à cette assiette, aucun trou d'accroche ne le met en traction."
+    ],
+    [
+      "flown 16u splay 3 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 3 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 3 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 3 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 3 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 3 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 3 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 4 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 10.5 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bumper tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bumper tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bumper tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bumper tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bumper tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bar tilt -10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bar tilt -5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bar tilt 0",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bar tilt 5",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 2pts Bar tilt 10",
+      "Accroche 2 points impossible : aucune paire de trous du bumper ou de la barre n'encadre le centre de gravité de la grappe à cette assiette. Essaie la barre, un autre montage, ou réduis l'assiette."
+    ],
+    [
+      "flown 16u splay 20 pullback tilt -15",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ],
+    [
+      "flown 16u splay 20 pullback tilt -10",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ],
+    [
+      "flown 16u splay 20 pullback tilt -5",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ],
+    [
+      "flown 16u splay 20 pullback tilt 5",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ],
+    [
+      "flown 16u splay 20 pullback tilt 10",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ],
+    [
+      "flown 16u splay 20 pullback tilt 15",
+      "Assiette impossible à tenir : depuis l'accroche à 989 mm du centre du bumper, un pull-back vertical (180° ± 10°) ne peut pas tenir cette assiette ; il faudrait tirer le bas de la grappe vers le bas. Réduis l'assiette imposée."
+    ]
+  ]
+}

@@ -1,0 +1,80 @@
+//! Référence numérique : recalcule des cas fixes et écrit tous les
+//! nombres, sans arrondi. Deux exécutions se comparent octet par octet.
+//!
+//! cargo run --release -p grappe-core --example numeric_reference -- <racine du dépôt> <dossier de sortie>
+
+use grappe_acoustics::{autofilter, point_response, BandSelection, Measurements};
+use grappe_core::prediction::{predict, resolve, PredictionContext};
+use grappe_core::{project, scene::Scene, speaker};
+use grappe_rigging::cluster::Cluster;
+use grappe_rigging::{bumper, export, settings};
+use serde_json::{json, Value};
+use std::{fs, path::Path};
+
+fn read<T: serde::de::DeserializeOwned>(p: impl AsRef<Path>) -> T {
+    let p = p.as_ref();
+    serde_json::from_slice(&fs::read(p).unwrap_or_else(|e| panic!("{} : {e}", p.display()))).unwrap_or_else(|e| panic!("{} : {e}", p.display()))
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let (root, out) = (Path::new(&args[1]), Path::new(&args[2]));
+    let assets = root.join("src-tauri/assets");
+    // En clair : la référence ne dépend pas du nom de la fonction de réglages.
+    let settings: settings::Settings = serde_json::from_value(json!({
+        "safetyFactor": 4.0, "dynamicFactor": 1.3, "gravity": 9.80665, "sharePerFlank": 0.5,
+        "axisMapping": {"toolX": "X", "toolY": "-Y"}, "pullBackToleranceDeg": 10.0
+    })).unwrap();
+    let speakers: Vec<speaker::SpeakerModel> = vec![read(assets.join("speakers/sa303-isophase.json")), read(assets.join("speakers/sa303-cca.json"))];
+    let bumpers: Vec<bumper::BumperModel> = vec![read(assets.join("bumpers/sa303-bumper.json"))];
+    let bars: Vec<bumper::BumperBarModel> = vec![read(assets.join("bumper-bars/sa303-bumper-bar.json"))];
+
+    let raw = fs::read(root.join("projects/Dimensionnement accastillage SA303.grappe")).unwrap();
+    let mut clusters = project::read_scene(&raw, "reference").unwrap().clusters;
+    // Avec pull-back, 2 points et assiettes imposées : absents du projet de dimensionnement.
+    let base = clusters.clone();
+    for c in base.iter().filter(|c| c.compartment == grappe_rigging::cluster::Compartment::Flown) {
+        for tilt in [-5.0, 0.0, 5.0] {
+            let mut two = c.clone();
+            two.id = format!("{}-2pts-{tilt}", c.id);
+            two.imposed_tilt = Some(tilt);
+            two.rigging.points = 2;
+            let mut pull = c.clone();
+            pull.id = format!("{}-pull-{tilt}", c.id);
+            pull.imposed_tilt = Some(tilt);
+            pull.pull_back_enabled = true;
+            clusters.extend([two, pull]);
+        }
+    }
+    let audit = export::build_audit_export("reference".into(), &clusters, &speaker::rigging(&speakers), &bumpers, &bars, &settings);
+    println!("efforts : {} grappes calculées, {} refusées", audit.clusters.len(), audit.impossible.len());
+    fs::write(out.join("loads.json"), serde_json::to_vec(&audit).unwrap()).unwrap();
+
+    let cluster: Cluster = serde_json::from_value(json!({
+        "id": "c", "name": "10 isophases + 2 CCA",
+        "speakerModelIds": ([vec!["sa303-isophase"; 10], vec!["sa303-cca"; 2]].concat()),
+        "compartment": "flown",
+        "joints": ([0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 3.0, 4.0, 10.5, 20.0].map(|s| json!({"splay": s})).to_vec()),
+        "imposedTilt": 0.0, "pullBackAngle": null, "pullBackEnabled": false, "manualPullBackTensionN": null,
+        "rigging": {"support": "auto", "points": 1, "barMountIndex": null},
+        "bumperModelId": "sa303-bumper", "bumperHeight": 9500.0
+    })).unwrap();
+    let scene: Scene = serde_json::from_value(json!({
+        "id": "s", "name": "s", "atmosphere": {"temperatureC": 20.0, "humidityPct": 50.0, "pressureKpa": 101.325},
+        "arrays": [{"id": "a", "name": "a", "clusterId": "c", "x": 0.0, "y": 0.0, "bumperHeight": null, "azimuthDeg": 5.0, "gainDb": 0.0, "enabled": true}],
+        "surfaces": [{"id": "p", "name": "p", "role": "audience", "x": 8.0, "y": 0.0, "z": 0.0, "azimuthDeg": 0.0, "inclineDeg": 3.0,
+            "length": 60.0, "frontWidth": 20.0, "rearWidth": 30.0, "earHeight": 1.7, "enabled": true, "maxRelativeDb": null, "targetLevelsDba": null}]
+    })).unwrap();
+    let clusters = vec![cluster];
+    let ctx = PredictionContext {
+        clusters: &clusters, speakers: &speakers, bumpers: &bumpers, bumper_bars: &bars, settings: &settings,
+        targets: &[], cabinets: &[], measurements: &Measurements::default(),
+    };
+    let bands = [63.0, 250.0, 1000.0, 4000.0, 12_500.0].map(|frequency_hz| BandSelection::ThirdOctave { frequency_hz });
+    let maps: Vec<Value> = bands.into_iter().chain([BandSelection::Wide])
+        .map(|b| serde_json::to_value(predict(&scene, b, 2.0, Some("a"), None, &ctx).unwrap()).unwrap()).collect();
+    let point = point_response(&resolve(&scene, &ctx).sound, glam::DVec3::new(30.0, 2.0, 1.7), Some("p"), None).unwrap();
+    let filters = autofilter::compute(&resolve(&scene, &ctx).sound).unwrap();
+    let all = json!({"maps": maps, "point": point, "autofilter": filters});
+    fs::write(out.join("acoustics.json"), serde_json::to_vec(&all).unwrap()).unwrap();
+}

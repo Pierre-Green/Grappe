@@ -1,0 +1,10 @@
+{
+  "data_license": "CC0-1.0",
+  "files": [],
+  "format": "grain",
+  "grain_version": "0.1.0",
+  "id": "exemple.enceinte",
+  "name": "Enceinte d'exemple",
+  "synthetic": true,
+  "version": "0.1.0"
+}

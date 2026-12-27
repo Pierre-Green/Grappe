@@ -1,0 +1,57 @@
+{
+  "id": "sa303-bumper",
+  "name": "SA303-BUMPER",
+  "brand": "Sound Agency",
+  "depth": 702.0,
+  "height": 120.0,
+  "pins": {
+    "frontFromFrontMm": 12.567,
+    "rearFromRearMm": 32.604,
+    "heightFromBottomMm": 60.0
+  },
+  "pivotBarUsableLengthMm": 81.593,
+  "speakerGapMm": 3.72,
+  "rearBars": [
+    {
+      "tiltDeg": 0.0,
+      "topHoleAlongMm": 234.624,
+      "topHoleLateralMm": 1.647
+    }
+  ],
+  "rigging": {
+    "shackleHoles": [
+      [-130.23, 87.0],
+      [-81.93, 87.0],
+      [-33.63, 87.0],
+      [33.63, 87.0],
+      [81.93, 87.0],
+      [130.23, 87.0]
+    ],
+    "barLinkHoles": [[-210.0, 60.0], [-180.0, 60.0], [180.0, 60.0], [210.0, 60.0]],
+    "wllKg": 3250.0
+  },
+  "attachments": {
+    "top": "SA303",
+    "bottom": "SA303"
+  },
+  "compatibleSpeakers": [
+    {
+      "speakerModelId": "sa303-isophase",
+      "flown": true,
+      "stacked": true
+    },
+    {
+      "speakerModelId": "sa303-cca",
+      "flown": true,
+      "stacked": true
+    }
+  ],
+  "cad": {
+    "massKg": 75.18,
+    "cgMm": [0.0096, 364.45, -10.94],
+    "yOffsetMm": 351.0,
+    "zOffsetMm": -60.0,
+    "pinFlankXMm": 600.0,
+    "verified": true
+  }
+}

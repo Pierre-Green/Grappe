@@ -1,0 +1,9 @@
+{
+  "frequencies": "filters/frequencies.npy",
+  "grain_version": "0.1.0",
+  "kind": "transfer_function",
+  "loaded": true,
+  "origin": "synthetic",
+  "quantity": "terminal_voltage_over_input_voltage",
+  "values": "filters/lf_right_passive.npy"
+}

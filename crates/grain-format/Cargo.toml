@@ -1,0 +1,13 @@
+[package]
+name = "grain-format"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "Lecture, écriture et validation des fichiers .grain"
+
+[dependencies]
+jsonschema = { version = "0.67", default-features = false }
+serde = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }

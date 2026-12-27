@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grain 0.1 : corrections/*.json",
+  "type": "object",
+  "properties": {
+    "grain_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "enabled_by_default": {
+      "type": "boolean"
+    },
+    "origin": {
+      "enum": [
+        "measurement",
+        "bem",
+        "fit"
+      ]
+    },
+    "tool_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1
+    },
+    "based_on": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sha256"
+      }
+    },
+    "effect": {
+      "enum": [
+        "mutual_coupling",
+        "extended_baffle",
+        "shadowing",
+        "air_absorption",
+        "combined",
+        "other"
+      ]
+    },
+    "model": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "parametric"
+            },
+            "form": {
+              "$ref": "#/$defs/id"
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "mouth_height_m",
+                  "mouth_width_m",
+                  "radiating_area_m2",
+                  "mouth_distance_m",
+                  "splay_deg",
+                  "position_from_top",
+                  "position_from_bottom",
+                  "frequency_hz"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "parameters": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "form",
+            "inputs",
+            "parameters"
+          ],
+          "patternProperties": {
+            "^x_": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "ratio_table"
+            },
+            "axes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "enum": [
+                      "mouth_height_m",
+                      "mouth_width_m",
+                      "radiating_area_m2",
+                      "mouth_distance_m",
+                      "splay_deg",
+                      "position_from_top",
+                      "position_from_bottom",
+                      "frequency_hz"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "quantity",
+                  "values"
+                ],
+                "patternProperties": {
+                  "^x_": {}
+                },
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "grid": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^corrections/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "values": {
+              "type": "string",
+              "pattern": "^corrections/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "kind",
+            "axes",
+            "grid",
+            "values"
+          ],
+          "patternProperties": {
+            "^x_": {}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "domain": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "mouth_height_m",
+          "mouth_width_m",
+          "radiating_area_m2",
+          "mouth_distance_m",
+          "splay_deg",
+          "position_from_top",
+          "position_from_bottom",
+          "frequency_hz"
+        ]
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "Bornes de validité, par grandeur."
+    },
+    "uncertainty_db": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "band_hz": {
+                "$ref": "#/$defs/band"
+              },
+              "db": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "band_hz",
+              "db"
+            ],
+            "patternProperties": {
+              "^x_": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "holdout_sessions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^sessions/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(json)$",
+                "maxLength": 200
+              },
+              "minItems": 1
+            },
+            "error_before_db": {
+              "type": "number",
+              "minimum": 0
+            },
+            "error_after_db": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "holdout_sessions",
+            "error_before_db",
+            "error_after_db"
+          ],
+          "patternProperties": {
+            "^x_": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "grain_version",
+    "id",
+    "version",
+    "enabled_by_default",
+    "origin",
+    "sources",
+    "based_on",
+    "effect",
+    "model",
+    "domain",
+    "uncertainty_db"
+  ],
+  "patternProperties": {
+    "^x_": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "band": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

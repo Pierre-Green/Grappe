@@ -1,0 +1,36 @@
+[package]
+name = "grappe-app"
+version = "0.6.0"
+description = "Rigging et prédiction acoustique de systèmes line array"
+authors = ["you"]
+edition = "2021"
+license = "AGPL-3.0-or-later"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "grappe_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Carte son : sweep joué et micro enregistré en même temps, et écoute de la salle.
+cpal = "0.18"
+rtrb = "0.4"
+grain-format = { path = "../crates/grain-format" }
+grappe-acoustics = { path = "../crates/grappe-acoustics" }
+grappe-core = { path = "../crates/grappe-core" }
+grappe-loudspeaker = { path = "../crates/grappe-loudspeaker" }
+grappe-measure = { path = "../crates/grappe-measure" }
+grappe-playback = { path = "../crates/grappe-playback" }
+grappe-rigging = { path = "../crates/grappe-rigging" }

@@ -1,0 +1,24 @@
+[package]
+name = "grappe-core"
+version = "0.2.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Pièces, projets et fichiers de Grappe, et le pont entre ses domaines"
+
+[dependencies]
+glam = { version = "0.33.7", features = ["serde"] }
+grain-format = { path = "../grain-format" }
+grappe-acoustics = { path = "../grappe-acoustics" }
+grappe-loudspeaker = { path = "../grappe-loudspeaker" }
+grappe-rigging = { path = "../grappe-rigging" }
+serde = { version = "1", features = ["derive"] }
+# Relire un nombre rend exactement celui qui a été écrit : sans cela, une grappe
+# passée par un fichier projet semblerait modifiée.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+# Décoder les morceaux à écouter. En Rust : l'AIFF ne se lit pas dans tous les navigateurs.
+symphonia = { version = "0.6", default-features = false, features = ["opt-simd", "wav", "aiff", "pcm", "flac", "mp3", "id3v1", "id3v2"] }
+zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+num-complex = "0.4"

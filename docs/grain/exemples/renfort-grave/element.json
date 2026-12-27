@@ -1,0 +1,116 @@
+{
+  "acoustic": {
+    "contexts": {
+      "alone": {
+        "distance_m": 8.0,
+        "humidity_pct": 50,
+        "muted_drivers": "amplifier_on",
+        "neighbours": [],
+        "pressure_pa": 101325,
+        "reference_voltage_v": 1,
+        "removed_delay_s": 0.023310023310023312,
+        "rotation_center_m": [
+          0,
+          0,
+          0
+        ],
+        "temperature_c": 20
+      }
+    },
+    "inputs": [
+      {
+        "id": "lf"
+      }
+    ],
+    "sources": [
+      {
+        "balloons": [
+          {
+            "calibration": "absolute",
+            "context": "alone",
+            "file": "balloons/lf.npy",
+            "frequencies": {
+              "file": "balloons/frequencies.npy",
+              "type": "list"
+            },
+            "grid": {
+              "polar_count": 19,
+              "polar_start_deg": 0,
+              "polar_step_deg": 10,
+              "roll_count": 12,
+              "roll_start_deg": 0,
+              "roll_step_deg": 30,
+              "type": "polar"
+            },
+            "origin": "synthetic",
+            "symmetry": "none"
+          }
+        ],
+        "id": "lf",
+        "input": "lf",
+        "limits": "limits/lf.json",
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "passive": {
+          "kind": "none"
+        },
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "radiating_height_m": 0.42,
+        "radiating_width_m": 0.42
+      }
+    ]
+  },
+  "grain_version": "0.1.0",
+  "id": "exemple.renfort-grave",
+  "interfaces": [
+    {
+      "allowed_splay_deg": [
+        0
+      ],
+      "frame": {
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "position_m": [
+          0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "id": "top",
+      "pin_diameter_m": 0.012,
+      "side": "upper",
+      "type": "exemple.flown",
+      "type_version": 1,
+      "working_load_n": null
+    }
+  ],
+  "kind": "loudspeaker",
+  "mechanical": {
+    "cog_m": [
+      0,
+      0,
+      0
+    ],
+    "dihedral_deg": 0,
+    "dimensions_m": [
+      0.8,
+      1.2,
+      0.5
+    ],
+    "mass_kg": 70
+  },
+  "origin_note": "Centre de la caisse",
+  "synthetic": true
+}

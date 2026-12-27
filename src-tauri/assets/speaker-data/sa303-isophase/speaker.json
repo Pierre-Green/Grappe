@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "speakerId": "sa303-isophase",
+  "mesh": {
+    "file": "sa303-2.glb",
+    "unitMm": 1000.0,
+    "rotationDeg": [
+      90.0,
+      0.0,
+      0.0
+    ],
+    "offsetMm": [
+      350.0,
+      600.0,
+      0.0
+    ]
+  },
+  "origins": [
+    {
+      "id": "front",
+      "name": "Centre de la face avant",
+      "positionMm": [
+        350.0,
+        0.0,
+        0.0
+      ],
+      "azimuthDeg": 0.0,
+      "elevationDeg": 0.0
+    }
+  ],
+  "measurements": [
+    {
+      "id": "guide-isophase-vertical",
+      "name": "Verticale, guide isophase simulé",
+      "originId": "front",
+      "level": {
+        "kind": "relative"
+      },
+      "way": "Aigu",
+      "symmetry": "topBottom",
+      "predictionHz": [
+        400.0,
+        12000.0
+      ],
+      "farField": true,
+      "source": "wg_isophase_vacs_ampphase.txt",
+      "positions": 37,
+      "bandHz": [
+        200.0,
+        12000.0
+      ],
+      "hasPhase": true
+    },
+    {
+      "id": "guide-isophase-horizontal",
+      "name": "Horizontale, guide isophase simulé",
+      "originId": "front",
+      "level": {
+        "kind": "relative"
+      },
+      "way": "Aigu",
+      "symmetry": "leftRight",
+      "predictionHz": [
+        400.0,
+        12000.0
+      ],
+      "farField": true,
+      "source": "wg_isophase_horizontal_vacs.txt",
+      "positions": 37,
+      "bandHz": [
+        200.0,
+        12000.0
+      ],
+      "hasPhase": true
+    }
+  ]
+}

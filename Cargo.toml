@@ -1,0 +1,52 @@
+[workspace]
+resolver = "2"
+members = [
+    "src-tauri",
+    "crates/grappe-rigging",
+    "crates/grappe-loudspeaker",
+    "crates/grappe-measure",
+    "crates/grappe-acoustics",
+    "crates/grappe-core",
+    "crates/grappe-playback",
+    "crates/grain-format",
+    "crates/grappe-cli",
+]
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# La prédiction acoustique somme des millions de sources élémentaires : sans
+# optimisation, `tauri dev` mettrait plusieurs secondes par carte.
+[profile.dev.package.grappe-acoustics]
+opt-level = 3
+# Vérifier et ouvrir un `.grain` à ballons.
+[profile.dev.package.grain-format]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.grappe-rigging]
+opt-level = 3
+[profile.dev.package.grappe-loudspeaker]
+opt-level = 3
+[profile.dev.package.grappe-measure]
+opt-level = 3
+[profile.dev.package.grappe-core]
+opt-level = 3
+[profile.dev.package.grappe-playback]
+opt-level = 3
+# Décoder un morceau et transformer une réponse.
+[profile.dev.package.symphonia-core]
+opt-level = 3
+[profile.dev.package.symphonia-bundle-mp3]
+opt-level = 3
+[profile.dev.package.symphonia-bundle-flac]
+opt-level = 3
+[profile.dev.package.symphonia-codec-pcm]
+opt-level = 3
+[profile.dev.package.rustfft]
+opt-level = 3

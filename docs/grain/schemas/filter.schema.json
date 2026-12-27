@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grain 0.1 : filters/*.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "grain_version": {
+          "const": "0.1.0"
+        },
+        "kind": {
+          "const": "biquads"
+        },
+        "sample_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gain": {
+          "type": "number"
+        },
+        "delay_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "b0": {
+                "type": "number"
+              },
+              "b1": {
+                "type": "number"
+              },
+              "b2": {
+                "type": "number"
+              },
+              "a1": {
+                "type": "number"
+              },
+              "a2": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "b0",
+              "b1",
+              "b2",
+              "a1",
+              "a2"
+            ],
+            "patternProperties": {
+              "^x_": {}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "grain_version",
+        "kind",
+        "sample_rate_hz",
+        "sections"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "grain_version": {
+          "const": "0.1.0"
+        },
+        "kind": {
+          "const": "fir"
+        },
+        "sample_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "taps": {
+          "type": "string",
+          "pattern": "^filters/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+          "maxLength": 200
+        },
+        "latency_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "grain_version",
+        "kind",
+        "sample_rate_hz",
+        "taps"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "grain_version": {
+          "const": "0.1.0"
+        },
+        "kind": {
+          "const": "transfer_function"
+        },
+        "frequencies": {
+          "type": "string",
+          "pattern": "^filters/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+          "maxLength": 200
+        },
+        "values": {
+          "type": "string",
+          "pattern": "^filters/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+          "maxLength": 200
+        },
+        "quantity": {
+          "enum": [
+            "terminal_voltage_over_input_voltage"
+          ],
+          "description": "Haut-parleur branché et chargé."
+        },
+        "loaded": {
+          "type": "boolean"
+        },
+        "level_v": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "enum": [
+            "measured",
+            "simulated",
+            "synthetic"
+          ]
+        }
+      },
+      "required": [
+        "grain_version",
+        "kind",
+        "frequencies",
+        "values",
+        "quantity",
+        "loaded",
+        "origin"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    }
+  ]
+}

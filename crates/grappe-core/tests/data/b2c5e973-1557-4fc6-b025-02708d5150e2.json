@@ -1,0 +1,34 @@
+{
+  "id": "b2c5e973-1557-4fc6-b025-02708d5150e2",
+  "name": "Grappe 6u - 6m - 0-40m",
+  "speakerModelIds": ["sa303-isophase", "sa303-isophase", "sa303-isophase", "sa303-isophase", "sa303-cca", "sa303-cca"],
+  "compartment": "flown",
+  "joints": [
+    {
+      "splay": 4.0
+    },
+    {
+      "splay": 4.0
+    },
+    {
+      "splay": 4.0
+    },
+    {
+      "splay": 10.5
+    },
+    {
+      "splay": 20.0
+    }
+  ],
+  "imposedTilt": 25.0,
+  "pullBackAngle": 180.0,
+  "pullBackEnabled": false,
+  "manualPullBackTensionN": null,
+  "rigging": {
+    "support": "auto",
+    "points": 1,
+    "barMountIndex": null
+  },
+  "bumperModelId": "sa303-bumper",
+  "bumperHeight": 6000.0
+}

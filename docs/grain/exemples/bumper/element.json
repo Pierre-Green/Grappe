@@ -1,0 +1,41 @@
+{
+  "grain_version": "0.1.0",
+  "id": "exemple.bumper",
+  "interfaces": [
+    {
+      "allowed_splay_deg": [
+        0
+      ],
+      "frame": {
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "position_m": [
+          0.25,
+          0.0,
+          0.0
+        ]
+      },
+      "id": "bottom",
+      "pin_diameter_m": 0.012,
+      "side": "lower",
+      "type": "exemple.flown",
+      "type_version": 1,
+      "working_load_n": 10000
+    }
+  ],
+  "kind": "bumper",
+  "mechanical": {
+    "cog_m": [
+      0,
+      0,
+      0.05
+    ],
+    "mass_kg": 40
+  },
+  "origin_note": "Centre du dessous",
+  "synthetic": true
+}

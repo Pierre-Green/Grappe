@@ -1,0 +1,1487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grain 0.1 : element.json",
+  "type": "object",
+  "properties": {
+    "grain_version": {
+      "const": "0.1.0"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "examples": [
+        "loudspeaker",
+        "bumper",
+        "cmu",
+        "link_bar",
+        "hoist",
+        "sling",
+        "other"
+      ]
+    },
+    "origin_note": {
+      "type": "string"
+    },
+    "mechanical": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/mechanical"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "acoustic": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "nominal_impedance_ohm": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "patternProperties": {
+                  "^x_": {}
+                },
+                "additionalProperties": false
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source"
+              },
+              "minItems": 1
+            },
+            "contexts": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/context"
+              }
+            },
+            "corrections": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^corrections/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(json)$",
+                "maxLength": 200
+              }
+            },
+            "sessions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^sessions/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(json)$",
+                "maxLength": 200
+              }
+            }
+          },
+          "required": [
+            "sources",
+            "contexts"
+          ],
+          "patternProperties": {
+            "^x_": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variant"
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interface"
+      }
+    },
+    "geometry": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^geometry/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(glb)$",
+              "maxLength": 200
+            },
+            "position_m": {
+              "$ref": "#/$defs/vec3"
+            },
+            "orientation_wxyz": {
+              "$ref": "#/$defs/quat"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "patternProperties": {
+            "^x_": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "grain_version",
+    "synthetic",
+    "id",
+    "kind"
+  ],
+  "patternProperties": {
+    "^x_": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mechanical": {
+      "type": "object",
+      "properties": {
+        "mass_kg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cog_m": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dimensions_m": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec3"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Profondeur, largeur, hauteur hors tout."
+        },
+        "dihedral_deg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Angle total entre les faces du dessus et du dessous."
+        },
+        "mass_includes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ce que compte la masse : barres montées, amplis…"
+        }
+      },
+      "required": [],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    "mouth": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "position_m": {
+              "$ref": "#/$defs/vec3"
+            },
+            "width_m": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height_m": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "radiating_area_m2": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [],
+          "patternProperties": {
+            "^x_": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "position_m": {
+          "$ref": "#/$defs/vec3"
+        },
+        "orientation_wxyz": {
+          "$ref": "#/$defs/quat"
+        },
+        "input": {
+          "$ref": "#/$defs/id"
+        },
+        "passive": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "none"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "measured"
+                    },
+                    "file": {
+                      "type": "string",
+                      "pattern": "^filters/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(json)$",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "file"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "polarity": {
+          "enum": [
+            1,
+            -1
+          ]
+        },
+        "radiating_height_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "radiating_width_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mouth": {
+          "$ref": "#/$defs/mouth"
+        },
+        "band_hz": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nominal_impedance_ohm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "balloons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/balloon"
+          }
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^limits/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(json)$",
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "position_m",
+        "orientation_wxyz",
+        "input",
+        "balloons"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    "balloon": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^balloons/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+          "maxLength": 200
+        },
+        "context": {
+          "type": "string"
+        },
+        "grid": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "polar"
+                    },
+                    "polar_start_deg": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "polar_step_deg": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "polar_count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "roll_start_deg": {
+                      "type": "number",
+                      "minimum": 0,
+                      "exclusiveMaximum": 360
+                    },
+                    "roll_step_deg": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "roll_count": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "polar_start_deg",
+                    "polar_step_deg",
+                    "polar_count",
+                    "roll_start_deg",
+                    "roll_step_deg",
+                    "roll_count"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "list"
+                    },
+                    "file": {
+                      "type": "string",
+                      "pattern": "^balloons/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "file"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frequencies": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "linear"
+                    },
+                    "start_hz": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "step_hz": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "start_hz",
+                    "step_hz",
+                    "count"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "list"
+                    },
+                    "file": {
+                      "type": "string",
+                      "pattern": "^balloons/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(npy)$",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "file"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration": {
+          "anyOf": [
+            {
+              "enum": [
+                "absolute",
+                "relative"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "simulated",
+                "synthetic"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "symmetry": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "left_right",
+                "top_bottom",
+                "quarter",
+                "axial"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_band_hz": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "file",
+        "context"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "distance_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Du centre de rotation au micro."
+        },
+        "far_field": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "true : polaires déjà ramenées à l'infini par une simulation."
+        },
+        "rotation_center_m": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "humidity_pct": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pressure_pa": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "removed_delay_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference_voltage_v": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position_in_array": {
+          "anyOf": [
+            {
+              "enum": [
+                "alone",
+                "top",
+                "middle",
+                "bottom"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "neighbours": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "side": {
+                    "enum": [
+                      "above",
+                      "below",
+                      "left",
+                      "right",
+                      "front",
+                      "rear"
+                    ]
+                  },
+                  "splay_deg": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "mouth_distance_m": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "mouth": {
+                    "$ref": "#/$defs/mouth"
+                  },
+                  "element_note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Pour lire, jamais pour calculer."
+                  }
+                },
+                "required": [
+                  "side",
+                  "splay_deg"
+                ],
+                "patternProperties": {
+                  "^x_": {}
+                },
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[] : seule. null : on ne sait pas."
+        },
+        "muted_drivers": {
+          "anyOf": [
+            {
+              "enum": [
+                "amplifier_on",
+                "shorted",
+                "open",
+                "connected_passive",
+                "none"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instrument_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "distance_m",
+        "rotation_center_m",
+        "temperature_c",
+        "humidity_pct",
+        "neighbours",
+        "muted_drivers"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    "neighbour": {
+      "type": "object",
+      "properties": {
+        "side": {
+          "enum": [
+            "above",
+            "below",
+            "left",
+            "right",
+            "front",
+            "rear"
+          ]
+        },
+        "splay_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mouth_distance_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mouth": {
+          "$ref": "#/$defs/mouth"
+        },
+        "element_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Pour lire, jamais pour calculer."
+        }
+      },
+      "required": [
+        "side",
+        "splay_deg"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "remove_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "modify_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "position_m": {
+                "$ref": "#/$defs/vec3"
+              },
+              "orientation_wxyz": {
+                "$ref": "#/$defs/quat"
+              },
+              "input": {
+                "$ref": "#/$defs/id"
+              },
+              "passive": {
+                "anyOf": [
+                  {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "patternProperties": {
+                          "^x_": {}
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "measured"
+                          },
+                          "file": {
+                            "type": "string",
+                            "pattern": "^filters/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(json)$",
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "file"
+                        ],
+                        "patternProperties": {
+                          "^x_": {}
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "polarity": {
+                "enum": [
+                  1,
+                  -1
+                ]
+              },
+              "radiating_height_m": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "radiating_width_m": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mouth": {
+                "$ref": "#/$defs/mouth"
+              },
+              "band_hz": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/band"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "nominal_impedance_ohm": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "balloons": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/balloon"
+                }
+              },
+              "limits": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^limits/([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(json)$",
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "patternProperties": {
+              "^x_": {}
+            },
+            "additionalProperties": false,
+            "minProperties": 2
+          }
+        },
+        "mechanical": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/mechanical"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modify_interfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "allowed_splay_deg": {
+                "anyOf": [
+                  {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "uniqueItems": true
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "min",
+                          "max"
+                        ],
+                        "patternProperties": {
+                          "^x_": {}
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "free": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "free"
+                        ],
+                        "patternProperties": {
+                          "^x_": {}
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "working_load_n": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "patternProperties": {
+              "^x_": {}
+            },
+            "additionalProperties": false,
+            "minProperties": 2
+          }
+        },
+        "recommended_splay": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "neighbour_vertical_sector_deg": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "patternProperties": {
+                  "^x_": {}
+                },
+                "additionalProperties": false
+              },
+              "min_deg": {
+                "type": "number"
+              },
+              "max_deg": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "neighbour_vertical_sector_deg",
+              "min_deg",
+              "max_deg"
+            ],
+            "patternProperties": {
+              "^x_": {}
+            },
+            "additionalProperties": false
+          },
+          "description": "Conseil acoustique, jamais une interdiction. La voisine se désigne par son ouverture, pas par son nom."
+        },
+        "vertical_sector_deg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    "interface": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "$ref": "#/$defs/id"
+        },
+        "type_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "side": {
+          "enum": [
+            "upper",
+            "lower"
+          ]
+        },
+        "frame": {
+          "type": "object",
+          "properties": {
+            "position_m": {
+              "$ref": "#/$defs/vec3"
+            },
+            "orientation_wxyz": {
+              "$ref": "#/$defs/quat"
+            }
+          },
+          "required": [
+            "position_m",
+            "orientation_wxyz"
+          ],
+          "patternProperties": {
+            "^x_": {}
+          },
+          "additionalProperties": false
+        },
+        "pin_diameter_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allowed_splay_deg": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "uniqueItems": true
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "min",
+                    "max"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "free": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "free"
+                  ],
+                  "patternProperties": {
+                    "^x_": {}
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_load_n": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modes": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "flown": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "stacked": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "patternProperties": {
+                "^x_": {}
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_elements_below": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Limite déclarée par le constructeur. null : inconnue."
+        },
+        "joint_parameters": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cotes propres à cet élément, lues par le modèle de jonction du type."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "type_version",
+        "side",
+        "frame",
+        "allowed_splay_deg",
+        "working_load_n"
+      ],
+      "patternProperties": {
+        "^x_": {}
+      },
+      "additionalProperties": false
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "quat": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[w, x, y, z]. La norme se vérifie par le lecteur."
+    },
+    "band": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

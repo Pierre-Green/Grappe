@@ -1,0 +1,12 @@
+[package]
+name = "grappe-rigging"
+version = "0.2.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Géométrie d'accrochage et statique des grappes d'enceintes"
+
+[dependencies]
+glam = { version = "0.33.7", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+# Relire un nombre rend exactement celui qui a été écrit.
+serde_json = { version = "1", features = ["float_roundtrip"] }

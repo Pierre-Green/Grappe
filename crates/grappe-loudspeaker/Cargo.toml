@@ -1,0 +1,12 @@
+[package]
+name = "grappe-loudspeaker"
+version = "0.2.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Dossier d'une enceinte : modèle 3D, origines acoustiques, relevés et directivité"
+
+[dependencies]
+glam = { version = "0.33.7", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+# En-tête des relevés.
+serde_json = { version = "1", features = ["float_roundtrip"] }

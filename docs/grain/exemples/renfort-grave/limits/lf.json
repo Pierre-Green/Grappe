@@ -1,0 +1,30 @@
+{
+  "compression": [
+    {
+      "band_hz": [
+        50,
+        500
+      ],
+      "compression_db": [
+        0,
+        0.5,
+        2
+      ],
+      "duration_s": 60,
+      "voltage_rms_v": [
+        10,
+        20,
+        40
+      ]
+    }
+  ],
+  "excursion": null,
+  "grain_version": "0.1.0",
+  "synthetic": true,
+  "test_signal": {
+    "crest_factor_db": 12,
+    "name": "exemple",
+    "standard": null
+  },
+  "thermal": null
+}

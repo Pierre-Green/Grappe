@@ -1,0 +1,66 @@
+{
+  "grain_version": "0.1.0",
+  "synthetic": false,
+  "type": "sa303.rigging",
+  "type_version": 1,
+  "name": "Accastillage SA303 : bielle avant et barre arrière",
+  "joint_model": {
+    "id": "front_link_rear_bar",
+    "version": 1
+  },
+  "sides": {
+    "upper": {
+      "holes": [
+        {
+          "id": "front",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "diameter_m": null
+        }
+      ],
+      "plate_thickness_m": 0.004,
+      "plate_count": null,
+      "material": "plate"
+    },
+    "lower": {
+      "holes": [
+        {
+          "id": "front",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "diameter_m": null
+        }
+      ],
+      "plate_thickness_m": 0.004,
+      "plate_count": null,
+      "material": "plate"
+    }
+  },
+  "pins": [
+    {
+      "id": "pin",
+      "diameter_m": 0.012,
+      "net_section_ratio": 0.86,
+      "material": "pin"
+    }
+  ],
+  "materials": {
+    "pin": {
+      "yield_strength_pa": null,
+      "ultimate_strength_pa": 1000000000.0
+    },
+    "plate": {
+      "yield_strength_pa": null,
+      "ultimate_strength_pa": 510000000.0
+    }
+  },
+  "parameters": {
+    "bar_thickness_m": 0.01
+  }
+}

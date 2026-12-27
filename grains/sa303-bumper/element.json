@@ -1,0 +1,325 @@
+{
+  "grain_version": "0.1.0",
+  "synthetic": false,
+  "id": "sa303-bumper",
+  "kind": "bumper",
+  "origin_note": "Centre du dessous du bumper",
+  "mechanical": {
+    "mass_kg": 75.18,
+    "cog_m": [
+      -0.01345,
+      0.0,
+      0.04906
+    ],
+    "dimensions_m": null,
+    "mass_includes": null
+  },
+  "interfaces": [
+    {
+      "id": "speaker_flown",
+      "side": "lower",
+      "modes": {
+        "flown": true,
+        "stacked": false
+      },
+      "type": "sa303.rigging",
+      "type_version": 1,
+      "frame": {
+        "position_m": [
+          0.338433,
+          0.0,
+          0.06
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": 0.012,
+      "allowed_splay_deg": [
+        0.0
+      ],
+      "working_load_n": null,
+      "max_elements_below": null,
+      "joint_parameters": {
+        "pivot_link_length_m": 0.081593,
+        "speaker_gap_m": 0.00372,
+        "front_pin_from_front_m": 0.012567,
+        "rear_pin_from_rear_m": 0.032604,
+        "pins_height_m": 0.06,
+        "rear_bars": [
+          {
+            "tilt_deg": 0.0,
+            "top_hole_along_m": 0.234624,
+            "top_hole_lateral_m": 0.001647
+          }
+        ]
+      }
+    },
+    {
+      "id": "speaker_stacked",
+      "side": "upper",
+      "modes": {
+        "flown": false,
+        "stacked": true
+      },
+      "type": "sa303.rigging",
+      "type_version": 1,
+      "frame": {
+        "position_m": [
+          0.338433,
+          0.0,
+          0.06
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": 0.012,
+      "allowed_splay_deg": [
+        0.0
+      ],
+      "working_load_n": null,
+      "max_elements_below": null,
+      "joint_parameters": {
+        "pivot_link_length_m": 0.081593,
+        "speaker_gap_m": 0.00372,
+        "front_pin_from_front_m": 0.012567,
+        "rear_pin_from_rear_m": 0.032604,
+        "pins_height_m": 0.06,
+        "rear_bars": [
+          {
+            "tilt_deg": 0.0,
+            "top_hole_along_m": 0.234624,
+            "top_hole_lateral_m": 0.001647
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar",
+      "type": "sa303.bumper-bar",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": [
+        0
+      ],
+      "working_load_n": null,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      },
+      "joint_parameters": {
+        "link_holes_m": [
+          [
+            0.21,
+            0.0,
+            0.06
+          ],
+          [
+            0.18,
+            0.0,
+            0.06
+          ],
+          [
+            -0.18,
+            0.0,
+            0.06
+          ],
+          [
+            -0.21,
+            0.0,
+            0.06
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shackle_1",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.13023,
+          0.0,
+          0.087
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_2",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.08193,
+          0.0,
+          0.087
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_3",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          0.03363,
+          0.0,
+          0.087
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_4",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.03363,
+          0.0,
+          0.087
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_5",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.08193,
+          0.0,
+          0.087
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    },
+    {
+      "id": "shackle_6",
+      "type": "sa303.shackle",
+      "type_version": 1,
+      "side": "upper",
+      "frame": {
+        "position_m": [
+          -0.13023,
+          0.0,
+          0.087
+        ],
+        "orientation_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "pin_diameter_m": null,
+      "allowed_splay_deg": {
+        "free": true
+      },
+      "working_load_n": 31871.6125,
+      "modes": {
+        "flown": true,
+        "stacked": false
+      }
+    }
+  ]
+}
