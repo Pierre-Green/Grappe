@@ -82,7 +82,6 @@ fn surface(id: &str, role: SurfaceRole, x: f64, z: f64, incline: f64, length: f6
 fn scene() -> Scene {
     Scene {
         clusters: vec![],
-        sounds: Vec::new(),
         equipment: Default::default(),
         layers: Vec::new(),
         mics: Vec::new(),

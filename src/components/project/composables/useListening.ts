@@ -1,4 +1,4 @@
-// Écouter la salle : un morceau du projet, joué comme il sonne au point choisi. Le
+// Écouter la salle : un morceau de l'ordinateur, joué comme il sonne au point choisi. Le
 // point est celui de la réponse affichée ; en changer ne coupe pas le morceau. Le son
 // se calcule et se joue dans Rust : ici, on dit seulement quoi écouter.
 
@@ -8,7 +8,7 @@ import { useIntervalFn, useStorage } from "@vueuse/core";
 import { api } from "@/lib/api";
 import { mono, sameMatrix } from "@/lib/matrix";
 import { coalesced } from "@/lib/objects";
-import type { ListeningOutput, PlayerStatus, Sound } from "@/lib/types";
+import type { ListeningOutput, PlayerStatus } from "@/lib/types";
 import { useSoundsStore } from "@/stores/library";
 import type { Prediction } from "./usePrediction";
 import type { Project } from "./useProject";
@@ -21,12 +21,13 @@ export function useListening(project: Project, prediction: Prediction, visible: 
   const active = ref(false);
   const playing = ref(false);
   const error = ref<string | null>(null);
-  /** Le morceau choisi ne se lit pas, ou n'est pas sur cet ordinateur. */
+  /** Le morceau choisi ne se lit pas, ou son fichier manque. */
   const soundError = ref<string | null>(null);
   const limited = ref(false);
   /** Niveau de la place écoutée par rapport à la moyenne du public, dB. */
   const placeDb = ref<number | null>(null);
-  const chosen = ref<string | null>(null);
+  /** Le dernier écouté, sur cet ordinateur : un projet ne cite aucun son. */
+  const chosen = useStorage("morceau-ecoute", "");
   const settings = reactive({
     original: false,
     leveled: false,
@@ -38,18 +39,13 @@ export function useListening(project: Project, prediction: Prediction, visible: 
   /** Numéro du lecteur ouvert dans Rust. */
   const player = ref<number | null>(null);
 
-  /** Ceux du projet, dans l'ordre d'ajout. */
-  const own = computed(() => {
-    const known = [...equipment.value.sounds, ...library.items];
-    return (scene.value?.sounds ?? []).flatMap((id) => known.find((s) => s.id === id) ?? []);
-  });
   /** Tout ce qui joue reçoit la même chose : le morceau sort sans largeur. */
   const flat = computed(() => {
     const sources = [...(scene.value?.arrays ?? []), ...(scene.value?.cabinets ?? [])].filter((s) => !layers.is("muted", s.id));
     return sources.length > 0 && sources.every((s) => sameMatrix(s.matrix, mono()));
   });
-  const others = computed(() => library.items.filter((s) => !scene.value?.sounds.includes(s.id)));
-  const sound = computed(() => own.value.find((s) => s.id === chosen.value) ?? own.value[0] ?? null);
+  const sounds = computed(() => library.items);
+  const sound = computed(() => sounds.value.find((s) => s.id === chosen.value) ?? sounds.value[0] ?? null);
 
   // --- Le morceau et la place ------------------------------------------------------
   const loading = ref(false);
@@ -130,25 +126,18 @@ export function useListening(project: Project, prediction: Prediction, visible: 
     soundError.value = null;
   }
 
-  /** Un son de la bibliothèque entre dans le projet dès qu'on s'en sert. */
   function choose(id: string) {
-    if (!scene.value) return;
-    if (!scene.value.sounds.includes(id)) scene.value.sounds.push(id);
     chosen.value = id;
     playing.value = true;
   }
-  function removeFromProject(id: string) {
-    if (scene.value) scene.value.sounds = scene.value.sounds.filter((s) => s !== id);
-  }
   async function add() {
     try {
-      const { sounds, problems } = await api.importSounds();
+      const { sounds: added, problems } = await api.importSounds();
       const before = sound.value?.id;
       await library.fetchAll();
-      sounds.forEach((s: Sound) => scene.value?.sounds.includes(s.id) || scene.value?.sounds.push(s.id));
-      if (sounds.length > 0) choose(sounds[0].id);
+      if (added.length > 0) choose(added[0].id);
       // Celui qui manquait vient d'arriver : même identifiant, à relire.
-      if (sounds.some((s) => s.id === before) && sound.value?.id === before) void load();
+      if (added.some((s) => s.id === before) && sound.value?.id === before) void load();
       error.value = problems.join(" · ") || null;
     } catch (e) {
       error.value = String(e);
@@ -178,7 +167,7 @@ export function useListening(project: Project, prediction: Prediction, visible: 
     void status.then((off) => off());
   });
 
-  return { active, playing, loading, error: computed(() => soundError.value ?? error.value), limited, placeDb, positionS, seek, player, settings, output, sound, own, others, flat, start, stop, toggle, choose, removeFromProject, add };
+  return { active, playing, loading, error: computed(() => soundError.value ?? error.value), limited, placeDb, positionS, seek, player, settings, output, sound, sounds, flat, start, stop, toggle, choose, add };
 }
 
 export type ListeningMode = ReturnType<typeof useListening>;

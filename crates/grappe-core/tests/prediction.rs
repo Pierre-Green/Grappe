@@ -89,7 +89,6 @@ fn floor() -> Surface {
 fn scene(arrays: Vec<PlacedArray>) -> Scene {
     Scene {
         clusters: vec![],
-        sounds: Vec::new(),
         equipment: Default::default(),
         layers: Vec::new(),
         mics: Vec::new(),

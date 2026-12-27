@@ -132,9 +132,6 @@ pub struct Scene {
     /// Équilibre tonal visé. `None` : chaque bande est seulement égalisée.
     #[serde(default)]
     pub target: Option<SceneTarget>,
-    /// Morceaux à écouter dans la salle, dans l'ordre d'ajout.
-    #[serde(default)]
-    pub sounds: Vec<String>,
     /// Les pièces du projet. Vide dans un projet d'avant : elles viennent alors de
     /// la bibliothèque.
     #[serde(default)]

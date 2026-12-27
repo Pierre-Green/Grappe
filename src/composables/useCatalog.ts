@@ -7,7 +7,7 @@ import { useBumperModelsStore, useCabinetsStore, useSpeakerModelsStore, useTarge
 
 /** Matériel d'un projet qui n'en a pas encore. */
 export const noEquipment = (): Equipment => ({
-  speakers: [], bumpers: [], bumperBars: [], adapters: [], cabinets: [], targets: [], folders: [], sounds: [],
+  speakers: [], bumpers: [], bumperBars: [], adapters: [], cabinets: [], targets: [], folders: [],
 });
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "fr", { numeric: true });

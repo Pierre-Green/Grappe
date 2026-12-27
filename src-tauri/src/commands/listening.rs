@@ -93,11 +93,11 @@ pub fn get_player_position(listener: State<Listener>, player: u32) -> Option<f64
     listener.with(player, Player::position_s)
 }
 
-/// Joue ce son de la bibliothèque ou du projet, en boucle. `None` : aucun.
+/// Joue ce son de la bibliothèque, en boucle. `None` : aucun.
 #[tauri::command(async)]
 pub fn set_player_sound(app: AppHandle, listener: State<Listener>, player: u32, id: Option<String>) -> Result<(), String> {
     let track = id.map(|id| {
-        let bytes = equipment::get(&app, &id)?.ok_or("ce morceau n'est pas sur cet ordinateur : ajoute son fichier pour l'écouter")?;
+        let bytes = equipment::get(&app, &id)?.ok_or("le fichier de ce son manque : importe-le de nouveau")?;
         let sound = decode(bytes)?;
         Ok::<_, String>(Arc::new(Track { sample_rate_hz: sound.sample_rate_hz, tracks: sound.tracks }))
     });

@@ -1,6 +1,5 @@
-//! Un morceau se lit dans les quatre formats, et reste hors du projet qui s'en sert.
+//! Un morceau se lit dans les quatre formats, et reste hors des projets.
 
-use grappe_core::equipment::{Equipment, Needs};
 use grappe_core::project::{read, write};
 use grappe_core::scene::Scene;
 use grappe_core::sound::{decode, Sound};
@@ -72,40 +71,15 @@ fn scene() -> Scene {
 }
 
 #[test]
-fn a_project_names_its_sounds_without_taking_their_files() {
-    let files = [wav(100, 1), wav(200, 1)];
-    let sheets: Vec<Sound> = files.iter().map(|f| Sound::read("Morceau", "wav", f).unwrap()).collect();
-    let library = Equipment { sounds: sheets.clone(), ..Default::default() };
-
-    // Une scène d'avant n'en a pas.
-    let mut scene = scene();
-    assert!(scene.sounds.is_empty());
-    scene.sounds.push(sheets[0].id.clone());
-    scene.equipment.complete(&Needs::of(&scene), &library, |_| Ok(None)).unwrap();
-    assert_eq!(scene.equipment.sounds, sheets[..1]);
-
+fn a_project_from_before_forgets_its_sounds() {
+    let mut old = serde_json::to_value(scene()).unwrap();
+    old["sounds"] = serde_json::json!(["a"]);
+    old["equipment"]["sounds"] = serde_json::json!([{"id": "a", "name": "Morceau"}]);
+    let opened: Scene = serde_json::from_value(old).unwrap();
+    assert_eq!(opened, scene());
     let mut archive = Cursor::new(Vec::new());
-    write(&mut archive, &scene, |hash| panic!("{hash} ne part pas")).unwrap();
-    let opened = |archive: Cursor<Vec<u8>>| {
-        let mut kept = Vec::new();
-        let scene = read(archive, "p", |hash, bytes| {
-            kept.push((hash.to_string(), bytes.to_vec()));
-            Ok(())
-        });
-        (scene.unwrap(), kept)
-    };
-    assert_eq!(opened(archive.clone()), (scene.clone(), Vec::new()));
-
-    // Un projet d'avant emportait le fichier : il se retrouve à l'ouverture.
-    let mut before = zip::ZipWriter::new_append(archive).unwrap();
-    before.start_file(format!("files/{}", sheets[0].id), zip::write::SimpleFileOptions::default()).unwrap();
-    std::io::Write::write_all(&mut before, &files[0]).unwrap();
-    assert_eq!(opened(before.finish().unwrap()), (scene.clone(), vec![(sheets[0].id.clone(), files[0].clone())]));
-
-    // Retiré, il n'est plus cité, même si la bibliothèque ne l'a pas.
-    scene.sounds.clear();
-    scene.equipment.prune(&Needs::of(&scene), &Equipment::default());
-    assert!(scene.equipment.sounds.is_empty());
+    write(&mut archive, &opened, |hash| panic!("{hash} ne part pas")).unwrap();
+    assert!(!serde_json::to_string(&read(archive, "p", |_, _| Ok(())).unwrap()).unwrap().contains("sounds"));
 }
 
 #[test]

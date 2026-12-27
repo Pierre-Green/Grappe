@@ -208,7 +208,6 @@ export function useProject() {
         scenery: [],
         autofilter: { enabled: false, firMinHz: 600, sampleRateHz: 96000, taps: 512, maxAttenuationDb: 6, boxesPerChannel: 1 },
         target: null,
-        sounds: [],
         equipment: noEquipment(),
         layers: [],
       };

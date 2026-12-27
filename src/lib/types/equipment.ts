@@ -1,6 +1,5 @@
 import type { Scene, TargetGroup, CabinetModel } from "./acoustics";
 import type { SpeakerData } from "./loudspeaker";
-import type { Sound } from "./sounds";
 import type { BumperBarModel, BumperModel, SpeakerModel } from "./rigging";
 
 /** Ce qu'une pièce présente en haut et en bas : deux pièces se montent si l'attache
@@ -40,7 +39,6 @@ export interface Equipment {
   cabinets: CabinetModel[];
   targets: TargetGroup[];
   folders: Folder[];
-  sounds: Sound[];
 }
 
 /** La scène telle qu'elle se calcule et s'enregistre. */

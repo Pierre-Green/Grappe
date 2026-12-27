@@ -1,7 +1,7 @@
 //! Les morceaux qu'on écoute dans la salle : WAV, AIFF, FLAC ou MP3, gardés tels quels.
 //!
 //! Un son est désigné par l'empreinte de son fichier : le même, importé deux fois, n'existe
-//! qu'une fois. Un projet cite ses sons sans emporter leurs fichiers.
+//! qu'une fois. Il appartient à l'ordinateur : aucun projet ne le cite.
 
 use crate::equipment::{fingerprint, is_fingerprint};
 use serde::{Deserialize, Serialize};

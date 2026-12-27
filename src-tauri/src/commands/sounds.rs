@@ -1,5 +1,5 @@
 //! Les morceaux de la bibliothèque. Leurs fichiers sont dans `project-files/`, avec ceux
-//! des projets : les ajouter à un projet ne les recopie pas.
+//! des projets, mais aucun projet ne les cite.
 
 use super::library::announce;
 use crate::{equipment, persistence};

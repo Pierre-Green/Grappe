@@ -22,7 +22,6 @@ files/<empreinte>     les fichiers lourds, nommés par le SHA-256 de leur conten
 | `cabinets` | Subs et point sources posés |
 | `targets` | Groupe de targets choisi |
 | `folders` | Mesures et modèle 3D de chaque enceinte qui en a |
-| `sounds` | Morceaux à écouter dans la salle |
 
 Un élément de `folders` :
 
@@ -37,11 +36,8 @@ Un élément de `folders` :
   le repère de l'enceinte ;
 - `mesh.source` : l'empreinte du modèle d'origine, qui n'est pas embarqué.
 
-Un élément de `sounds` : `id`, l'empreinte du fichier WAV, AIFF, FLAC ou MP3 d'origine, puis
-`name`, `format`, `durationS`, `channels`, `sampleRateHz` et `sizeBytes`. Le fichier
-n'est **pas** dans le projet : il reste dans la bibliothèque de l'ordinateur. Un projet d'avant
-l'emportait ; à l'ouverture il passe dans la bibliothèque. `scene.sounds` donne ceux du projet, dans l'ordre ; un son qui n'y
-est plus est retiré à l'enregistrement, même si la bibliothèque ne l'a pas.
+Les morceaux à écouter n'y sont pas : ils appartiennent à l'ordinateur. Les champs `sounds` d'un
+projet d'avant sont ignorés, et disparaissent au prochain enregistrement.
 
 Chaque grappe et chaque enceinte posée porte `matrix`, ce qu'elle reçoit du programme en
 mode écoute : une liste de `{ "channel": "L", "gainDb": -6 }`. Un canal absent vaut −∞ dB.

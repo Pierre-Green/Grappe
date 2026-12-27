@@ -1,9 +1,9 @@
 //! Le matériel des projets : le copier depuis la bibliothèque, et garder ses
 //! fichiers.
 //!
-//! Les relevés réduits, les ballons, les modèles 3D allégés et les sons sont dans `project-files/`, nommés
-//! par leur empreinte. Les brouillons et la bibliothèque de sons les y laissent ; un fichier projet les
-//! emporte, sauf les sons, et les y remet à l'ouverture.
+//! Les relevés réduits, les ballons et les modèles 3D allégés sont dans `project-files/`, nommés
+//! par leur empreinte. Un brouillon les y laisse ; un fichier projet les emporte, et les y remet à
+//! l'ouverture. Les sons y sont aussi, mais seule la bibliothèque les cite.
 
 use crate::persistence;
 use crate::speaker_files;
@@ -96,7 +96,6 @@ pub fn library(app: &AppHandle) -> Result<Equipment, String> {
         bumper_bars: persistence::list(app)?,
         cabinets: persistence::list(app)?,
         targets: persistence::list(app)?,
-        sounds: persistence::list(app)?,
         ..Default::default()
     })
 }

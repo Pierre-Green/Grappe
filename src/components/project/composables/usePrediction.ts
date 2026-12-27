@@ -132,9 +132,9 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
     }
   });
 
-  // Ni le modèle 3D embarqué ni les morceaux ne changent un niveau.
+  // Le modèle 3D embarqué ne change pas un niveau.
   const parts = computed(() => {
-    const { folders, sounds: _, ...sheets } = equipment.value;
+    const { folders, ...sheets } = equipment.value;
     return JSON.stringify([sheets, folders.map((f) => [f.data.origins, f.data.measurements, f.sets, f.balloons, f.data.balloons?.variant])]);
   });
   /** Ce que le calcul lit du projet : masquer, verrouiller ou ranger ne le relance pas. */

@@ -14,7 +14,6 @@ use grappe_rigging::bumper::{BumperBarModel, BumperModel};
 use crate::cabinet::CabinetModel;
 use grappe_rigging::cluster::Cluster;
 use grappe_loudspeaker::{check_id, SpeakerData};
-use crate::sound::Sound;
 use crate::speaker::SpeakerModel;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -40,9 +39,6 @@ pub struct Equipment {
     pub targets: Vec<TargetGroup>,
     /// Mesures et modèles 3D des enceintes qui en ont.
     pub folders: Vec<Folder>,
-    /// Les morceaux à écouter ; leur identifiant est l'empreinte de leur fichier, qui reste
-    /// sur l'ordinateur.
-    pub sounds: Vec<Sound>,
 }
 
 /// Le dossier d'une enceinte, tel que le projet l'emporte.
@@ -78,7 +74,6 @@ pub struct Needs {
     models: BTreeSet<String>,
     bumpers: BTreeSet<String>,
     target: Option<String>,
-    sounds: BTreeSet<String>,
 }
 
 impl Needs {
@@ -94,7 +89,6 @@ impl Needs {
     pub fn of(scene: &Scene) -> Self {
         let mut needs = Self::of_clusters(&scene.clusters);
         needs.models.extend(scene.cabinets.iter().map(|c| c.model_id.clone()));
-        needs.sounds = scene.sounds.iter().cloned().collect();
         needs.target = scene.target.as_ref().map(|t| t.group_id.clone());
         needs
     }
@@ -113,7 +107,7 @@ macro_rules! part {
         }
     )+};
 }
-part!(SpeakerModel, BumperModel, BumperBarModel, AdapterModel, CabinetModel, TargetGroup, Sound);
+part!(SpeakerModel, BumperModel, BumperBarModel, AdapterModel, CabinetModel, TargetGroup);
 
 fn find<'a, T: Part>(parts: &'a [T], id: &str) -> Option<&'a T> {
     parts.iter().find(|p| p.id() == id)
@@ -175,7 +169,6 @@ impl Equipment {
             take(&mut self.bumper_bars, &from.bumper_bars, bar_of(&self.bumpers, &id, &from.bumper_bars).as_ref());
         }
         take(&mut self.targets, &from.targets, &needs.target);
-        take(&mut self.sounds, &from.sounds, &needs.sounds);
         Ok(())
     }
 
@@ -191,8 +184,6 @@ impl Equipment {
         keep(&mut self.targets, &library.targets, |id| needs.target.as_deref() == Some(id));
         let bars: BTreeSet<String> = self.bumpers.iter().filter_map(|b| Some(b.bar(&self.bumper_bars)?.id.clone())).collect();
         keep(&mut self.bumper_bars, &library.bumper_bars, |id| bars.contains(id));
-        // Retiré à la main, donc vraiment : un son ne sert à aucun calcul.
-        self.sounds.retain(|s| needs.sounds.contains(&s.id));
         let Self { speakers, cabinets, folders, .. } = self;
         folders.retain(|f| {
             let id = &f.data.speaker_id;
@@ -282,8 +273,7 @@ impl Equipment {
         Ok(())
     }
 
-    /// Empreintes des fichiers que le projet emporte avec ce matériel. Pas les morceaux : ils
-    /// pèsent lourd, et les envoyer serait les distribuer.
+    /// Empreintes des fichiers que le projet emporte avec ce matériel.
     pub fn files(&self) -> BTreeSet<&str> {
         self.folders
             .iter()
@@ -310,8 +300,6 @@ impl Equipment {
         unique(&self.adapters)?;
         unique(&self.cabinets)?;
         unique(&self.targets)?;
-        unique(&self.sounds)?;
-        self.sounds.iter().try_for_each(Sound::check)?;
         self.cabinets.iter().try_for_each(CabinetModel::check)?;
         self.targets.iter().try_for_each(TargetGroup::check)?;
         self.folders.iter().try_for_each(|f| f.data.check())?;

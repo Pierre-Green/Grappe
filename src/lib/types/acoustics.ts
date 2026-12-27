@@ -186,8 +186,6 @@ export interface Scene {
   scenery: Scenery[];
   autofilter: AutofilterSettings;
   target: SceneTarget | null;
-  /** Morceaux à écouter, par leur empreinte. */
-  sounds: string[];
   /** Ordre, groupes, masqués et verrouillés (voir `useLayers`). */
   layers: Layer[];
 }

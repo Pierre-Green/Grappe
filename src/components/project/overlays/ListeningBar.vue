@@ -8,13 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import InfoTip from "@/components/ui/info-tip/InfoTip.vue";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { decimal, formatDb } from "@/lib/format";
 import { useProjectContext } from "../context";
 import TimeBar from "./TimeBar.vue";
 
 const { listening, prediction } = useProjectContext();
-const { playing, loading, error, limited, placeDb, positionS, player, settings, output, sound, own, others, flat } = listening;
+const { playing, loading, error, limited, placeDb, positionS, player, settings, output, sound, sounds, flat } = listening;
 const { point, mic } = prediction;
 
 const what = computed({
@@ -43,21 +43,13 @@ const place = computed(() => {
       <Button size="sm" :disabled="!sound" :aria-label="playing && sound ? 'Pause' : 'Lecture'" @click="listening.toggle">
         <Pause v-if="playing && sound" /><Play v-else />
       </Button>
-      <Select v-if="own.length + others.length > 0" :model-value="sound?.id" @update:model-value="listening.choose(String($event))">
+      <Select v-if="sounds.length > 0" :model-value="sound?.id" @update:model-value="listening.choose(String($event))">
         <SelectTrigger size="sm" class="w-56" aria-label="Morceau"><SelectValue placeholder="Choisir un morceau" /></SelectTrigger>
         <SelectContent>
-          <SelectGroup v-if="own.length > 0">
-            <SelectLabel>Dans le projet</SelectLabel>
-            <SelectItem v-for="s in own" :key="s.id" :value="s.id">{{ s.name }}</SelectItem>
-          </SelectGroup>
-          <SelectGroup v-if="others.length > 0">
-            <SelectLabel>Bibliothèque</SelectLabel>
-            <SelectItem v-for="s in others" :key="s.id" :value="s.id">{{ s.name }}</SelectItem>
-          </SelectGroup>
+          <SelectItem v-for="s in sounds" :key="s.id" :value="s.id">{{ s.name }}</SelectItem>
         </SelectContent>
       </Select>
       <Button size="sm" variant="outline" @click="listening.add">Ajouter des sons…</Button>
-      <Button v-if="sound" size="sm" variant="ghost" @click="listening.removeFromProject(sound.id)">Retirer du projet</Button>
     </div>
     <SegmentedControl v-model="what" label="Ce qu'on entend" :options="[{ value: 'place', label: 'À cette place' }, { value: 'original', label: 'Son d\'origine' }]" />
     <span v-if="!settings.original" class="flex items-center">

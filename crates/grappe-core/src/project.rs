@@ -78,9 +78,7 @@ pub fn read(
     let scene = parse(&entry(&mut archive, PROJECT, MAX_PROJECT_BYTES)?, name)?;
     // Seuls les fichiers que le projet désigne sont lus, par leur empreinte : aucun
     // nom de l'archive ne devient un chemin.
-    // Les projets d'avant emportaient aussi leurs morceaux.
-    let sounds = scene.equipment.sounds.iter().map(|s| s.id.as_str());
-    for hash in scene.files().into_iter().chain(sounds) {
+    for hash in scene.files() {
         let path = format!("files/{hash}");
         // Un projet a pu s'écrire alors qu'un fichier manquait déjà.
         if archive.index_for_name(&path).is_none() {

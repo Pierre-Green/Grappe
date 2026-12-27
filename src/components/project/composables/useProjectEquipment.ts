@@ -123,7 +123,7 @@ export function useProjectEquipment(scene: Ref<Scene | null>, history: History, 
     const s = scene.value;
     if (!s) return "";
     const parts = [...s.clusters.flatMap((c) => [...c.speakerModelIds, c.bumperModelId]), ...s.cabinets.map((c) => c.modelId)];
-    return JSON.stringify([[...new Set(parts)].sort(), s.target?.groupId, s.sounds]);
+    return JSON.stringify([[...new Set(parts)].sort(), s.target?.groupId]);
   });
   watch([scene, needs], () => void complete());
   watch([scene, equipment], () => {
