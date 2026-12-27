@@ -8,6 +8,7 @@ import { decimal, formatDb } from "@/lib/format";
 import { footingAt } from "@/lib/surfaces";
 import type { SavedView, View } from "@/lib/Viewport";
 import ActionMenu from "@/components/common/ActionMenu.vue";
+import LoadingNotice from "@/components/common/LoadingNotice.vue";
 import ViewCube from "@/components/common/ViewCube.vue";
 import { useMenus, useProjectContext } from "../context";
 import { useSpeakerModels } from "../composables/useSpeakerModels";
@@ -16,9 +17,21 @@ import { SceneViewer, type HoverInfo, type MicView, type ViewerTarget } from "./
 const { project, prediction } = useProjectContext();
 const { roomMenu } = useMenus();
 const { scene, layers } = project;
-const { display, result, point, pointSurface, mic, againstTarget } = prediction;
+const { display, result, point, pointSurface, mic, againstTarget, answered } = prediction;
 
-const models = useSpeakerModels(result, project.equipment);
+const { models, loading: modelsLoading } = useSpeakerModels(result, project.equipment);
+
+/** Le projet dont tout s'est déjà affiché : le modifier ensuite ne remontre pas le chargement. */
+const ready = ref<string | null>(null);
+const step = computed(() => {
+  const id = scene.value?.id;
+  if (!id || ready.value === id) return null;
+  if (answered.value !== id) return "Calcul de la prédiction…";
+  return modelsLoading.value || project.scenery.loading.value ? "Chargement des modèles 3D…" : null;
+});
+watch([() => scene.value?.id, step], ([id, now]) => {
+  if (id && !now) ready.value = id;
+}, { immediate: true });
 
 const host = ref<HTMLElement>();
 const cube = ref<InstanceType<typeof ViewCube>>();
@@ -199,6 +212,9 @@ const surfaceName = (id: string) => scene.value?.surfaces.find((s) => s.id === i
         ref="cube" class="absolute top-2 right-2"
         :own-home="!!home" @view="goTo" @home="goHome()" @set-home="setHome" @reset-home="resetHome" @turn="turn"
       />
+      <div v-if="step" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <LoadingNotice :label="step" />
+      </div>
     </div>
   </ActionMenu>
 </template>

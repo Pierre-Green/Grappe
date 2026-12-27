@@ -10,6 +10,8 @@ export function useSpeakerModels(result: Ref<PredictionResult | null>, equipment
   const models = shallowRef(new Map<string, THREE.BufferGeometry>());
   /** Empreinte du fichier montré, ou en cours de lecture. */
   const known = new Map<string, string | null>();
+  /** Lus ou refusés, par enceinte et empreinte. */
+  const settled = shallowRef(new Set<string>());
   let stopped = false;
 
   async function load(id: string, file: string | null) {
@@ -29,6 +31,7 @@ export function useSpeakerModels(result: Ref<PredictionResult | null>, equipment
     if (geometry) next.set(id, geometry);
     else next.delete(id);
     models.value = next;
+    settled.value = new Set(settled.value).add(JSON.stringify([id, file]));
     before?.dispose();
   }
 
@@ -38,6 +41,10 @@ export function useSpeakerModels(result: Ref<PredictionResult | null>, equipment
     const light = (id: string) => equipment.value.folders.find((f) => f.data.speakerId === id)?.mesh?.light ?? null;
     return JSON.stringify([...new Set(boxes.map((b) => b.modelId))].sort().map((id) => [id, light(id)]));
   });
+  /** Il en reste à lire. */
+  const loading = computed(() =>
+    (JSON.parse(shown.value) as [string, string | null][]).some((m) => m[1] && !settled.value.has(JSON.stringify(m))),
+  );
   watch(shown, (now) => {
     for (const [id, file] of JSON.parse(now) as [string, string | null][]) {
       if ((known.get(id) ?? null) !== file) void load(id, file);
@@ -47,5 +54,5 @@ export function useSpeakerModels(result: Ref<PredictionResult | null>, equipment
     stopped = true;
     models.value.forEach((g) => g.dispose());
   });
-  return models;
+  return { models, loading };
 }

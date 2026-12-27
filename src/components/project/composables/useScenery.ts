@@ -34,6 +34,8 @@ export function useScenery(scene: Ref<Scene | null>) {
     }
   }
   const files = computed(() => [...new Set(scene.value?.scenery.map((s) => s.file))].join());
+  /** Il en reste à lire. */
+  const loading = computed(() => files.value.split(",").some((f) => f && !geometries.value.has(f) && !failed.value.has(f)));
   watch(files, (now) => {
     for (const file of now.split(",").filter(Boolean)) if (!geometries.value.has(file)) void read(file);
   }, { immediate: true });
@@ -73,5 +75,5 @@ export function useScenery(scene: Ref<Scene | null>) {
     return { added, problems };
   }
 
-  return { geometries, importing, failed, add };
+  return { geometries, importing, loading, failed, add };
 }

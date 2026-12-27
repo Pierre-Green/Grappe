@@ -28,6 +28,8 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
   });
   const result = shallowRef<PredictionResult | null>(null);
   const error = ref<string | null>(null);
+  /** Le projet du dernier calcul fini, réussi ou non. */
+  const answered = ref<string | null>(null);
   /** Le point cliqué, et la surface qui le porte. */
   const clicked = shallowRef<{ at: Point3; surfaceId: string | null } | null>(null);
   const micId = ref<string | null>(null);
@@ -95,9 +97,12 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
       if (scene.value === current) {
         result.value = r;
         error.value = null;
+        answered.value = current.id;
       }
     } catch (e) {
-      if (scene.value === current) error.value = String(e);
+      if (scene.value !== current) return;
+      error.value = String(e);
+      answered.value = current.id;
     }
   });
 
@@ -157,7 +162,7 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
     },
   );
 
-  return { display, result, error, point, pointSurface, mic, probe, probeMic, againstTarget, response, autofilter, autofilterError, gains, filters, parts, heard };
+  return { display, result, error, answered, point, pointSurface, mic, probe, probeMic, againstTarget, response, autofilter, autofilterError, gains, filters, parts, heard };
 }
 
 export type Prediction = ReturnType<typeof usePrediction>;

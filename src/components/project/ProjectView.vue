@@ -5,6 +5,7 @@
 import { computed, onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import ActionMenu from "@/components/common/ActionMenu.vue";
+import LoadingNotice from "@/components/common/LoadingNotice.vue";
 import ArrayViewer from "@/components/array-viewer/ArrayViewer.vue";
 import { provideEditor } from "@/components/cluster-editor/context";
 import { Button } from "@/components/ui/button";
@@ -158,6 +159,7 @@ onMounted(project.init);
           </div>
           <p v-if="projectError" role="alert" class="text-destructive">{{ projectError }}</p>
         </template>
+        <LoadingNotice v-else label="Ouverture du projet…" />
       </div>
     </div>
   </div>
