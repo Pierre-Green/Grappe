@@ -25,6 +25,10 @@ tauri-plugin-dialog = "2"
 tauri-plugin-updater = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"
+# Les GLL en ligne. Mêmes options que `tauri-plugin-updater`, qui les amène déjà.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
 # Carte son : sweep joué et micro enregistré en même temps, et écoute de la salle.
 cpal = "0.18"
 rtrb = "0.4"

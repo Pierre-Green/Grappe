@@ -16,6 +16,8 @@ Code : `crates/grappe-acoustics/src/gll`. Les tests écrivent leur propre GLL in
 - **Un GLL déjà importé** : pour chaque pièce du même nom, au choix, remplacer celle de la
   bibliothèque, en faire une copie numérotée (« K2 (1) »), ou ne pas l'importer. Remplacer garde la
   marque, les étiquettes et les mesures ; un projet garde sa version et propose la nouvelle.
+- **« GLL en ligne »** : les mêmes imports, depuis les fichiers du dossier [`gll`](../gll/README.md).
+  Grappe retient ce qui en vient (`gll-online.json`) et signale la version suivante.
 - **Éditeur d'enceinte, « Fabriquer un ballon », « Fichier GLL »** : le ballon d'une caisse va
   sur une fiche existante. Les faces avant coïncident, même si les profondeurs diffèrent.
 

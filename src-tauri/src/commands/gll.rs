@@ -2,6 +2,7 @@
 
 use super::editor;
 use super::library::announce;
+use super::online::{self, Origin};
 use super::project::name_of;
 use crate::persistence::{self, Entity, EntityKind};
 use crate::speaker_files as files;
@@ -16,6 +17,7 @@ use grappe_rigging::bumper::BumperModel;
 use grappe_rigging::speaker::{check_joint, BelowCompatibility, SplayRange};
 use grappe_loudspeaker::{check_id, BalloonFile, Mesh, SpeakerData};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, State};
@@ -28,9 +30,11 @@ pub const EXTENSIONS: &[&str] = &["gll", "GLL"];
 #[derive(Default)]
 pub struct OpenGll(Mutex<(u32, Option<Arc<Opened>>)>);
 
-struct Opened {
+pub struct Opened {
     file: String,
     gll: Gll,
+    /// Pris dans les GLL en ligne.
+    origin: Option<Origin>,
 }
 
 #[derive(Serialize)]
@@ -41,6 +45,8 @@ pub struct GllContent {
     company: String,
     boxes: Vec<GllBox>,
     frames: Vec<GllFrame>,
+    /// Les pièces déjà prises dans ce GLL en ligne, à mettre à jour.
+    imported: Vec<String>,
 }
 
 /// Un cadre d'accroche, dont on peut faire un bumper.
@@ -333,14 +339,29 @@ fn read(path: &Path) -> Result<Gll, String> {
 #[tauri::command(async)]
 pub fn open_gll(open: State<OpenGll>, path: PathBuf) -> Result<GllContent, String> {
     let file = name_of(&path);
-    let gll = read(&path).map_err(|e| format!("« {file} » ne s'ouvre pas : {e}"))?;
-    let opened = Opened { file: file.clone(), gll };
+    let gll = read(&path).map_err(|e| unreadable(&file, e))?;
+    present(&open, Opened { file, gll, origin: None }, None, vec![])
+}
+
+fn unreadable(file: &str, e: String) -> String {
+    format!("« {file} » ne s'ouvre pas : {e}")
+}
+
+/// Un GLL déjà en mémoire.
+pub fn parse(file: String, bytes: Vec<u8>) -> Result<Opened, String> {
+    let gll = Gll::read(bytes).map_err(|e| unreadable(&file, e))?;
+    Ok(Opened { file, gll, origin: None })
+}
+
+/// Le garde ouvert, et dit ce qu'il contient.
+pub fn present(open: &OpenGll, opened: Opened, origin: Option<Origin>, imported: Vec<String>) -> Result<GllContent, String> {
+    let opened = Opened { origin, ..opened };
     let boxes = opened.gll.boxes.iter().map(|b| GllBox {
         name: opened.name(b), detail: b.detail.clone(), size_mm: b.size_m().map(|s| s.map(|v| (v * 1000.0).round())),
         mass_kg: b.mass_kg, sources: b.sources.len(), refusal: opened.gll.refusal(b),
     }).collect();
-    let (company, frames) = (opened.gll.company.clone(), opened.frames());
-    Ok(GllContent { ticket: open.keep(opened)?, file, company, boxes, frames })
+    let (file, company, frames) = (opened.file.clone(), opened.gll.company.clone(), opened.frames());
+    Ok(GllContent { ticket: open.keep(opened)?, file, company, boxes, frames, imported })
 }
 
 /// Rend la mémoire du fichier.
@@ -402,6 +423,11 @@ fn shelved(app: &AppHandle) -> Result<Vec<Shelved>, String> {
     let cabinets = persistence::list::<CabinetModel>(app)?.into_iter().map(|c| (EntityKind::Cabinets, c.id, c.name, c.brand));
     let bumpers = persistence::list::<BumperModel>(app)?.into_iter().map(|b| (EntityKind::Bumpers, b.id, b.name, b.brand));
     Ok(speakers.chain(cabinets).chain(bumpers).collect())
+}
+
+/// Les identifiants des pièces qu'un GLL peut donner.
+pub fn part_ids(app: &AppHandle) -> Result<BTreeSet<String>, String> {
+    Ok(shelved(app)?.into_iter().map(|p| p.1).collect())
 }
 
 /// « K1 (1) », ou le premier numéro libre.
@@ -540,6 +566,13 @@ pub fn import_gll_cabinets(app: AppHandle, open: State<OpenGll>, ticket: u32, wa
         app.emit("speaker-data-saved", id).map_err(|e| e.to_string())?;
     }
     bumpers.iter().try_for_each(|b| persistence::save(&app, b))?;
+    if let Some(origin) = &opened.origin {
+        let taken = wanted.iter().chain(&frames).filter(|w| w.action != Action::Keep).map(|w| w.id.clone());
+        // Les pièces sont là : au pire, la prochaine version ne sera pas signalée.
+        if let Err(e) = online::remember(&app, origin, taken) {
+            eprintln!("gll-online.json : {e}");
+        }
+    }
     announce(&app)
 }
 

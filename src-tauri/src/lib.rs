@@ -42,6 +42,7 @@ pub fn run() {
         .manage(commands::parts::AskedParts::default())
         .manage(commands::loudspeaker::PendingImport::default())
         .manage(commands::gll::OpenGll::default())
+        .manage(commands::online::Catalogue::default())
         .manage(commands::measure::Bench::default())
         .manage(commands::listening::Listener::default())
         .manage(commands::update::PendingUpdate::default())
@@ -134,6 +135,8 @@ pub fn run() {
             commands::gll::find_gll_existing,
             commands::gll::import_gll_cabinets,
             commands::gll::import_gll_balloons,
+            commands::online::list_online_gll,
+            commands::online::open_online_gll,
             commands::loudspeaker::make_speaker_balloon,
             commands::loudspeaker::compute_speaker_radiation,
             commands::loudspeaker::list_speaker_meshes,

@@ -79,6 +79,23 @@ export interface GllContent {
   company: string;
   boxes: GllBox[];
   frames: GllFrame[];
+  /** Les pièces déjà prises dans ce GLL en ligne, à mettre à jour. */
+  imported: string[];
+}
+/** Les GLL d'un constructeur, en ligne. */
+export interface OnlineBrand {
+  id: string;
+  name: string;
+  version: string;
+  files: OnlineFile[];
+}
+export interface OnlineFile {
+  id: string;
+  name: string;
+  bytes: number;
+  sha256: string;
+  /** `outdated` : importé dans une version précédente. */
+  status: "new" | "imported" | "outdated";
 }
 /** Un cadre d'accroche, dont on peut faire un bumper. */
 export interface GllFrame {

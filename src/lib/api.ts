@@ -42,6 +42,7 @@ import type {
   GllContent,
   GllExisting,
   GllWanted,
+  OnlineBrand,
   SpeakerData,
   SpeakerView,
   GainProposal,
@@ -107,7 +108,7 @@ export const api = {
   downloadUpdate: () => invoke<void>("download_update"),
   /** Ferme les autres fenêtres, installe et relance. */
   installUpdate: () => invoke<void>("install_update"),
-  openLibrary: (part: "parts" | "targets" | "sounds") => invoke<void>("open_library", { part }),
+  openLibrary: (part: "parts" | "online" | "targets" | "sounds") => invoke<void>("open_library", { part }),
   // Éditeurs, chacun dans sa fenêtre, et ce que donne la pièce telle qu'éditée.
   openEditor: (kind: PartKind, id: string) => invoke<void>("open_editor", { kind, id }),
   /** Quels bumpers se goupillent vraiment sur cette enceinte. */
@@ -242,6 +243,9 @@ export const api = {
   /** Choisir un GLL, puis dire quoi en prendre. `ticket` désigne le fichier ouvert. */
   pickGll: () => invoke<string | null>("pick_gll"),
   openGll: (path: string) => invoke<GllContent>("open_gll", { path }),
+  /** Les GLL des constructeurs, en ligne. `refresh` : relire la liste. */
+  listOnlineGll: (refresh: boolean) => invoke<OnlineBrand[]>("list_online_gll", { refresh }),
+  openOnlineGll: (brand: string, file: string) => invoke<GllContent>("open_online_gll", { brand, file }),
   closeGll: (ticket: number) => invoke<void>("close_gll", { ticket }),
   /** Ce que la bibliothèque a déjà sous le nom de ces caisses et de ces cadres, dans le même ordre. */
   findGllExisting: (ticket: number, boxes: number[], frames: number[]) =>

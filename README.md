@@ -72,6 +72,10 @@ avec son ballon mesuré et son modèle 3D, et ses cadres deviennent des bumpers.
 donner son ballon à une fiche existante. Ce qui est repris et ce qui ne l'est pas :
 [docs/format-gll.md](docs/format-gll.md).
 
+Les GLL rangés dans [`gll`](gll/README.md) se téléchargent depuis la bibliothèque, « GLL en
+ligne ». L'application lit ce dossier au tag de sa propre version : une nouvelle version de Grappe
+apporte les mises à jour des constructeurs. Sans Internet, seule cette liste manque.
+
 ## Organisation du code
 
 | Dossier | Rôle |
@@ -85,6 +89,7 @@ donner son ballon à une fiche existante. Ce qui est repris et ce qui ne l'est p
 | `crates/grain-format` | Une proposition plus complète du format, dont l'application ne lit que les ballons ([spec](docs/grain/spec-0.1.md)) |
 | `crates/grappe-cli` | Mis de côté : les commandes de `grain-format`, et la somme complexe de ballons mesurés (`grappe-acoustics`) |
 | `grains` | Les éléments SA303 au format Grain, à empaqueter |
+| `gll` | Les GLL des constructeurs proposés en ligne, par marque et par version ([mode d'emploi](gll/README.md)) |
 | `src-tauri` | Commandes, fichiers JSON de l'utilisateur, catalogue livré (`assets`) |
 | `src/components/project` | L'espace de travail |
 | `src/components/cluster-editor` | Montage d'une grappe : formulaire, accroche, enceintes |

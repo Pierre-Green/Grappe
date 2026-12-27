@@ -47,7 +47,13 @@ async function findExisting(now: GllContent) {
   if (!several) return;
   try {
     const found = await api.findGllExisting(now.ticket, now.boxes.map((_, i) => i), now.frames.map((_, i) => i));
-    if (content.value === now) existing.value = found;
+    if (content.value !== now) return;
+    existing.value = found;
+    // Une mise à jour : ce qu'on en avait pris est coché.
+    const mine = (all: (GllExisting | null)[]) => all.flatMap((e, i) => (e && now.imported.includes(e.id) ? [i] : []));
+    if (now.imported.length === 0 || chosen.value.length > 0) return;
+    chosen.value = mine(found.boxes);
+    picked.value = mine(found.frames);
   } catch (e) {
     if (content.value === now) error.value = String(e);
   }

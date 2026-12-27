@@ -4,8 +4,12 @@ import { listen } from "@tauri-apps/api/event";
 import { coalesced } from "@/lib/objects";
 import { fetchLibrary } from "@/stores/library";
 
-export function useLibrarySync() {
-  const refresh = coalesced(async () => void (await fetchLibrary().catch(console.error)));
-  const heard = listen("library-saved", refresh);
+/** À chaque changement de la bibliothèque, de n'importe quelle fenêtre. */
+export function useLibraryChange(changed: () => void) {
+  const heard = listen("library-saved", changed);
   onScopeDispose(() => void heard.then((stop) => stop()));
+}
+
+export function useLibrarySync() {
+  useLibraryChange(coalesced(async () => void (await fetchLibrary().catch(console.error))));
 }

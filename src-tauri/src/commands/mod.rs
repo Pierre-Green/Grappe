@@ -8,6 +8,7 @@ pub mod library;
 pub mod listening;
 pub mod loudspeaker;
 pub mod measure;
+pub mod online;
 pub mod parts;
 pub mod project;
 pub mod rigging;

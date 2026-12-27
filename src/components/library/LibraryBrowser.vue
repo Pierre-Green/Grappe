@@ -14,9 +14,11 @@ import { api } from "@/lib/api";
 import type { MenuItem } from "@/lib/menu";
 import type { SingleSource } from "@/lib/sources";
 import type { Cluster, Compartment, GllContent, GllWanted, PartKey } from "@/lib/types";
+import { useOnlineGll, useOnlineGllSync } from "@/composables/useOnlineGll";
 import GllDialog from "@/components/common/GllDialog.vue";
 import ImportPartsDialog from "./ImportPartsDialog.vue";
 import NewPartDialog from "./NewPartDialog.vue";
+import OnlineGllDialog from "./OnlineGllDialog.vue";
 import SendPartsDialog from "./SendPartsDialog.vue";
 import { useParts, type Part } from "./useParts";
 
@@ -34,6 +36,9 @@ const { sources, rigging, sending, importing, gll, failure, notice } = library;
 const { groupClusters, composition } = useSourceCatalog();
 const search = ref("");
 const creating = ref(false);
+const online = ref(false);
+const { outdated, refresh } = useOnlineGll();
+useOnlineGllSync();
 const loaded = ref(false);
 
 type Entry = { key: string; name: string; hint: string; words: string } & ({ cluster: Cluster; part?: undefined } | { part: Part; cluster?: undefined });
@@ -174,10 +179,12 @@ function created(p: PartKey) {
 }
 
 onMounted(async () => {
+  // Ne retient rien : hors connexion, seule la liste en ligne manque.
+  void refresh();
   await library.load();
   loaded.value = true;
 });
-defineExpose({ pick: library.pick, receive: (path: string) => (importing.value = path) });
+defineExpose({ pick: library.pick, showOnline: () => (online.value = true), receive: (path: string) => (importing.value = path) });
 </script>
 
 <template>
@@ -198,6 +205,9 @@ defineExpose({ pick: library.pick, receive: (path: string) => (importing.value =
       <div class="flex gap-2">
         <Input v-model="search" type="search" :placeholder="adding ? 'Chercher partout : 12u, 60m, CCA…' : 'Chercher une pièce'" aria-label="Chercher dans la bibliothèque" class="flex-1" />
         <Button variant="outline" title="Des pièces (.grain) ou un GLL d'EASE" @click="library.pick">Importer…</Button>
+        <Button variant="outline" title="Les GLL des constructeurs, à télécharger" @click="online = true">
+          GLL en ligne<span v-if="outdated.length > 0" class="rounded-full bg-primary px-1.5 text-xs text-primary-foreground tabular-nums" :title="`${outdated.length} à mettre à jour`">{{ outdated.length }}</span>
+        </Button>
         <Button variant="outline" @click="creating = true">Nouvelle pièce</Button>
       </div>
       <div v-if="kinds.length > 0" class="flex flex-wrap gap-1.5" role="group" aria-label="Types de pièces">
@@ -244,6 +254,7 @@ defineExpose({ pick: library.pick, receive: (path: string) => (importing.value =
 
     <NewPartDialog v-model:open="creating" @created="created" />
     <SendPartsDialog :part="sending" :others="library.others.value" :bar="library.bar.value?.name" @close="sending = null" @sent="library.sent" />
+    <OnlineGllDialog v-model:open="online" @opened="gll = $event" />
     <GllDialog v-model:content="gll" several :take="takeGll" />
     <ImportPartsDialog v-model:path="importing" @imported="library.imported" />
   </div>
