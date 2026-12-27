@@ -21,6 +21,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # Les GLL pèsent près d'un Go : seul leur contrôle les télécharge.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.gll
       - name: Le changelog se fabrique à partir d'eux
         env:
           FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -35,11 +40,40 @@ jobs:
           done
           exit $failed
 
+  gll:
+    name: GLL en ligne
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # Les GLL pèsent près d'un Go : seul leur contrôle les télécharge.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.gll
+      - name: Ce que les manifests annoncent est là, intact
+        env:
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # Lancé à la main, ou historique réécrit : rien à comparer.
+          git cat-file -e "$FROM^{commit}" 2>/dev/null || exit 0
+          if git diff --quiet "$FROM" "$TO" -- gll scripts/gll.mjs; then exit 0; fi
+          git sparse-checkout disable
+          node scripts/gll.mjs check
+
   interface:
     name: Interface
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Les GLL pèsent près d'un Go : seul leur contrôle les télécharge.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.gll
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@v7
         with:
@@ -57,6 +91,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Les GLL pèsent près d'un Go : seul leur contrôle les télécharge.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.gll
       - uses: ./.github/actions/linux
       - run: rustup toolchain install stable --profile minimal --component clippy
       - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
