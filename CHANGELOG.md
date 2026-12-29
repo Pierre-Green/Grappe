@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.0](https://github.com/Pierre-Green/Grappe/compare/v0.7.0...v0.8.0) (2026-12-29)
+
+
+### Nouveautés
+
+* les GLL de L-Acoustics, d&b audiotechnik, Meyer Sound et Adamson en ligne ([9b68f0b](https://github.com/Pierre-Green/Grappe/commit/9b68f0b82c0e444fc4c19ba4accba88cc0d57ad5))
+* télécharger les GLL des constructeurs depuis la bibliothèque, et signaler leurs mises à jour ([63dff7f](https://github.com/Pierre-Green/Grappe/commit/63dff7f7fd6777884cfe5170ec0017c23246a311))
+* un indicateur de chargement dans la vue 3D à l'ouverture d'un projet ([1f5c9f7](https://github.com/Pierre-Green/Grappe/commit/1f5c9f7f015df59ceed7fb5f49402ed83020bdc1))
+
 ## [0.7.0](https://github.com/Pierre-Green/Grappe/compare/v0.6.0...v0.7.0) (2026-12-27)
 
 
