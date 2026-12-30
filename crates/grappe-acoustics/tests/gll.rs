@@ -261,6 +261,16 @@ fn a_box_with_two_sources_radiates_what_it_describes() {
     }
 }
 
+/// Un sub livré sans filtre monte un peu, une petite enceinte beaucoup plus.
+#[test]
+fn a_sub_without_its_filter_is_still_a_sub() {
+    for (top_hz, sub) in [(120.0, true), (420.0, true), (6000.0, false)] {
+        let field = |_: DVec3, f: f64| Complex64::from(1.0 / (1.0 + (f / top_hz).powi(8)));
+        let gll = Gll::read(file(&[box_type("Caisse", &[("a", [0.0; 6])])], &[definition("a", 2, &meridians(0), field)])).unwrap();
+        assert_eq!(gll.is_sub(&gll.boxes[0]).unwrap(), sub, "{top_hz} Hz");
+    }
+}
+
 /// Tout ce qu'un fichier abrège : par quart, tout autour de l'axe, devant seulement ; et une
 /// source couchée d'un quart de tour, dont le haut part à droite.
 #[test]

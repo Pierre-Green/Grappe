@@ -17,8 +17,9 @@ use std::f64::consts::TAU;
 const SILENT_DB: f64 = 40.0;
 /// Un creux plus profond dans la bande vient de sources qui s'annulent.
 const NULL_DB: f64 = 15.0;
-/// Un sub ne monte pas plus haut.
-const SUB_BELOW_HZ: f64 = 400.0;
+/// Un sub ne monte pas plus haut. Sans filtre, le T-SUB de d&b atteint 408 Hz ; une enceinte large
+/// bande dépasse toujours plusieurs kHz.
+const SUB_BELOW_HZ: f64 = 1000.0;
 
 /// Ce que la caisse dit d'elle-même, pour en faire une fiche.
 #[derive(Clone, Debug, PartialEq)]
