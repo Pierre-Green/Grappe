@@ -102,21 +102,6 @@ impl Opened {
         if shared && one.detail != one.name { format!("{} ({})", one.name, one.detail) } else { one.name.clone() }
     }
 
-    /// Ses angles, si c'est une boîte de grappe : elle s'accroche à une autre, et n'est pas un sub.
-    fn splays(&self, one: &BoxType, is_sub: bool) -> Option<Vec<f64>> {
-        let splays = self.gll.splays(one);
-        // Des côtés droits et de grands angles : une enceinte ordinaire, montée par paire.
-        let pairs = one.taper_deg() < 0.5 && splays.last().is_some_and(|s| *s > 10.0);
-        (!is_sub && !pairs && !splays.is_empty()).then_some(splays)
-    }
-
-    /// Le rang des boîtes de grappe.
-    fn arrays(&self) -> Vec<usize> {
-        self.gll.boxes.iter().enumerate()
-            .filter(|(_, b)| b.size_m().is_some() && b.mass_kg.is_some() && self.gll.is_sub(b).is_ok_and(|sub| self.splays(b, sub).is_some()))
-            .map(|(i, _)| i).collect()
-    }
-
     /// Ses cotes, si elles se lisent.
     fn dimensions(&self, id: String, one: &BoxType, kind: SpeakerKind) -> Option<NewSpeaker> {
         let [width, height, depth] = one.size_m()?.map(|v| (v * 1000.0).round());
@@ -189,7 +174,7 @@ impl Opened {
     }
 
     fn frames(&self) -> Vec<GllFrame> {
-        let arrays = self.arrays();
+        let arrays = self.gll.arrays();
         self.gll.frames.iter().map(|f| {
             let boxes: Vec<usize> = arrays.iter().copied().filter(|i| self.gll.carries(f, &self.gll.boxes[*i])).collect();
             let first = boxes.first().map(|i| &self.gll.boxes[*i]);
@@ -237,7 +222,7 @@ impl Opened {
         let one = self.at(index)?;
         let [width, height, depth] = one.size_m().ok_or_else(|| format!("« {} » : ses cotes sont illisibles", one.name))?.map(|v| (v * 1000.0).round());
         let (sheet, name, brand) = (&made.sheet, self.name(one), brand(&self.gll.company));
-        if let Some(splays) = self.splays(one, sheet.is_sub).filter(|_| arrays.contains(&index)) {
+        if let Some(splays) = self.gll.hangs(one, sheet.is_sub).filter(|_| arrays.contains(&index)) {
             // Une boîte à courbure constante ne se monte jamais droite.
             let kind = if splays[0] >= 5.0 { SpeakerKind::ConstantCurvature } else { SpeakerKind::LineSource };
             let new = self.dimensions(id.clone(), one, kind).ok_or_else(|| format!("« {} » : ses cotes sont illisibles", one.name))?;
@@ -451,7 +436,7 @@ fn existing(library: &[Shelved], name: &str, brand: &str, bumper: bool) -> Optio
 #[tauri::command(async)]
 pub fn find_gll_existing(app: AppHandle, open: State<OpenGll>, ticket: u32, boxes: Vec<usize>, frames: Vec<usize>) -> Result<AllExisting, String> {
     let (opened, library) = (open.get(ticket)?, shelved(&app)?);
-    let (brand, arrays) = (brand(&opened.gll.company), opened.arrays());
+    let (brand, arrays) = (brand(&opened.gll.company), opened.gll.arrays());
     let same_kind = |i: &usize, e: Existing| Existing { replaceable: (e.kind == EntityKind::Speakers) == arrays.contains(i), ..e };
     Ok(AllExisting {
         boxes: boxes.iter().map(|i| Ok(existing(&library, &opened.name(opened.at(*i)?), &brand, false).map(|e| same_kind(i, e)))).collect::<Result<_, String>>()?,
@@ -498,7 +483,7 @@ fn take_over_bumper(new: &mut BumperModel, old: BumperModel, imported: &[String]
 pub fn import_gll_cabinets(app: AppHandle, open: State<OpenGll>, ticket: u32, wanted: Vec<Wanted>, frames: Vec<Wanted>) -> Result<(), String> {
     let (opened, library) = (open.get(ticket)?, shelved(&app)?);
     let brand = brand(&opened.gll.company);
-    let arrays = opened.arrays();
+    let arrays = opened.gll.arrays();
     // Tout se convertit avant d'écrire : un refus ne laisse pas la moitié du choix.
     let mut made = wanted.iter().map(|w| {
         let one = opened.at(w.index)?;

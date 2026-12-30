@@ -4,7 +4,7 @@ Les GLL des constructeurs que l'application propose dans la bibliothèque, « GL
 
 ```text
 gll/manifest.json                    les marques, et la version proposée de chacune
-gll/<marque>/<version>/manifest.json ses fichiers : id, nom, taille, empreinte
+gll/<marque>/<version>/manifest.json ses fichiers : id, nom, taille, empreinte, contenu
 gll/<marque>/<version>/*.gll
 ```
 
@@ -14,8 +14,18 @@ gll/<marque>/<version>/*.gll
 node scripts/gll.mjs add "Ma marque" 17 ~/Downloads/dossier-des-gll
 ```
 
-L'outil copie les GLL, écrit les manifests et dit ce qui change. Une version publiée ne change
-plus : une correction est une nouvelle version.
+L'outil copie les GLL, écrit les manifests et dit ce qui change. Les fichiers d'une version publiée
+ne changent plus : une correction est une nouvelle version.
+
+Il lit aussi chaque GLL (il faut donc Rust) pour écrire ce qu'il contient : ses modèles, leur type,
+leurs cotes, leur masse, leur bande, leurs ouvertures, et ses bumpers. C'est ce que montre
+l'application avant le téléchargement. Le nom affiché vient du nom du fichier, sans la marque, la
+référence, la date ni la version ; il se corrige à la main dans le manifest, et une nouvelle version
+le garde. Pour tout relire, noms compris, après un changement du lecteur de GLL :
+
+```bash
+node scripts/gll.mjs describe
+```
 
 L'`id` relie un fichier d'une version à l'autre. L'outil le garde quand seuls la date ou le numéro
 « V5.0 » du nom changent. Sinon il annonce un « nouveau » et un « disparu » : redonne l'ancien `id`

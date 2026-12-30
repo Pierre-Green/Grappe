@@ -37,6 +37,12 @@ const { groupClusters, composition } = useSourceCatalog();
 const search = ref("");
 const creating = ref(false);
 const online = ref(false);
+/** Ouvrir la fenêtre sur ce qui a changé. */
+const updates = ref(false);
+function showOnline(late = false) {
+  updates.value = late;
+  online.value = true;
+}
 const { outdated, refresh } = useOnlineGll();
 useOnlineGllSync();
 const loaded = ref(false);
@@ -184,7 +190,7 @@ onMounted(async () => {
   await library.load();
   loaded.value = true;
 });
-defineExpose({ pick: library.pick, showOnline: () => (online.value = true), receive: (path: string) => (importing.value = path) });
+defineExpose({ pick: library.pick, showOnline, receive: (path: string) => (importing.value = path) });
 </script>
 
 <template>
@@ -205,7 +211,7 @@ defineExpose({ pick: library.pick, showOnline: () => (online.value = true), rece
       <div class="flex gap-2">
         <Input v-model="search" type="search" :placeholder="adding ? 'Chercher partout : 12u, 60m, CCA…' : 'Chercher une pièce'" aria-label="Chercher dans la bibliothèque" class="flex-1" />
         <Button variant="outline" title="Des pièces (.grain) ou un GLL d'EASE" @click="library.pick">Importer…</Button>
-        <Button variant="outline" title="Les GLL des constructeurs, à télécharger" @click="online = true">
+        <Button variant="outline" title="Les GLL des constructeurs, à télécharger" @click="showOnline()">
           GLL en ligne<span v-if="outdated.length > 0" class="rounded-full bg-primary px-1.5 text-xs text-primary-foreground tabular-nums" :title="`${outdated.length} à mettre à jour`">{{ outdated.length }}</span>
         </Button>
         <Button variant="outline" @click="creating = true">Nouvelle pièce</Button>
@@ -254,7 +260,7 @@ defineExpose({ pick: library.pick, showOnline: () => (online.value = true), rece
 
     <NewPartDialog v-model:open="creating" @created="created" />
     <SendPartsDialog :part="sending" :others="library.others.value" :bar="library.bar.value?.name" @close="sending = null" @sent="library.sent" />
-    <OnlineGllDialog v-model:open="online" @opened="gll = $event" />
+    <OnlineGllDialog v-model:open="online" :updates="updates" @opened="gll = $event" />
     <GllDialog v-model:content="gll" several :take="takeGll" />
     <ImportPartsDialog v-model:path="importing" @imported="library.imported" />
   </div>

@@ -6,189 +6,431 @@
       "name": "A-Series LA",
       "file": "A-Series LA.gll",
       "bytes": 16612018,
-      "sha256": "8e305c36e3d46ed970233d0812bc6f0910d65d48a861d15b7ea032dbfe63b682"
+      "sha256": "8e305c36e3d46ed970233d0812bc6f0910d65d48a861d15b7ea032dbfe63b682",
+      "models": [
+        {"name":"AL60","kind":"cca","versions":3,"sizeMm":[700,331,354],"massKg":22.6,"bandHz":[64,18486],"horizontalDeg":[64,64],"verticalDeg":null},
+        {"name":"AL90","kind":"cca","versions":3,"sizeMm":[700,331,354],"massKg":22.6,"bandHz":[64,16951],"horizontalDeg":[91,91],"verticalDeg":null},
+        {"name":"ALi60","kind":"cca","versions":3,"sizeMm":[700,331,354],"massKg":22.6,"bandHz":[64,18486],"horizontalDeg":[64,64],"verticalDeg":null},
+        {"name":"ALi90","kind":"cca","versions":3,"sizeMm":[700,331,354],"massKg":22.6,"bandHz":[64,16951],"horizontalDeg":[91,91],"verticalDeg":null},
+        {"name":"V-SUB","kind":"subwoofer","versions":6,"sizeMm":[700,602,725],"massKg":64.5,"bandHz":[33,172],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"Vi-SUB","kind":"subwoofer","versions":6,"sizeMm":[700,602,725],"massKg":64.5,"bandHz":[33,172],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "a-series-ps",
       "name": "A-Series PS",
       "file": "A-Series PS.gll",
       "bytes": 9605805,
-      "sha256": "23ff014305a0a90cc532989331315d1b2bada71c37e2819748e1f411ed79cd9d"
+      "sha256": "23ff014305a0a90cc532989331315d1b2bada71c37e2819748e1f411ed79cd9d",
+      "models": [
+        {"name":"AL60 PS","kind":"pointSource","versions":1,"sizeMm":[331,700,354],"massKg":22.6,"bandHz":[63,14672],"horizontalDeg":[43,43],"verticalDeg":[64,64]},
+        {"name":"AL90 PS","kind":"pointSource","versions":1,"sizeMm":[331,700,354],"massKg":22.6,"bandHz":[64,16469],"horizontalDeg":[42,42],"verticalDeg":[91,91]},
+        {"name":"B10-SUB","kind":"subwoofer","versions":1,"sizeMm":[711,285,565],"massKg":27,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B12-SUB","kind":"subwoofer","versions":1,"sizeMm":[590,455,687],"massKg":42,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"V-SUB","kind":"subwoofer","versions":1,"sizeMm":[700,606,725],"massKg":64.5,"bandHz":[33,172],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ccl-la",
       "name": "CCL LA",
       "file": "CCL LA.gll",
       "bytes": 20626147,
-      "sha256": "2230a532d7ec9f9f38047d0c50c3722fdfd83017b4a5e1a1ea4af0adedae58eb"
+      "sha256": "2230a532d7ec9f9f38047d0c50c3722fdfd83017b4a5e1a1ea4af0adedae58eb",
+      "models": [
+        {"name":"CCL8","kind":"lineSource","versions":15,"sizeMm":[594,209,356],"massKg":17.5,"bandHz":[63,20159],"horizontalDeg":[85,85],"verticalDeg":null},
+        {"name":"CCL12","kind":"lineSource","versions":15,"sizeMm":[594,209,356],"massKg":17.5,"bandHz":[63,17959],"horizontalDeg":[121,121],"verticalDeg":null},
+        {"name":"CCL-SUB","kind":"subwoofer","versions":5,"sizeMm":[590,455,710],"massKg":44.8,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"CCL-SUB AP","kind":"subwoofer","versions":1,"sizeMm":[590,455,710],"massKg":46,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"CCL-SUB Stacking Adapter","kind":"subwoofer","versions":1,"sizeMm":[590,499,710],"massKg":46.2,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"CCL-SUB Pullback frame","kind":"subwoofer","versions":1,"sizeMm":[590,523,710],"massKg":49.5,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B12-SUB","kind":"subwoofer","versions":1,"sizeMm":[590,450,710],"massKg":44.8,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 6
     },
     {
       "id": "ccli-la",
       "name": "CCLi LA",
       "file": "CCLi LA.gll",
       "bytes": 10238598,
-      "sha256": "61d75a127a0ee6655082a0443d48a9d91c0dd1fc0386c360783a25468363356c"
+      "sha256": "61d75a127a0ee6655082a0443d48a9d91c0dd1fc0386c360783a25468363356c",
+      "models": [
+        {"name":"CCLi8","kind":"lineSource","versions":15,"sizeMm":[590,209,356],"massKg":17.5,"bandHz":[63,20159],"horizontalDeg":[85,85],"verticalDeg":null},
+        {"name":"CCLi12","kind":"lineSource","versions":15,"sizeMm":[590,209,356],"massKg":17.5,"bandHz":[63,17959],"horizontalDeg":[121,121],"verticalDeg":null},
+        {"name":"CCLi-SUB","kind":"subwoofer","versions":9,"sizeMm":[590,450,710],"massKg":42.3,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"CCLi-SUB Flying frame","kind":"subwoofer","versions":1,"sizeMm":[590,546,775],"massKg":57.3,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"Bi12-SUB","kind":"subwoofer","versions":1,"sizeMm":[590,455,687],"massKg":44.8,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 3
     },
     {
       "id": "e-series-ps",
       "name": "E-Series PS",
       "file": "E-Series PS.gll",
       "bytes": 16827746,
-      "sha256": "b1a9ffa635de55cfcbad9e340f2f7804e0bd7569d4a07d12cda993c4bff11cd6"
+      "sha256": "b1a9ffa635de55cfcbad9e340f2f7804e0bd7569d4a07d12cda993c4bff11cd6",
+      "models": [
+        {"name":"E4","kind":"pointSource","versions":1,"sizeMm":[120,149,126],"massKg":1,"bandHz":[129,22627],"horizontalDeg":[122,122],"verticalDeg":[123,123]},
+        {"name":"E5","kind":"pointSource","versions":1,"sizeMm":[155,230,155],"massKg":2.5,"bandHz":[99,20749],"horizontalDeg":[100,100],"verticalDeg":[99,99]},
+        {"name":"E6","kind":"pointSource","versions":2,"sizeMm":[186,298,173],"massKg":7.4,"bandHz":[86,20749],"horizontalDeg":[103,114],"verticalDeg":[102,105]},
+        {"name":"E8","kind":"pointSource","versions":4,"sizeMm":[232,390,222],"massKg":13,"bandHz":[77,17959],"horizontalDeg":[85,87],"verticalDeg":[89,90]},
+        {"name":"E12","kind":"pointSource","versions":4,"sizeMm":[350,580,334],"massKg":13,"bandHz":[54,16469],"horizontalDeg":[70,88],"verticalDeg":[75,92]},
+        {"name":"E12-D","kind":"pointSource","versions":4,"sizeMm":[350,580,334],"massKg":13,"bandHz":[54,17959],"horizontalDeg":[76,117],"verticalDeg":[80,123]},
+        {"name":"E12X-SUB","kind":"subwoofer","versions":1,"sizeMm":[530,354,448],"massKg":18,"bandHz":[45,273],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B4-SUB","kind":"subwoofer","versions":1,"sizeMm":[580,476,700],"massKg":null,"bandHz":[34,177],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B8-SUB","kind":"subwoofer","versions":1,"sizeMm":[436,170,580],"massKg":16,"bandHz":[41,157],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B10-SUB","kind":"subwoofer","versions":1,"sizeMm":[711,285,565],"massKg":27,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B10N-SUB","kind":"subwoofer","versions":1,"sizeMm":[711,285,565],"massKg":28.5,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B12-SUB","kind":"subwoofer","versions":1,"sizeMm":[590,455,687],"massKg":42,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "gsl-la",
       "name": "GSL LA",
       "file": "GSL LA.gll",
       "bytes": 13622282,
-      "sha256": "362fcdd4f0f2f6f1497da531258cc443a56fa80a93f6bfabd5cd4357c0bf1d91"
+      "sha256": "362fcdd4f0f2f6f1497da531258cc443a56fa80a93f6bfabd5cd4357c0bf1d91",
+      "models": [
+        {"name":"GSL8","kind":"lineSource","versions":6,"sizeMm":[1300,394,602],"massKg":79.9,"bandHz":[47,22627],"horizontalDeg":[91,91],"verticalDeg":null},
+        {"name":"GSL12","kind":"lineSource","versions":6,"sizeMm":[1300,394,602],"massKg":79.9,"bandHz":[47,22627],"horizontalDeg":[123,123],"verticalDeg":null},
+        {"name":"GSL8-AP","kind":"lineSource","versions":3,"sizeMm":[1300,394,602],"massKg":79.9,"bandHz":[47,22627],"horizontalDeg":[91,91],"verticalDeg":null},
+        {"name":"GSL12-AP","kind":"lineSource","versions":3,"sizeMm":[1300,394,602],"massKg":79.9,"bandHz":[47,22627],"horizontalDeg":[123,123],"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "j-series-la",
       "name": "J-Series LA",
       "file": "J-Series LA.gll",
       "bytes": 21007837,
-      "sha256": "9c23eb5424f3ffd25df1247e02cf4dbacf067c405878fb2b9baa967dd07dcba6"
+      "sha256": "9c23eb5424f3ffd25df1247e02cf4dbacf067c405878fb2b9baa967dd07dcba6",
+      "models": [
+        {"name":"J8","kind":"lineSource","versions":3,"sizeMm":[1100,362,570],"massKg":60.2,"bandHz":[56,19027],"horizontalDeg":[76,76],"verticalDeg":null},
+        {"name":"J12","kind":"lineSource","versions":3,"sizeMm":[1100,362,570],"massKg":60.2,"bandHz":[54,17959],"horizontalDeg":[120,120],"verticalDeg":null},
+        {"name":"J-SUB","kind":"subwoofer","versions":4,"sizeMm":[1100,540,945],"massKg":106.1,"bandHz":[30,187],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"J-SUB-AP","kind":"subwoofer","versions":4,"sizeMm":[1100,540,945],"massKg":106.1,"bandHz":[30,187],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"J-INFRA","kind":"subwoofer","versions":1,"sizeMm":[1180,685,1040],"massKg":152,"bandHz":[25,105],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 1
     },
     {
       "id": "ksl-la",
       "name": "KSL LA",
       "file": "KSL LA.gll",
       "bytes": 33048479,
-      "sha256": "94dbfb55fa2cdcfbe16489c7c784a5df4e0c0fcd4c490484a69e9cab906b6681"
+      "sha256": "94dbfb55fa2cdcfbe16489c7c784a5df4e0c0fcd4c490484a69e9cab906b6681",
+      "models": [
+        {"name":"KSL8","kind":"lineSource","versions":18,"sizeMm":[1000,333,572],"massKg":59,"bandHz":[51,19027],"horizontalDeg":[88,88],"verticalDeg":null},
+        {"name":"KSL12","kind":"lineSource","versions":18,"sizeMm":[1000,333,572],"massKg":59,"bandHz":[51,20749],"horizontalDeg":[132,132],"verticalDeg":null},
+        {"name":"KSL-SUB","kind":"subwoofer","versions":7,"sizeMm":[998,450,896],"massKg":83,"bandHz":[31,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"SL-SUB","kind":"subwoofer","versions":3,"sizeMm":[1300,580,976],"massKg":150,"bandHz":[29,136],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 3
     },
     {
       "id": "ksli-la",
       "name": "KSLi LA",
       "file": "KSLi LA.gll",
       "bytes": 27273677,
-      "sha256": "8349a329d6beb85d16a21b35e7691eb379a36341bacd54d862c597fbb6235686"
+      "sha256": "8349a329d6beb85d16a21b35e7691eb379a36341bacd54d862c597fbb6235686",
+      "models": [
+        {"name":"KSLi","kind":"lineSource","versions":6,"sizeMm":[1000,333,572],"massKg":59,"bandHz":[51,20749],"horizontalDeg":[88,132],"verticalDeg":null},
+        {"name":"KSLi8","kind":"lineSource","versions":12,"sizeMm":[1000,333,572],"massKg":59,"bandHz":[51,19027],"horizontalDeg":[88,88],"verticalDeg":null},
+        {"name":"KSLi12","kind":"lineSource","versions":12,"sizeMm":[1000,333,572],"massKg":59,"bandHz":[51,20749],"horizontalDeg":[132,132],"verticalDeg":null},
+        {"name":"KSLi SUB","kind":"subwoofer","versions":5,"sizeMm":[998,450,896],"massKg":83,"bandHz":[32,129],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"SL SUB","kind":"subwoofer","versions":1,"sizeMm":[1300,580,976],"massKg":150,"bandHz":[29,136],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 4
     },
     {
       "id": "m4",
       "name": "M4",
       "file": "M4.gll",
       "bytes": 634875,
-      "sha256": "23e72635cf764efc63c4447e7bea8adad4dfdb9f5ca85680caeda9c242210725"
+      "sha256": "23e72635cf764efc63c4447e7bea8adad4dfdb9f5ca85680caeda9c242210725",
+      "models": [
+        {"name":"d&b M4","kind":"pointSource","versions":1,"sizeMm":[519,580,359],"massKg":20,"bandHz":[108,16469],"horizontalDeg":[63,63],"verticalDeg":[62,62]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "m6",
       "name": "M6",
       "file": "M6.gll",
       "bytes": 641061,
-      "sha256": "d666f91d38bf48ca265d6f349aef6fb8a4851d8beec79197cac3bb3870c3e0ab"
+      "sha256": "d666f91d38bf48ca265d6f349aef6fb8a4851d8beec79197cac3bb3870c3e0ab",
+      "models": [
+        {"name":"M6","kind":"pointSource","versions":1,"sizeMm":[472,486,323],"massKg":16,"bandHz":[102,16469],"horizontalDeg":[88,88],"verticalDeg":[75,75]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "max2",
       "name": "MAX2",
       "file": "MAX2.gll",
       "bytes": 1243175,
-      "sha256": "13beca129712a5b2411cc14b458077e9df14f13708c384a43eb8b5a7f3ec8e75"
+      "sha256": "13beca129712a5b2411cc14b458077e9df14f13708c384a43eb8b5a7f3ec8e75",
+      "models": [
+        {"name":"MAX2","kind":"pointSource","versions":1,"sizeMm":[532,580,346],"massKg":23,"bandHz":[77,19027],"horizontalDeg":[85,85],"verticalDeg":[85,85]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "q-series-ps",
       "name": "Q-Series PS",
       "file": "Q-Series PS.gll",
       "bytes": 2782203,
-      "sha256": "4d173ca96f522e9749519ecfeb3c1f3f7512d944e75b64db604ad1d0602d937f"
+      "sha256": "4d173ca96f522e9749519ecfeb3c1f3f7512d944e75b64db604ad1d0602d937f",
+      "models": [
+        {"name":"Q7","kind":"pointSource","versions":2,"sizeMm":[300,580,410],"massKg":22,"bandHz":[86,20159],"horizontalDeg":[53,76],"verticalDeg":[50,72]},
+        {"name":"Q10","kind":"pointSource","versions":2,"sizeMm":[300,580,410],"massKg":22,"bandHz":[79,17959],"horizontalDeg":[56,110],"verticalDeg":[56,110]},
+        {"name":"Q-SUB","kind":"subwoofer","versions":1,"sizeMm":[580,488,668],"massKg":93,"bandHz":[35,198],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "sl-sub",
       "name": "SL-SUB",
       "file": "SL-SUB.gll",
       "bytes": 1328949,
-      "sha256": "805b42c1851c7eb018b53be1f9fad86ef915a8bc38627c2193ebd2c0e549f453"
+      "sha256": "805b42c1851c7eb018b53be1f9fad86ef915a8bc38627c2193ebd2c0e549f453",
+      "models": [
+        {"name":"SL-SUB","kind":"subwoofer","versions":2,"sizeMm":[1300,580,976],"massKg":150,"bandHz":[29,132],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "t-series-la",
       "name": "T-Series LA",
       "file": "T-Series LA.gll",
       "bytes": 6723285,
-      "sha256": "787ce7a86a6221ef8ebfbcec9aeb673cf8100869a43ff57d0f283fdbfae691c3"
+      "sha256": "787ce7a86a6221ef8ebfbcec9aeb673cf8100869a43ff57d0f283fdbfae691c3",
+      "models": [
+        {"name":"T10","kind":"lineSource","versions":3,"sizeMm":[470,197,300],"massKg":11.2,"bandHz":[125,22627],"horizontalDeg":[107,107],"verticalDeg":null},
+        {"name":"Ti10","kind":"lineSource","versions":3,"sizeMm":[470,197,300],"massKg":11.2,"bandHz":[125,22627],"horizontalDeg":[107,107],"verticalDeg":null},
+        {"name":"T-SUB","kind":"subwoofer","versions":6,"sizeMm":[470,425,400],"massKg":16.8,"bandHz":[45,204],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"Ti-SUB","kind":"subwoofer","versions":4,"sizeMm":[470,425,400],"massKg":16.8,"bandHz":[45,204],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "t-series-ps",
       "name": "T-Series PS",
       "file": "T-Series PS.gll",
       "bytes": 1540019,
-      "sha256": "6d649a4634b6b37a6788b5996d69c27a6a115c78ef3dcb48c27cb24efb5941d6"
+      "sha256": "6d649a4634b6b37a6788b5996d69c27a6a115c78ef3dcb48c27cb24efb5941d6",
+      "models": [
+        {"name":"T10-90x35","kind":"pointSource","versions":1,"sizeMm":[198,470,300],"massKg":11,"bandHz":[77,22627],"horizontalDeg":[105,105],"verticalDeg":[54,54]},
+        {"name":"T10-PS","kind":"pointSource","versions":2,"sizeMm":[197,470,300],"massKg":11,"bandHz":[77,22627],"horizontalDeg":[57,105],"verticalDeg":[54,103]},
+        {"name":"T-SUB","kind":"subwoofer","versions":1,"sizeMm":[470,425,400],"massKg":17,"bandHz":[47,408],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "u-series-ps",
       "name": "U-Series PS",
       "file": "U-Series PS.gll",
       "bytes": 19734307,
-      "sha256": "73a87d466eec6c6804f5eac411ec96047254d213a6524453691619bfaa5aae39"
+      "sha256": "73a87d466eec6c6804f5eac411ec96047254d213a6524453691619bfaa5aae39",
+      "models": [
+        {"name":"U3","kind":"pointSource","versions":2,"sizeMm":[182,419,245],"massKg":7.1,"bandHz":[63,17959],"horizontalDeg":[78,111],"verticalDeg":[74,108]},
+        {"name":"U5","kind":"pointSource","versions":2,"sizeMm":[224,519,309],"massKg":11.5,"bandHz":[229,16951],"horizontalDeg":[72,100],"verticalDeg":[70,102]},
+        {"name":"U7","kind":"pointSource","versions":2,"sizeMm":[266,610,369],"massKg":19.4,"bandHz":[56,17959],"horizontalDeg":[62,85],"verticalDeg":[65,91]},
+        {"name":"U3N","kind":"pointSource","versions":2,"sizeMm":[182,419,245],"massKg":7.6,"bandHz":[64,17959],"horizontalDeg":[78,111],"verticalDeg":[74,108]},
+        {"name":"U5N","kind":"pointSource","versions":2,"sizeMm":[224,519,309],"massKg":12,"bandHz":[53,16469],"horizontalDeg":[72,100],"verticalDeg":[70,102]},
+        {"name":"U7N","kind":"pointSource","versions":2,"sizeMm":[266,610,369],"massKg":19.8,"bandHz":[50,18486],"horizontalDeg":[62,85],"verticalDeg":[65,91]},
+        {"name":"B10-SUB","kind":"subwoofer","versions":1,"sizeMm":[711,285,565],"massKg":27,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B10N-SUB","kind":"subwoofer","versions":1,"sizeMm":[711,285,565],"massKg":28.5,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B12-SUB","kind":"subwoofer","versions":1,"sizeMm":[590,455,687],"massKg":42,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B10-SUB-UR","kind":"subwoofer","versions":1,"sizeMm":[285,711,565],"massKg":27,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B10N-SUB-UR","kind":"subwoofer","versions":1,"sizeMm":[285,711,565],"massKg":28.5,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B12-SUB-UR","kind":"subwoofer","versions":1,"sizeMm":[455,590,687],"massKg":42,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "v-series-la",
       "name": "V-Series LA",
       "file": "V-Series LA.gll",
       "bytes": 12849391,
-      "sha256": "3dc6d033400a6d5a6f6a3a7bd1f47eda4244b3705e9485aca26cb635a31232d6"
+      "sha256": "3dc6d033400a6d5a6f6a3a7bd1f47eda4244b3705e9485aca26cb635a31232d6",
+      "models": [
+        {"name":"V8","kind":"lineSource","versions":3,"sizeMm":[700,312,460],"massKg":33.9,"bandHz":[81,20159],"horizontalDeg":[81,81],"verticalDeg":null},
+        {"name":"V12","kind":"lineSource","versions":3,"sizeMm":[700,312,460],"massKg":33.9,"bandHz":[77,20749],"horizontalDeg":[117,117],"verticalDeg":null},
+        {"name":"Vi8","kind":"lineSource","versions":3,"sizeMm":[700,312,460],"massKg":33.9,"bandHz":[81,20159],"horizontalDeg":[81,81],"verticalDeg":null},
+        {"name":"Vi12","kind":"lineSource","versions":3,"sizeMm":[700,312,460],"massKg":33.9,"bandHz":[77,20749],"horizontalDeg":[117,117],"verticalDeg":null},
+        {"name":"V-SUB","kind":"subwoofer","versions":6,"sizeMm":[700,602,725],"massKg":64.5,"bandHz":[33,172],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"Vi-SUB","kind":"subwoofer","versions":4,"sizeMm":[700,602,725],"massKg":64.5,"bandHz":[33,172],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 3
     },
     {
       "id": "v-series-ps",
       "name": "V-Series PS",
       "file": "V-Series PS.gll",
       "bytes": 2627748,
-      "sha256": "96f05a51fbea80b6e3559d447e725311d588987b08e5247afc2dac495272beed"
+      "sha256": "96f05a51fbea80b6e3559d447e725311d588987b08e5247afc2dac495272beed",
+      "models": [
+        {"name":"V7P","kind":"pointSource","versions":4,"sizeMm":[308,700,446],"massKg":32.4,"bandHz":[63,18486],"horizontalDeg":[64,93],"verticalDeg":[52,78]},
+        {"name":"V10P","kind":"pointSource","versions":4,"sizeMm":[308,700,446],"massKg":32.4,"bandHz":[63,17959],"horizontalDeg":[62,122],"verticalDeg":[50,117]},
+        {"name":"V-SUB","kind":"subwoofer","versions":1,"sizeMm":[700,606,725],"massKg":64.5,"bandHz":[33,172],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "xa-series-la",
       "name": "xA-Series LA",
       "file": "xA-Series LA.gll",
       "bytes": 12661069,
-      "sha256": "a71c1797cf07b340e4d208493e76afee6e884cac2bedc3c02bce2a3e45f95534"
+      "sha256": "a71c1797cf07b340e4d208493e76afee6e884cac2bedc3c02bce2a3e45f95534",
+      "models": [
+        {"name":"10AL","kind":"lineSource","versions":4,"sizeMm":[580,283,350],"massKg":14,"bandHz":[83,20159],"horizontalDeg":[79,79],"verticalDeg":null},
+        {"name":"10AL-D","kind":"lineSource","versions":4,"sizeMm":[580,283,350],"massKg":14,"bandHz":[79,19585],"horizontalDeg":[109,109],"verticalDeg":null},
+        {"name":"18A-SUB","kind":"subwoofer","versions":4,"sizeMm":[580,488,700],"massKg":35,"bandHz":[31,198],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"27A-SUB","kind":"subwoofer","versions":4,"sizeMm":[580,488,700],"massKg":35,"bandHz":[35,223],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "xa-series-ps",
       "name": "xA-Series PS",
       "file": "xA-Series PS.gll",
       "bytes": 4291544,
-      "sha256": "1844c8b2108f862d01089c65cde46edd24215c193100f9c9280a17d341b9f3c3"
+      "sha256": "1844c8b2108f862d01089c65cde46edd24215c193100f9c9280a17d341b9f3c3",
+      "models": [
+        {"name":"10A","kind":"cca","versions":4,"sizeMm":[580,283,350],"massKg":13,"bandHz":[61,22627],"horizontalDeg":[52,69],"verticalDeg":null},
+        {"name":"10A-D","kind":"cca","versions":4,"sizeMm":[580,283,350],"massKg":13,"bandHz":[61,21357],"horizontalDeg":[101,101],"verticalDeg":null},
+        {"name":"18A-SUB","kind":"subwoofer","versions":2,"sizeMm":[580,488,700],"massKg":35,"bandHz":[31,198],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"27A-SUB","kind":"subwoofer","versions":2,"sizeMm":[580,488,700],"massKg":35,"bandHz":[35,193],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "xc-series",
       "name": "xC-Series",
       "file": "xC-Series.gll",
       "bytes": 16473628,
-      "sha256": "853c85044457ea1ca1116785ec3d76b88c74e786e72cd6e7d8df4a8c9ac51127"
+      "sha256": "853c85044457ea1ca1116785ec3d76b88c74e786e72cd6e7d8df4a8c9ac51127",
+      "models": [
+        {"name":"24CE HF","kind":"pointSource","versions":15,"sizeMm":[125,1708,124],"massKg":16,"bandHz":[94,18486],"horizontalDeg":[132,187],"verticalDeg":[40,66]},
+        {"name":"24C HF","kind":"pointSource","versions":15,"sizeMm":[125,1000,124],"massKg":9,"bandHz":[115,17959],"horizontalDeg":[128,191],"verticalDeg":[27,58]},
+        {"name":"16C","kind":"pointSource","versions":1,"sizeMm":[125,650,124],"massKg":7,"bandHz":[102,19027],"horizontalDeg":[116,116],"verticalDeg":[61,61]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "xs-series-ps",
       "name": "xS-Series PS",
       "file": "xS-Series PS.gll",
       "bytes": 45470378,
-      "sha256": "79644b837751e59082a2e6878016d2f573a9e245bfe49dae86e1c968fcad6b34"
+      "sha256": "79644b837751e59082a2e6878016d2f573a9e245bfe49dae86e1c968fcad6b34",
+      "models": [
+        {"name":"4S","kind":"pointSource","versions":1,"sizeMm":[120,150,102],"massKg":1,"bandHz":[125,22627],"horizontalDeg":[122,122],"verticalDeg":[123,123]},
+        {"name":"5S","kind":"pointSource","versions":1,"sizeMm":[164,240,160],"massKg":2.5,"bandHz":[88,21983],"horizontalDeg":[100,100],"verticalDeg":[99,99]},
+        {"name":"8S","kind":"pointSource","versions":1,"sizeMm":[224,352,205],"massKg":7.4,"bandHz":[79,19585],"horizontalDeg":[109,109],"verticalDeg":[116,116]},
+        {"name":"10S","kind":"pointSource","versions":4,"sizeMm":[283,580,350],"massKg":13,"bandHz":[61,22627],"horizontalDeg":[73,79],"verticalDeg":[52,69]},
+        {"name":"10S-D","kind":"pointSource","versions":2,"sizeMm":[283,580,350],"massKg":13,"bandHz":[61,21357],"horizontalDeg":[74,109],"verticalDeg":[58,101]},
+        {"name":"12S","kind":"pointSource","versions":4,"sizeMm":[338,638,365],"massKg":17,"bandHz":[51,22627],"horizontalDeg":[68,76],"verticalDeg":[51,70]},
+        {"name":"12S-D","kind":"pointSource","versions":4,"sizeMm":[338,638,365],"massKg":17,"bandHz":[50,21357],"horizontalDeg":[73,110],"verticalDeg":[63,101]},
+        {"name":"10S/A-D","kind":"pointSource","versions":2,"sizeMm":[283,580,350],"massKg":13,"bandHz":[61,21357],"horizontalDeg":[74,110],"verticalDeg":[58,101]},
+        {"name":"24S","kind":"pointSource","versions":2,"sizeMm":[410,800,420],"massKg":33,"bandHz":[61,18486],"horizontalDeg":[59,83],"verticalDeg":[55,82]},
+        {"name":"24S-D","kind":"pointSource","versions":2,"sizeMm":[410,800,420],"massKg":33,"bandHz":[61,18486],"horizontalDeg":[60,109],"verticalDeg":[59,109]},
+        {"name":"44S","kind":"pointSource","versions":2,"sizeMm":[387,128,151],"massKg":3.6,"bandHz":[102,16469],"horizontalDeg":[98,107],"verticalDeg":[74,90]},
+        {"name":"44S-Cluster-90x60","kind":"pointSource","versions":1,"sizeMm":[387,251,164],"massKg":3.6,"bandHz":[94,15102],"horizontalDeg":[110,110],"verticalDeg":[66,66]},
+        {"name":"44S-30x90-20","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[83,15545],"horizontalDeg":[76,76],"verticalDeg":[120,120]},
+        {"name":"44S-30x90-15","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[91,14672],"horizontalDeg":[75,75],"verticalDeg":[114,114]},
+        {"name":"44S-30x90-10","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,16000],"horizontalDeg":[74,74],"verticalDeg":[110,110]},
+        {"name":"44S-30x90-5","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,15545],"horizontalDeg":[73,73],"verticalDeg":[108,108]},
+        {"name":"44S-30x90-0","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,15545],"horizontalDeg":[74,74],"verticalDeg":[107,107]},
+        {"name":"44S-30x90--5","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[88,15545],"horizontalDeg":[99,99],"verticalDeg":[91,91]},
+        {"name":"44S-30x90--10","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,16000],"horizontalDeg":[74,74],"verticalDeg":[110,110]},
+        {"name":"44S-30x90--15","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,15545],"horizontalDeg":[75,75],"verticalDeg":[114,114]},
+        {"name":"44S-30x90--20","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[83,15545],"horizontalDeg":[76,76],"verticalDeg":[120,120]},
+        {"name":"44S-90x30-20","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[83,9243],"horizontalDeg":[123,123],"verticalDeg":[117,117]},
+        {"name":"44S-90x30-15","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,9792],"horizontalDeg":[111,111],"verticalDeg":[104,104]},
+        {"name":"44S-90x30-10","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,14672],"horizontalDeg":[103,103],"verticalDeg":[96,96]},
+        {"name":"44S-90x30-5","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[88,15545],"horizontalDeg":[99,99],"verticalDeg":[91,91]},
+        {"name":"44S-90x30-0","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,15545],"horizontalDeg":[98,98],"verticalDeg":[90,90]},
+        {"name":"44S-90x30--5","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[88,15545],"horizontalDeg":[99,99],"verticalDeg":[91,91]},
+        {"name":"44S-90x30--10","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,14672],"horizontalDeg":[103,103],"verticalDeg":[96,96]},
+        {"name":"44S-90x30--15","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[86,9792],"horizontalDeg":[111,111],"verticalDeg":[104,104]},
+        {"name":"44S-90x30--20","kind":"pointSource","versions":1,"sizeMm":[480,139,178],"massKg":3.6,"bandHz":[83,9243],"horizontalDeg":[123,123],"verticalDeg":[117,117]},
+        {"name":"42S","kind":"pointSource","versions":1,"sizeMm":[220,128,151],"massKg":1,"bandHz":[86,21983],"horizontalDeg":[105,105],"verticalDeg":[103,103]},
+        {"name":"42S Flush","kind":"pointSource","versions":9,"sizeMm":[304,139,178],"massKg":3.6,"bandHz":[81,20159],"horizontalDeg":[107,115],"verticalDeg":[102,152]},
+        {"name":"B8-SUB","kind":"subwoofer","versions":1,"sizeMm":[436,170,580],"massKg":16,"bandHz":[41,198],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"12S-SUB","kind":"subwoofer","versions":1,"sizeMm":[530,354,448],"massKg":16,"bandHz":[47,187],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"18S-SUB","kind":"subwoofer","versions":1,"sizeMm":[580,488,700],"massKg":32,"bandHz":[31,172],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"21S-SUB","kind":"subwoofer","versions":1,"sizeMm":[580,1100,525],"massKg":50,"bandHz":[33,140],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"27S-SUB","kind":"subwoofer","versions":1,"sizeMm":[580,488,700],"massKg":41,"bandHz":[35,193],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B10-SUB","kind":"subwoofer","versions":1,"sizeMm":[711,285,565],"massKg":27,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B10N-SUB","kind":"subwoofer","versions":1,"sizeMm":[711,285,565],"massKg":28.5,"bandHz":[34,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B12-SUB","kind":"subwoofer","versions":1,"sizeMm":[590,455,687],"massKg":42,"bandHz":[35,132],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     },
     {
       "id": "xsl-la",
       "name": "XSL LA",
       "file": "XSL LA.gll",
       "bytes": 28782785,
-      "sha256": "993eab245f2d1ad16733e5517bcb8308def595f70205d26051d5ec1278b1e3db"
+      "sha256": "993eab245f2d1ad16733e5517bcb8308def595f70205d26051d5ec1278b1e3db",
+      "models": [
+        {"name":"XSL8","kind":"lineSource","versions":18,"sizeMm":[700,283,504],"massKg":40.3,"bandHz":[59,19585],"horizontalDeg":[86,86],"verticalDeg":null},
+        {"name":"XSL12","kind":"lineSource","versions":17,"sizeMm":[700,283,504],"massKg":40.3,"bandHz":[59,20749],"horizontalDeg":[104,104],"verticalDeg":null},
+        {"name":"XSL12-AP Compression Frame","kind":"lineSource","versions":1,"sizeMm":[700,283,504],"massKg":40.3,"bandHz":[59,20749],"horizontalDeg":[104,104],"verticalDeg":null},
+        {"name":"XSL-SUB","kind":"subwoofer","versions":10,"sizeMm":[700,565,773],"massKg":65,"bandHz":[35,162],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 4
     },
     {
       "id": "xsli-la",
       "name": "XSLi LA",
       "file": "XSLi LA.gll",
       "bytes": 20896794,
-      "sha256": "b4de4270957cfa784abaa88deb59a523d983ffb4bd3c2c7a5cd24985ff370fe1"
+      "sha256": "b4de4270957cfa784abaa88deb59a523d983ffb4bd3c2c7a5cd24985ff370fe1",
+      "models": [
+        {"name":"XSLi","kind":"lineSource","versions":24,"sizeMm":[700,283,504],"massKg":40.3,"bandHz":[59,20749],"horizontalDeg":[86,104],"verticalDeg":null},
+        {"name":"XSLi8 AP","kind":"lineSource","versions":3,"sizeMm":[700,283,504],"massKg":40.3,"bandHz":[59,19585],"horizontalDeg":[86,86],"verticalDeg":null},
+        {"name":"XSLi12 AP","kind":"lineSource","versions":3,"sizeMm":[700,283,504],"massKg":40.3,"bandHz":[59,20749],"horizontalDeg":[104,104],"verticalDeg":null},
+        {"name":"XSLi 8 Line","kind":"pointSource","versions":1,"sizeMm":[700,326,592],"massKg":40.3,"bandHz":[59,19585],"horizontalDeg":[86,86],"verticalDeg":[42,42]},
+        {"name":"XSLi SUB","kind":"subwoofer","versions":6,"sizeMm":[700,565,773],"massKg":65,"bandHz":[35,162],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 4
     },
     {
       "id": "y-series-la",
       "name": "Y-Series LA",
       "file": "Y-Series LA.gll",
       "bytes": 10755810,
-      "sha256": "23c5fdb1a5f1f0e94a651542ddaf8eec27cba6b3826ed4b2f235b445fbeddbef"
+      "sha256": "23c5fdb1a5f1f0e94a651542ddaf8eec27cba6b3826ed4b2f235b445fbeddbef",
+      "models": [
+        {"name":"Y8","kind":"lineSource","versions":3,"sizeMm":[630,257,375],"massKg":20.3,"bandHz":[66,19027],"horizontalDeg":[87,87],"verticalDeg":null},
+        {"name":"Y12","kind":"lineSource","versions":3,"sizeMm":[630,257,375],"massKg":20.3,"bandHz":[63,19027],"horizontalDeg":[122,122],"verticalDeg":null},
+        {"name":"Yi8","kind":"lineSource","versions":3,"sizeMm":[630,257,375],"massKg":20.3,"bandHz":[66,19027],"horizontalDeg":[87,87],"verticalDeg":null},
+        {"name":"Yi12","kind":"lineSource","versions":3,"sizeMm":[630,257,375],"massKg":20.3,"bandHz":[63,19027],"horizontalDeg":[122,122],"verticalDeg":null},
+        {"name":"Y-SUB","kind":"subwoofer","versions":4,"sizeMm":[630,500,700],"massKg":51.8,"bandHz":[33,193],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"Y-SUB-AP","kind":"subwoofer","versions":2,"sizeMm":[630,500,700],"massKg":51.8,"bandHz":[33,193],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"Yi-SUB","kind":"subwoofer","versions":2,"sizeMm":[630,500,700],"massKg":51.8,"bandHz":[33,193],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"Yi-SUB-AP","kind":"subwoofer","versions":2,"sizeMm":[630,500,700],"massKg":51.8,"bandHz":[33,193],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 3
     },
     {
       "id": "y-series-ps",
       "name": "Y-Series PS",
       "file": "Y-Series PS.gll",
       "bytes": 3642449,
-      "sha256": "4aebd475ba34ca28ed03007883d60499393d57c604ba6a6994300e7d6f184b20"
+      "sha256": "4aebd475ba34ca28ed03007883d60499393d57c604ba6a6994300e7d6f184b20",
+      "models": [
+        {"name":"Y7P","kind":"pointSource","versions":2,"sizeMm":[257,580,341],"massKg":22,"bandHz":[64,19027],"horizontalDeg":[64,94],"verticalDeg":[56,87]},
+        {"name":"Y10P","kind":"pointSource","versions":2,"sizeMm":[257,580,341],"massKg":22,"bandHz":[63,18486],"horizontalDeg":[65,124],"verticalDeg":[55,123]},
+        {"name":"Y-SUB","kind":"subwoofer","versions":2,"sizeMm":[630,500,700],"massKg":51.8,"bandHz":[33,198],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B6-SUB","kind":"subwoofer","versions":1,"sizeMm":[580,490,700],"massKg":51.8,"bandHz":[35,182],"horizontalDeg":null,"verticalDeg":null},
+        {"name":"B6-INFRA","kind":"subwoofer","versions":1,"sizeMm":[580,490,700],"massKg":51.8,"bandHz":[33,99],"horizontalDeg":null,"verticalDeg":null}
+      ],
+      "bumpers": 0
     }
   ]
 }

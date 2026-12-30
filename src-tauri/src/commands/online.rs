@@ -5,6 +5,7 @@
 use super::gll::{self, GllContent, OpenGll};
 use crate::persistence;
 use crate::speaker_files as files;
+use grappe_acoustics::gll::Model;
 use grappe_core::project::MAX_FILE_BYTES;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -49,6 +50,12 @@ struct PackagedFile {
     file: String,
     bytes: u64,
     sha256: String,
+    /// Ce qu'il contient, pour le choisir sans le télécharger.
+    #[serde(default)]
+    models: Vec<Model>,
+    /// Cadres d'accroche dont on peut faire un bumper.
+    #[serde(default)]
+    bumpers: usize,
 }
 
 #[derive(Clone, Debug)]
@@ -102,9 +109,12 @@ pub struct OnlineBrand {
 struct OnlineFile {
     id: String,
     name: String,
+    file: String,
     bytes: u64,
     sha256: String,
     status: Status,
+    models: Vec<Model>,
+    bumpers: usize,
 }
 
 /// Où lire `gll/`.
@@ -270,7 +280,7 @@ pub async fn list_online_gll(app: AppHandle, catalogue: State<'_, Catalogue>, re
     Ok(brands.into_iter().map(|b| {
         let files = b.files.into_iter().map(|f| {
             let status = status(imports.get(&key(&b.id, &f.id)), &f, &library);
-            OnlineFile { id: f.id, name: f.name, bytes: f.bytes, sha256: f.sha256, status }
+            OnlineFile { id: f.id, name: f.name, file: f.file, bytes: f.bytes, sha256: f.sha256, status, models: f.models, bumpers: f.bumpers }
         }).collect();
         OnlineBrand { id: b.id, name: b.name, version: b.version, files }
     }).collect())
@@ -388,7 +398,7 @@ mod tests {
 
     #[test]
     fn only_a_part_still_there_gets_an_update() {
-        let file = PackagedFile { id: "k2".into(), name: "K2".into(), file: "K2.gll".into(), bytes: 1, sha256: "b".into() };
+        let file = PackagedFile { id: "k2".into(), name: "K2".into(), file: "K2.gll".into(), bytes: 1, sha256: "b".into(), models: vec![], bumpers: 0 };
         let import = |sha: &str| Import { version: "1".into(), sha256: sha.into(), parts: ["p1".into(), "p2".into()].into() };
         let library: BTreeSet<String> = ["p2".to_string(), "autre".into()].into();
         assert_eq!(status(None, &file, &library), Status::New);
@@ -407,6 +417,8 @@ mod tests {
     /// Le dossier du dépôt est celui que liront les applications publiées.
     #[test]
     fn the_repository_folder_opens() {
-        run(Place::Folder(Path::new(env!("CARGO_MANIFEST_DIR")).join("../gll")).catalogue()).unwrap();
+        run(Place::Folder(Path::new(env!("CARGO_MANIFEST_DIR")).join("../gll")).catalogue()).unwrap().into_iter().for_each(|b| {
+            assert!(b.files.iter().all(|f| !f.models.is_empty()), "{} : lance `node scripts/gll.mjs describe`", b.name);
+        });
     }
 }

@@ -16,7 +16,8 @@ Code : `crates/grappe-acoustics/src/gll`. Les tests écrivent leur propre GLL in
 - **Un GLL déjà importé** : pour chaque pièce du même nom, au choix, remplacer celle de la
   bibliothèque, en faire une copie numérotée (« K2 (1) »), ou ne pas l'importer. Remplacer garde la
   marque, les étiquettes et les mesures ; un projet garde sa version et propose la nouvelle.
-- **« GLL en ligne »** : les mêmes imports, depuis les fichiers du dossier [`gll`](../gll/README.md).
+- **« GLL en ligne »** : les mêmes imports, depuis les fichiers du dossier [`gll`](../gll/README.md),
+  rangés par marque et par type, avec leurs modèles.
   Grappe retient ce qui en vient (`gll-online.json`) et signale la version suivante.
 - **Éditeur d'enceinte, « Fabriquer un ballon », « Fichier GLL »** : le ballon d'une caisse va
   sur une fiche existante. Les faces avant coïncident, même si les profondeurs diffèrent.
@@ -32,7 +33,7 @@ Le GLL est converti en `.grain` ordinaire ; le fichier d'origine n'est pas gard�
 | Angles entre deux boîtes, et le côté sur lequel elles tournent | L'angle propre entre un cadre et la première boîte |
 | Cadres suspendus : masse, centre de gravité, trous de levage quand ils y sont | Leur charge admissible : absente du fichier. Les supports au sol |
 
-La bande est prise à −6 dB du niveau médian dans l'axe. Une caisse qui ne monte pas à 400 Hz
+La bande est prise à −6 dB du niveau médian dans l'axe. Une caisse qui ne monte pas à 1 kHz
 est un sub.
 
 Une boîte dont le plus petit angle est d'au moins 5° est une CCA, sinon une line source. Des

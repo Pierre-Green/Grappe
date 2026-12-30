@@ -43,6 +43,7 @@ const visible = computed(() => props.groups.filter((g) => g.items.length > 0 || 
             <span class="block truncate">{{ item.name }}</span>
             <span v-if="item.hint" class="block truncate text-xs text-muted-foreground">{{ item.hint }}</span>
           </button>
+          <slot name="after" :item="item" />
         </div>
       </component>
       <p v-if="g.items.length === 0" class="px-2 text-xs text-muted-foreground">{{ g.empty }}</p>

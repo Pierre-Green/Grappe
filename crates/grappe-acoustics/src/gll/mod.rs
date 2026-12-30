@@ -11,10 +11,12 @@ mod family;
 mod filter;
 mod frame;
 mod grain;
+mod models;
 mod raw;
 
 pub use frame::{Frame, FrameSize, Mount};
 pub use grain::{Converted, Sheet};
+pub use models::{Model, ModelKind};
 
 use super::balloons::Complex;
 use drawing::Drawing;

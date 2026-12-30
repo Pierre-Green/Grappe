@@ -1,6 +1,7 @@
 // Miroir de `grappe_loudspeaker`. Repère de l'enceinte : x avant, y gauche,
 // z haut, mm. Azimut positif vers la gauche, élévation vers le haut.
 
+import type { SourceKind } from "@/lib/sources";
 import type { Point3 } from "./acoustics";
 import type { PartKind } from "./rigging";
 
@@ -92,10 +93,29 @@ export interface OnlineBrand {
 export interface OnlineFile {
   id: string;
   name: string;
+  /** Le nom que lui donne le constructeur. */
+  file: string;
   bytes: number;
   sha256: string;
   /** `outdated` : importé dans une version précédente. */
   status: "new" | "imported" | "outdated";
+  /** Rangés par type. Vide : son contenu n'est pas décrit. */
+  models: GllModel[];
+  bumpers: number;
+}
+/** Une enceinte d'un GLL, toutes ses versions réunies : « K2 » pour K2 70 et K2 110. */
+export interface GllModel {
+  name: string;
+  kind: SourceKind;
+  versions: number;
+  /** Largeur, hauteur, profondeur. */
+  sizeMm: [number, number, number] | null;
+  massKg: number | null;
+  bandHz: [number, number];
+  /** De la version la plus serrée à la plus large. */
+  horizontalDeg: [number, number] | null;
+  /** Absente pour une boîte de grappe : c'est la grappe qui la fait. */
+  verticalDeg: [number, number] | null;
 }
 /** Un cadre d'accroche, dont on peut faire un bumper. */
 export interface GllFrame {

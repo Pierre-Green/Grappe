@@ -3,213 +3,336 @@
   "files": [
     {
       "id": "88-324-001-01-a-2503-panther",
-      "name": "88.324.001.01_A_2503_panther",
+      "name": "PANTHER",
       "file": "88.324.001.01_A_2503_panther.gll",
       "bytes": 2024088,
-      "sha256": "233f79c44402df89a674a426e95ecea9206748ea86357e369889f4f168363a5d"
+      "sha256": "233f79c44402df89a674a426e95ecea9206748ea86357e369889f4f168363a5d",
+      "models": [
+        {"name":"PANTHER-L","kind":"lineSource","versions":1,"sizeMm":[969,358,565],"massKg":68,"bandHz":[59,17448],"horizontalDeg":[88,88],"verticalDeg":null},
+        {"name":"PANTHER-M","kind":"lineSource","versions":1,"sizeMm":[969,358,565],"massKg":68,"bandHz":[61,17448],"horizontalDeg":[99,99],"verticalDeg":null},
+        {"name":"PANTHER-W","kind":"lineSource","versions":1,"sizeMm":[969,358,565],"massKg":68,"bandHz":[61,17448],"horizontalDeg":[113,113],"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "88-330-001-01-a-2510-ultra-x80-40h95v",
-      "name": "88.330.001.01_A_2510_ULTRA-X80_40H95V",
+      "name": "ULTRA-X80 40° × 95°",
       "file": "88.330.001.01_A_2510_ULTRA-X80_40H95V.gll",
       "bytes": 3073752,
-      "sha256": "c3d309c637e56bcd5e28d4aa0d44cfbacaaedbd98ca89f33f34865076bc10f8f"
+      "sha256": "c3d309c637e56bcd5e28d4aa0d44cfbacaaedbd98ca89f33f34865076bc10f8f",
+      "models": [
+        {"name":"ULTRA-X80","kind":"pointSource","versions":1,"sizeMm":[464,864,644],"massKg":62.6,"bandHz":[54,19027],"horizontalDeg":[59,59],"verticalDeg":[99,99]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "88-330-001-01-a-2510-ultra-x80-95h40v",
-      "name": "88.330.001.01_A_2510_ULTRA-X80_95H40V",
+      "name": "ULTRA-X80 95° × 40°",
       "file": "88.330.001.01_A_2510_ULTRA-X80_95H40V.gll",
       "bytes": 3067450,
-      "sha256": "fa285511121768bed9a4f69a1b70336222768239689f2f68e10d08b4112857fa"
+      "sha256": "fa285511121768bed9a4f69a1b70336222768239689f2f68e10d08b4112857fa",
+      "models": [
+        {"name":"ULTRA-X80","kind":"pointSource","versions":1,"sizeMm":[464,864,644],"massKg":62.6,"bandHz":[54,19027],"horizontalDeg":[99,99],"verticalDeg":[60,60]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "88-330-001-01-a-2510-ultra-x82-40h50v",
-      "name": "88.330.001.01_A_2510_ULTRA-X82_40H50V",
+      "name": "ULTRA-X82 40° × 50°",
       "file": "88.330.001.01_A_2510_ULTRA-X82_40H50V.gll",
       "bytes": 3076124,
-      "sha256": "a116294a727c44b386c99eb12eee3aa5dbe78074bc01cf266cbe8ec1ec64b5e7"
+      "sha256": "a116294a727c44b386c99eb12eee3aa5dbe78074bc01cf266cbe8ec1ec64b5e7",
+      "models": [
+        {"name":"ULTRA-X80","kind":"pointSource","versions":1,"sizeMm":[464,864,644],"massKg":62.6,"bandHz":[54,22627],"horizontalDeg":[57,57],"verticalDeg":[58,58]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "88-330-001-01-a-2510-ultra-x82-50h40v",
-      "name": "88.330.001.01_A_2510_ULTRA-X82_50H40V",
+      "name": "ULTRA-X82 50° × 40°",
       "file": "88.330.001.01_A_2510_ULTRA-X82_50H40V.gll",
       "bytes": 3075753,
-      "sha256": "58eefdf1677a083cc762fc4d6ee53793e4951f2390c10f043b2885c024d2357a"
+      "sha256": "58eefdf1677a083cc762fc4d6ee53793e4951f2390c10f043b2885c024d2357a",
+      "models": [
+        {"name":"ULTRA-X80","kind":"pointSource","versions":1,"sizeMm":[464,864,644],"massKg":62.6,"bandHz":[53,22627],"horizontalDeg":[59,59],"verticalDeg":[57,57]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "acheron-100",
       "name": "ACHERON 100",
       "file": "ACHERON 100.gll",
       "bytes": 8450809,
-      "sha256": "8f653621fdf4f979b25ec3ad9fb149c424ffd6d84706f503edd327fa3c17be94"
+      "sha256": "8f653621fdf4f979b25ec3ad9fb149c424ffd6d84706f503edd327fa3c17be94",
+      "models": [
+        {"name":"Acheron 100","kind":"pointSource","versions":1,"sizeMm":[787,889,521],"massKg":78.5,"bandHz":[37,17448],"horizontalDeg":[100,100],"verticalDeg":[60,60]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "acheron-80",
       "name": "ACHERON 80",
       "file": "ACHERON 80.gll",
       "bytes": 8451463,
-      "sha256": "365d536ad9e0b68530c7df668a6c2901678b49b31f37af118d54baa0e4fff2dc"
+      "sha256": "365d536ad9e0b68530c7df668a6c2901678b49b31f37af118d54baa0e4fff2dc",
+      "models": [
+        {"name":"Acheron 80","kind":"pointSource","versions":1,"sizeMm":[787,889,521],"massKg":78.5,"bandHz":[38,17448],"horizontalDeg":[81,81],"verticalDeg":[60,60]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "acheron-100-ease",
-      "name": "acheron-100_ease",
+      "name": "ACHERON-100",
       "file": "acheron-100_ease.gll",
       "bytes": 462907,
-      "sha256": "4ac93e8b985be4ceb6d33836ea99f673e325f80880f9870414db2f7ba47e3366"
+      "sha256": "4ac93e8b985be4ceb6d33836ea99f673e325f80880f9870414db2f7ba47e3366",
+      "models": [
+        {"name":"Acheron 100","kind":"pointSource","versions":1,"sizeMm":[787,889,521],"massKg":78.5,"bandHz":[37,17448],"horizontalDeg":[100,100],"verticalDeg":[60,60]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "acheron-80-ease",
-      "name": "acheron-80_ease",
+      "name": "ACHERON-80",
       "file": "acheron-80_ease.gll",
       "bytes": 463559,
-      "sha256": "52c1918bde8e6b810b64cc583b58853f1470845af4bb6154c06e8ae567ae66f9"
+      "sha256": "52c1918bde8e6b810b64cc583b58853f1470845af4bb6154c06e8ae567ae66f9",
+      "models": [
+        {"name":"Acheron 80","kind":"pointSource","versions":1,"sizeMm":[787,889,521],"massKg":78.5,"bandHz":[38,17448],"horizontalDeg":[81,81],"verticalDeg":[60,60]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "hms-10",
       "name": "HMS-10",
       "file": "HMS-10.gll",
       "bytes": 991835,
-      "sha256": "a580899ce816c7731c38700d1ad41f7219197fe6cc356b6d54fe79b05685518d"
+      "sha256": "a580899ce816c7731c38700d1ad41f7219197fe6cc356b6d54fe79b05685518d",
+      "models": [
+        {"name":"HMS-10","kind":"pointSource","versions":1,"sizeMm":[394,495,318],"massKg":13.2,"bandHz":[57,18486],"horizontalDeg":[109,109],"verticalDeg":[118,118]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "jm-1p",
       "name": "JM-1P",
       "file": "JM-1P.gll",
       "bytes": 8598309,
-      "sha256": "d06603bad8b0e1ccae45b4307128e283a4bd78ee51b18f9809739400bc3782f4"
+      "sha256": "d06603bad8b0e1ccae45b4307128e283a4bd78ee51b18f9809739400bc3782f4",
+      "models": [
+        {"name":"JM-1P","kind":"pointSource","versions":1,"sizeMm":[428,916,712],"massKg":66.7,"bandHz":[53,16951],"horizontalDeg":[37,37],"verticalDeg":[57,57]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "leopard-ease",
-      "name": "leopard_ease",
+      "name": "LEOPARD",
       "file": "leopard_ease.gll",
       "bytes": 454536,
-      "sha256": "bfada33c84fc123a848615daf0082f81b0e07fc155765a0efad3a1a6dc0cdc6a"
+      "sha256": "bfada33c84fc123a848615daf0082f81b0e07fc155765a0efad3a1a6dc0cdc6a",
+      "models": [
+        {"name":"LEOPARD","kind":"lineSource","versions":1,"sizeMm":[626,286,550],"massKg":90.3,"bandHz":[57,18486],"horizontalDeg":[111,111],"verticalDeg":null},
+        {"name":"LEOPARD-HI-ANGLE","kind":"cca","versions":1,"sizeMm":[626,286,550],"massKg":90.3,"bandHz":[57,18486],"horizontalDeg":[111,111],"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "lina-ease",
-      "name": "lina_ease",
+      "name": "LINA",
       "file": "lina_ease.gll",
       "bytes": 479160,
-      "sha256": "8ad12d6c292df5ed1453825b344f38d4b3b457fee892763682d58472e79a140b"
+      "sha256": "8ad12d6c292df5ed1453825b344f38d4b3b457fee892763682d58472e79a140b",
+      "models": [
+        {"name":"LINA","kind":"lineSource","versions":1,"sizeMm":[471,214,387],"massKg":18.7,"bandHz":[70,18486],"horizontalDeg":[104,104],"verticalDeg":null}
+      ],
+      "bumpers": 2
     },
     {
       "id": "mm-4xp",
       "name": "MM-4XP",
       "file": "MM-4XP.gll",
       "bytes": 4749059,
-      "sha256": "014c42a7e9c094a678ee20fccf371658ce80dca7028535d244d7ebd931fddc81"
+      "sha256": "014c42a7e9c094a678ee20fccf371658ce80dca7028535d244d7ebd931fddc81",
+      "models": [
+        {"name":"MM-4XP","kind":"pointSource","versions":1,"sizeMm":[103,103,143],"massKg":1.9,"bandHz":[129,16469],"horizontalDeg":[119,119],"verticalDeg":[119,119]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "mm-4xpd",
       "name": "MM-4XPD",
       "file": "MM-4XPD.gll",
       "bytes": 676353,
-      "sha256": "90e344c0043a5ae884fa1eae041f0c82f573e7ea730dd5421eb802aac6be67da"
+      "sha256": "90e344c0043a5ae884fa1eae041f0c82f573e7ea730dd5421eb802aac6be67da",
+      "models": [
+        {"name":"MM-4XPD","kind":"pointSource","versions":1,"sizeMm":[103,103,202],"massKg":2.4,"bandHz":[132,19027],"horizontalDeg":[144,144],"verticalDeg":[144,144]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x20-110h50v",
-      "name": "ULTRA-X20_110H50V",
+      "name": "ULTRA-X20 110° × 50°",
       "file": "ULTRA-X20_110H50V.gll",
       "bytes": 1080018,
-      "sha256": "7e740a7c1af55efe782b0253985164f64a39df8316125f60bb6667d41e8a87f3"
+      "sha256": "7e740a7c1af55efe782b0253985164f64a39df8316125f60bb6667d41e8a87f3",
+      "models": [
+        {"name":"ULTRA-X20","kind":"pointSource","versions":1,"sizeMm":[189,482,220],"massKg":12.3,"bandHz":[64,18486],"horizontalDeg":[117,117],"verticalDeg":[87,87]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x20-50h110v",
-      "name": "ULTRA-X20_50H110V",
+      "name": "ULTRA-X20 50° × 110°",
       "file": "ULTRA-X20_50H110V.gll",
       "bytes": 1084892,
-      "sha256": "6d298470784aea3b924f67a119fe18b0468724fe9efabd85e2821c52d5df944b"
+      "sha256": "6d298470784aea3b924f67a119fe18b0468724fe9efabd85e2821c52d5df944b",
+      "models": [
+        {"name":"ULTRA-X20","kind":"pointSource","versions":1,"sizeMm":[189,482,220],"massKg":12.3,"bandHz":[64,18486],"horizontalDeg":[91,91],"verticalDeg":[113,113]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x22-50h80v",
-      "name": "ULTRA-X22_50H80V",
+      "name": "ULTRA-X22 50° × 80°",
       "file": "ULTRA-X22_50H80V.gll",
       "bytes": 770716,
-      "sha256": "0d771382c01d7aa4a1c4f8da6298b2c1d2d09248422592284ced14121ae9821f"
+      "sha256": "0d771382c01d7aa4a1c4f8da6298b2c1d2d09248422592284ced14121ae9821f",
+      "models": [
+        {"name":"ULTRA-X22","kind":"pointSource","versions":1,"sizeMm":[189,482,220],"massKg":12.3,"bandHz":[66,19027],"horizontalDeg":[89,89],"verticalDeg":[81,81]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x22-80h50v",
-      "name": "ULTRA-X22_80H50V",
+      "name": "ULTRA-X22 80° × 50°",
       "file": "ULTRA-X22_80H50V.gll",
       "bytes": 1078989,
-      "sha256": "12ce76368f26477a975afc77af5b65e42d192c0cda6e3c7c145050e71b3f42dd"
+      "sha256": "12ce76368f26477a975afc77af5b65e42d192c0cda6e3c7c145050e71b3f42dd",
+      "models": [
+        {"name":"ULTRA-X22","kind":"pointSource","versions":1,"sizeMm":[189,482,220],"massKg":12.3,"bandHz":[66,18486],"horizontalDeg":[88,88],"verticalDeg":[81,81]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x23",
       "name": "ULTRA-X23",
       "file": "ULTRA-X23.gll",
       "bytes": 1077956,
-      "sha256": "a89eab6da76cdf69fd38c759276c538b993b5d916e46f1d0e924d9e05d88ff1c"
+      "sha256": "a89eab6da76cdf69fd38c759276c538b993b5d916e46f1d0e924d9e05d88ff1c",
+      "models": [
+        {"name":"ULTRA-X23","kind":"pointSource","versions":1,"sizeMm":[189,482,220],"massKg":12.3,"bandHz":[66,18486],"horizontalDeg":[117,117],"verticalDeg":[114,114]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x40-110h50v",
-      "name": "ultra-x40_110h50v",
+      "name": "ULTRA-X40 110° × 50°",
       "file": "ultra-x40_110h50v.gll",
       "bytes": 1497227,
-      "sha256": "47210d12f578c5bed981c6efcc0c28911a477a42e048b1bb7a861cb95f84e010"
+      "sha256": "47210d12f578c5bed981c6efcc0c28911a477a42e048b1bb7a861cb95f84e010",
+      "models": [
+        {"name":"ULTRA-X40","kind":"pointSource","versions":1,"sizeMm":[324,567,391],"massKg":23.6,"bandHz":[61,18486],"horizontalDeg":[110,110],"verticalDeg":[76,76]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x40-50h110v",
-      "name": "ultra-x40_50h110v",
+      "name": "ULTRA-X40 50° × 110°",
       "file": "ultra-x40_50h110v.gll",
       "bytes": 1504703,
-      "sha256": "884259c3cb69a25b1e31d7045b7bfb4643a1f58cffb66e275741444ebff8d818"
+      "sha256": "884259c3cb69a25b1e31d7045b7bfb4643a1f58cffb66e275741444ebff8d818",
+      "models": [
+        {"name":"ULTRA-X40","kind":"pointSource","versions":1,"sizeMm":[324,567,391],"massKg":23.6,"bandHz":[59,18486],"horizontalDeg":[75,75],"verticalDeg":[112,112]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x42-50h70v",
-      "name": "ultra-x42_50h70v",
+      "name": "ULTRA-X42 50° × 70°",
       "file": "ultra-x42_50h70v.gll",
       "bytes": 1535593,
-      "sha256": "8fbb4b4cb7737f445b9f5f7109a5af8ac99660a735ce4ea1815dbe40822a728f"
+      "sha256": "8fbb4b4cb7737f445b9f5f7109a5af8ac99660a735ce4ea1815dbe40822a728f",
+      "models": [
+        {"name":"ULTRA-X42","kind":"pointSource","versions":1,"sizeMm":[324,567,391],"massKg":23.6,"bandHz":[61,17959],"horizontalDeg":[72,72],"verticalDeg":[89,89]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "ultra-x42-70h50v",
-      "name": "ultra-x42_70h50v",
+      "name": "ULTRA-X42 70° × 50°",
       "file": "ultra-x42_70h50v.gll",
       "bytes": 1533614,
-      "sha256": "1a56fa7f31d551de5c5bae41152323379fb0d50b5d30a0a4306bda01457e87ba"
+      "sha256": "1a56fa7f31d551de5c5bae41152323379fb0d50b5d30a0a4306bda01457e87ba",
+      "models": [
+        {"name":"ULTRA-X42","kind":"pointSource","versions":1,"sizeMm":[324,567,391],"massKg":23.6,"bandHz":[61,17959],"horizontalDeg":[87,87],"verticalDeg":[74,74]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "up-4slim-weather-protected",
-      "name": "up-4slim_weather_protected",
+      "name": "UP-4SLIM WEATHER PROTECTED",
       "file": "up-4slim_weather_protected.gll",
       "bytes": 1225475,
-      "sha256": "463412d4f9a77e2c54dbfa90b0727e8df14916a8cebeaabd5c7611ecff0ed6e1"
+      "sha256": "463412d4f9a77e2c54dbfa90b0727e8df14916a8cebeaabd5c7611ecff0ed6e1",
+      "models": [
+        {"name":"UP-4slim Weather Protected","kind":"pointSource","versions":1,"sizeMm":[109,404,144],"massKg":6.4,"bandHz":[88,20749],"horizontalDeg":[118,118],"verticalDeg":[86,86]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "up-4slim",
-      "name": "up-4slim",
+      "name": "UP-4SLIM",
       "file": "up-4slim.gll",
       "bytes": 1251920,
-      "sha256": "4154192286b9234c7244325be3b78768a63d6fdaec13ea319f8021cb7da9428c"
+      "sha256": "4154192286b9234c7244325be3b78768a63d6fdaec13ea319f8021cb7da9428c",
+      "models": [
+        {"name":"UP-4slim","kind":"pointSource","versions":1,"sizeMm":[109,404,144],"massKg":6.4,"bandHz":[68,20749],"horizontalDeg":[118,118],"verticalDeg":[93,93]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "upm-1p",
       "name": "UPM-1P",
       "file": "UPM-1P.gll",
       "bytes": 1879808,
-      "sha256": "07f222d40fb3595d2ef91fc868eb8a582e178ce8f44ec0d4eb6e011fbf4b29e4"
+      "sha256": "07f222d40fb3595d2ef91fc868eb8a582e178ce8f44ec0d4eb6e011fbf4b29e4",
+      "models": [
+        {"name":"UPM-1P","kind":"pointSource","versions":1,"sizeMm":[174,457,196],"massKg":9.5,"bandHz":[59,22627],"horizontalDeg":[119,119],"verticalDeg":[113,113]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "upq-d1",
-      "name": "upq-d1",
+      "name": "UPQ-D1",
       "file": "upq-d1.gll",
       "bytes": 1428675,
-      "sha256": "be87fcf125f677f3f6ec65465b46616d5fbf2bd295a37b76acf890da432c0f3f"
+      "sha256": "be87fcf125f677f3f6ec65465b46616d5fbf2bd295a37b76acf890da432c0f3f",
+      "models": [
+        {"name":"UPQ-D1","kind":"pointSource","versions":1,"sizeMm":[483,718,462],"massKg":43,"bandHz":[59,17959],"horizontalDeg":[86,86],"verticalDeg":[59,59]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "upq-d2",
-      "name": "upq-d2",
+      "name": "UPQ-D2",
       "file": "upq-d2.gll",
       "bytes": 1403363,
-      "sha256": "50888bdc29466f68aa25aa8c054ce2b58d371839dab03b1a0b39ac05fb5fa796"
+      "sha256": "50888bdc29466f68aa25aa8c054ce2b58d371839dab03b1a0b39ac05fb5fa796",
+      "models": [
+        {"name":"UPQ-D2","kind":"pointSource","versions":1,"sizeMm":[483,718,462],"massKg":43,"bandHz":[59,16951],"horizontalDeg":[67,67],"verticalDeg":[58,58]}
+      ],
+      "bumpers": 0
     },
     {
       "id": "upq-d3",
-      "name": "upq-d3",
+      "name": "UPQ-D3",
       "file": "upq-d3.gll",
       "bytes": 1406576,
-      "sha256": "34534f58e8274deb05207a5bb4f6ccad6add64d070e24e7253e75a6bd2f76eb7"
+      "sha256": "34534f58e8274deb05207a5bb4f6ccad6add64d070e24e7253e75a6bd2f76eb7",
+      "models": [
+        {"name":"UPQ-D3","kind":"pointSource","versions":1,"sizeMm":[483,718,462],"massKg":43,"bandHz":[57,18486],"horizontalDeg":[93,93],"verticalDeg":[80,80]}
+      ],
+      "bumpers": 0
     }
   ]
 }

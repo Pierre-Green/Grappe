@@ -31,7 +31,7 @@ async function step(by: number) {
 async function show(part: string) {
   tab.value = part === "targets" || part === "sounds" ? part : "parts";
   if (part === "import") return browser.value?.pick();
-  if (part === "online") return browser.value?.showOnline();
+  if (part === "online") return browser.value?.showOnline(true);
   if (part !== "asked") return;
   // Le fichier double-cliqué dans le système.
   const path = await api.takeAskedParts();

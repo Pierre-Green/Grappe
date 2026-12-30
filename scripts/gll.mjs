@@ -1,11 +1,14 @@
 // Range les GLL des constructeurs dans `gll/`, que l'application lit en ligne :
 //
 //   node scripts/gll.mjs add "Ma marque" 17 ~/Downloads/dossier-des-gll
+//   node scripts/gll.mjs describe
 //   node scripts/gll.mjs check
 //
-// `add` crée `gll/<marque>/<version>/`, son manifest, et en fait la version proposée. `check`, lancé
-// par la CI, vérifie que tout ce qui est annoncé est là, intact. Voir `gll/README.md`.
+// `add` crée `gll/<marque>/<version>/`, son manifest, et en fait la version proposée. `describe`
+// relit ce que contiennent les GLL proposés. `check`, lancé par la CI, vérifie que tout ce qui est
+// annoncé est là, intact. Voir `gll/README.md`.
 
+import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -21,7 +24,33 @@ const slug = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().repl
 const stable = (name) => slug(name.replace(/\d{1,4}[_-]\d{1,2}[_-]\d{1,4}/g, " ").replace(/\bv\d+([._]\d+)*\b/gi, " ")) || slug(name);
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const write = (file, value) => fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+/** Un modèle par ligne : on relit mieux ce qui change. */
+const writeFiles = (file, value) => {
+  const lines = [];
+  const text = JSON.stringify(value, (key, v) => (key === "models" ? v.map((m) => `@${lines.push(JSON.stringify(m)) - 1}@`) : v), 2);
+  fs.writeFileSync(file, `${text.replace(/"@(\d+)@"/g, (_, i) => lines[i])}\n`);
+};
 const sha256 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+/** Le nom affiché : ni référence, ni date, ni version, ni la marque, écrite juste au-dessus. */
+function title(file, brand) {
+  const aimed = file.replace(/\.gll$/i, "")
+    .replace(/^\d+(\.\d+)+_[A-Z]_\d+_/, "")
+    .replace(/_ease$/i, "")
+    .replace(/\d{1,4}[_-]\d{1,2}[_-]\d{1,4}/g, " ")
+    .replace(/(\d+)h\s*x?\s*(\d+)v\b/i, " $1° × $2°")
+    .replace(/_/g, " ").replace(/\bV\d+(\.\d+)*\b/g, " ")
+    .replace(/^\w+ SERIES /, "").replace(/ Hi Res\b/, "");
+  const bare = aimed.toLowerCase().startsWith(`${brand.toLowerCase()} `) ? aimed.slice(brand.length) : aimed;
+  const clean = bare.replace(/\s+/g, " ").trim();
+  return /[A-Z]/.test(clean) ? clean : clean.toUpperCase();
+}
+/** Les modèles et les bumpers de chacun, lus par Grappe. */
+function contents(files) {
+  const manifest = fileURLToPath(new URL("../Cargo.toml", import.meta.url));
+  const args = ["run", "--release", "--quiet", "--manifest-path", manifest, "-p", "grappe-cli", "--bin", "gll", "--", ...files];
+  const out = execFileSync("cargo", args, { encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "inherit"] });
+  return out.trim().split("\n").map((line) => JSON.parse(line));
+}
 const top = path.join(ROOT, "manifest.json");
 const folder = (brand, version) => path.join(ROOT, brand, version);
 
@@ -45,17 +74,18 @@ function add(name, version, from) {
     const file = path.basename(source);
     const bytes = fs.statSync(source).size;
     if (bytes > MAX_BYTES) throw new Error(`« ${file} » dépasse ${MAX_BYTES / 1e6} Mo`);
-    const [title, hash] = [file.replace(/\.gll$/i, ""), sha256(source)];
-    const same = before.find((b) => b.sha256 === hash) ?? before.find((b) => b.id === stable(title));
-    const own = [same?.id, stable(title), slug(title)].find((x) => x && !ids.has(x));
-    if (!own) throw new Error(`deux fichiers s'appellent « ${title} »`);
+    const [plain, hash] = [file.replace(/\.gll$/i, ""), sha256(source)];
+    const same = before.find((b) => b.sha256 === hash) ?? before.find((b) => b.id === stable(plain));
+    const own = [same?.id, stable(plain), slug(plain)].find((x) => x && !ids.has(x));
+    if (!own) throw new Error(`deux fichiers s'appellent « ${plain} »`);
     ids.add(own);
-    return { source, id: own, name: title, file, bytes, sha256: hash };
+    return { source, id: own, name: same?.name ?? title(file, name), file, bytes, sha256: hash };
   });
+  contents(files.map((f) => f.source)).forEach((c, i) => Object.assign(files[i], c));
 
   fs.mkdirSync(target, { recursive: true });
   for (const f of files) fs.copyFileSync(f.source, path.join(target, f.file));
-  write(path.join(target, "manifest.json"), { format: FORMAT, files: files.map(({ source: _, ...f }) => f) });
+  writeFiles(path.join(target, "manifest.json"), { format: FORMAT, files: files.map(({ source: _, ...f }) => f) });
   const brands = [...catalogue.brands.filter((b) => b.id !== id), { id, name, version }].sort((a, b) => a.id.localeCompare(b.id));
   write(top, { ...catalogue, brands });
 
@@ -67,6 +97,17 @@ function add(name, version, from) {
   say("nouveaux", files.filter((f) => !old.has(f.id)));
   say("disparus", before.filter((b) => !ids.has(b.id)));
   console.log("  Un « nouveau » qui remplace un « disparu » doit reprendre son id dans le manifest, sinon personne ne verra la mise à jour.");
+}
+
+/** Relit les GLL proposés, et refait leurs noms. */
+function describe() {
+  for (const { id, name, version } of read(top).brands) {
+    const file = path.join(folder(id, version), "manifest.json");
+    const { format, files } = read(file);
+    const found = contents(files.map((f) => path.join(folder(id, version), f.file)));
+    writeFiles(file, { format, files: files.map((f, i) => ({ ...f, name: title(f.file, name), ...found[i] })) });
+    console.log(`${name} ${version} : ${files.length} GLL décrits`);
+  }
 }
 
 function check() {
@@ -88,6 +129,11 @@ function check() {
       need(new Set(files.map((f) => f.id)).size === files.length, `${label} : deux fois le même id`);
       const present = fs.readdirSync(at).filter((f) => f !== "manifest.json" && !f.startsWith("."));
       for (const f of present) need(files.some((x) => x.file === f), `${label} : « ${f} » n'est pas dans le manifest`);
+      if (catalogue.brands.some((b) => b.id === brand && b.version === version)) {
+        const blank = files.filter((f) => !f.models?.length);
+        need(blank.length === 0, `${label} : contenu inconnu, lance « describe » (${blank.map((f) => f.file).join(", ")})`);
+        need(new Set(files.map((f) => f.name)).size === files.length, `${label} : deux fois le même nom`);
+      }
       for (const f of files) {
         const file = path.join(at, f.file);
         if (!present.includes(f.file)) { problems.push(`${label} : « ${f.file} » manque`); continue; }
@@ -104,8 +150,9 @@ function check() {
 const [command, ...rest] = process.argv.slice(2);
 try {
   if (command === "add") add(...rest);
+  else if (command === "describe") describe();
   else if (command === "check") check();
-  else throw new Error("add ou check ?");
+  else throw new Error("add, describe ou check ?");
 } catch (e) {
   console.error(e.message);
   process.exit(1);
