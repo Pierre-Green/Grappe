@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.0](https://github.com/Pierre-Green/Grappe/compare/v0.8.0...v0.9.0) (2026-12-30)
+
+
+### Nouveautés
+
+* les GLL en ligne se choisissent par marque et par type, avec leurs modèles, cotes et ouvertures ([a2fa9c4](https://github.com/Pierre-Green/Grappe/commit/a2fa9c47e27b991e361dfbc5e7de38c786ec2aa5))
+
+
+### Corrections
+
+* le T-SUB de d&b s'importe comme un sub ([68f598c](https://github.com/Pierre-Green/Grappe/commit/68f598c9b36d46a3f302655bacf63156c97a792a))
+
 ## [0.8.0](https://github.com/Pierre-Green/Grappe/compare/v0.7.0...v0.8.0) (2026-12-29)
 
 
