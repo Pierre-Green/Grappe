@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.10.0](https://github.com/Pierre-Green/Grappe/compare/v0.9.0...v0.10.0) (2027-01-02)
+
+
+### Nouveautés
+
+* calcul d'ondes dans le grave, qui contourne les objets et traverse les parois légères ([86f6a44](https://github.com/Pierre-Green/Grappe/commit/86f6a444e0d59d9ae0c106219a63172a9fa9ae18))
+* des graines et des projets d'exemple se téléchargent en ligne, et la SA303 n'est plus livrée dans l'application ([86f6a44](https://github.com/Pierre-Green/Grappe/commit/86f6a444e0d59d9ae0c106219a63172a9fa9ae18))
+* matériaux du sol et des modèles 3D, et réflexions sur leurs faces planes ([86f6a44](https://github.com/Pierre-Green/Grappe/commit/86f6a444e0d59d9ae0c106219a63172a9fa9ae18))
+* un projet a toujours son fichier ; ceux qui n'en avaient pas en reçoivent un dans Documents/Grappe ([86f6a44](https://github.com/Pierre-Green/Grappe/commit/86f6a444e0d59d9ae0c106219a63172a9fa9ae18))
+
 ## [0.9.0](https://github.com/Pierre-Green/Grappe/compare/v0.8.0...v0.9.0) (2026-12-30)
 
 
