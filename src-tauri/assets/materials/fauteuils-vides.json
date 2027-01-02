@@ -1,0 +1,24 @@
+{
+  "id": "fauteuils-vides",
+  "name": "Fauteuils vides",
+  "family": "audience",
+  "matter": null,
+  "absorption": [
+    0.19,
+    0.37,
+    0.56,
+    0.67,
+    0.61,
+    0.59
+  ],
+  "scattering": [
+    0.2,
+    0.3,
+    0.45,
+    0.6,
+    0.7,
+    0.7
+  ],
+  "basis": "usual",
+  "note": "Rembourrés en tissu, par m² au sol. Ordre de grandeur des tables d'acoustique. Diffusion estimée."
+}

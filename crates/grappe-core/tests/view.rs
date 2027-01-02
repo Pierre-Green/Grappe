@@ -7,7 +7,7 @@ use grappe_core::view::{SpeakerKind, Subject};
 use serde_json::json;
 
 fn isophase() -> SpeakerModel {
-    serde_json::from_str(include_str!("../../../src-tauri/assets/speakers/sa303-isophase.json")).unwrap()
+    serde_json::from_str(include_str!("../../../pieces/sa303/speakers/sa303-isophase.json")).unwrap()
 }
 
 fn near(a: DVec3, b: [f64; 3]) {

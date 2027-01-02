@@ -14,16 +14,15 @@ pub fn open(app: &AppHandle, tool: &'static str) {
     spawn(app, tool, None);
 }
 
-/// `part` : ce que montre la bibliothèque (`parts`, `targets`, `sounds`), `online` pour les
-/// GLL en ligne, `import` pour
-/// choisir un fichier de pièces, `asked` pour celui que le système vient de donner.
+/// `part` : ce que montre la bibliothèque (`parts`, `targets`, `materials`, `sounds`), `online` pour ce
+/// qui se télécharge, `import` pour choisir un fichier de pièces, `asked` pour celui que le système vient de donner.
 pub fn show_library(app: &AppHandle, part: &str) {
     spawn(app, LIBRARY, Some(part.to_string()));
 }
 
 #[tauri::command]
 pub fn open_library(app: AppHandle, part: String) -> Result<(), String> {
-    if !["parts", "online", "targets", "sounds"].contains(&part.as_str()) {
+    if !["parts", "online", "targets", "materials", "sounds"].contains(&part.as_str()) {
         return Err(format!("« {part} » n'est pas dans la bibliothèque"));
     }
     show_library(&app, &part);

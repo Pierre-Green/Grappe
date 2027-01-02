@@ -8,7 +8,7 @@ import { api } from "@/lib/api";
 import { formatKg } from "@/lib/format";
 import { confirmDelete, type MenuItem } from "@/lib/menu";
 import type { SingleSource } from "@/lib/sources";
-import type { BumperBarModel, BumperModel, GllContent, PartKey, PartKind } from "@/lib/types";
+import type { BumperBarModel, BumperModel, GllContent, PartKey, PartKind, ReceivedGrain } from "@/lib/types";
 import { useBuiltinsStore } from "@/stores/builtins";
 import {
   fetchLibrary, useBumperBarModelsStore, useBumperModelsStore, useCabinetsStore, useSpeakerModelsStore,
@@ -117,15 +117,15 @@ export function useParts() {
     notice.value = null;
   }
 
-  /** Fichier de pièces en cours d'import. */
-  const importing = ref<string | null>(null);
+  /** Fichier de pièces en cours d'import. Pris en ligne, il dit ce qu'on en avait déjà. */
+  const importing = ref<{ path: string } | ReceivedGrain | null>(null);
   /** GLL ouvert : ses caisses deviennent des enceintes. */
   const gll = ref<GllContent | null>(null);
   const pick = () =>
     attempt(async () => {
       const path = await api.pickParts();
       if (path && /\.gll$/i.test(path)) gll.value = await api.openGll(path);
-      else importing.value = path;
+      else importing.value = path ? { path } : null;
     });
   const imported = (n: number) =>
     attempt(async () => {

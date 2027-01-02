@@ -9,5 +9,7 @@ description = "Commandes de Grappe, sans interface"
 glam = "0.33.7"
 grain-format = { path = "../grain-format" }
 grappe-acoustics = { path = "../grappe-acoustics" }
+grappe-core = { path = "../grappe-core" }
+grappe-loudspeaker = { path = "../grappe-loudspeaker" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }

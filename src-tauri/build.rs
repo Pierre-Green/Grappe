@@ -4,13 +4,10 @@ use std::{env, fs};
 /// Catalogues embarqués : un dossier d'assets par famille, et le nom de la
 /// constante Rust générée pour lui. Ce sont les composants « de base » : le
 /// logiciel les livre, une mise à jour les remplace, l'utilisateur ne les
-/// modifie pas.
-const ASSET_SETS: [(&str, &str); 5] = [
-    ("speakers", "SPEAKER_ASSETS"),
-    ("bumpers", "BUMPER_ASSETS"),
-    ("bumper-bars", "BUMPER_BAR_ASSETS"),
+/// modifie pas. Aucune enceinte ici : elles se téléchargent (`grains/`).
+const ASSET_SETS: [(&str, &str); 2] = [
     ("targets", "TARGET_ASSETS"),
-    ("cabinets", "CABINET_ASSETS"),
+    ("materials", "MATERIAL_ASSETS"),
 ];
 
 fn main() {
@@ -79,41 +76,8 @@ fn embed_assets() {
         ));
     }
 
-    generated.push_str(&embed_speaker_data(&root));
-
     let out = Path::new(&env::var("OUT_DIR").expect("OUT_DIR fourni par cargo")).join("assets.rs");
     fs::write(&out, generated).unwrap_or_else(|e| panic!("écriture de {}: {e}", out.display()));
-}
-
-/// Les dossiers d'enceinte livrés : `speaker.json` et tout ce qu'il cite, relevés
-/// et modèle 3D. Déposer un fichier dans `assets/speaker-data/<fiche>/` suffit.
-fn embed_speaker_data(root: &str) -> String {
-    fn walk(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
-        println!("cargo:rerun-if-changed={}", dir.display());
-        for entry in fs::read_dir(dir).unwrap_or_else(|e| panic!("lecture de {}: {e}", dir.display())) {
-            let path = entry.expect("entrée de dossier illisible").path();
-            let hidden = path.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.'));
-            match path.is_dir() {
-                _ if hidden => {}
-                true => walk(&path, out),
-                false => out.push(path),
-            }
-        }
-    }
-    let base = Path::new("assets/speaker-data");
-    let mut files = Vec::new();
-    walk(base, &mut files);
-    files.sort();
-    let entries: String = files
-        .iter()
-        .map(|path| {
-            println!("cargo:rerun-if-changed={}", path.display());
-            let name = path.strip_prefix(base).expect("sous ce dossier").to_string_lossy().replace('\\', "/");
-            let source = escape(&format!("{root}/assets/speaker-data/{name}"));
-            format!("    (\"{}\", include_bytes!(\"{source}\")),\n", escape(&name))
-        })
-        .collect();
-    format!("pub const SPEAKER_DATA_ASSETS: [(&str, &[u8]); {}] = [\n{entries}];\n", files.len())
 }
 
 fn escape(value: &str) -> String {

@@ -7,8 +7,8 @@
 //! idéale (`scene::Phase`), elles arrivent ensemble à l'auditeur, ou chaque côté à son heure.
 //!
 //! Chaque source reçoit les canaux du programme selon son matriçage (`matrix`). Comme
-//! ailleurs : champ direct seul, enceintes supposées plates, gains de filtres et de bande
-//! à phase nulle.
+//! ailleurs : champ direct et premières réflexions, chacune venant de sa propre direction,
+//! enceintes supposées plates, gains de filtres et de bande à phase nulle.
 //!
 //! **Sorties.** Le casque et les haut-parleurs ne demandent pas le même calcul : voir
 //! `output`. On regarde vers la scène : la gauche est du côté `−y`, donc la « Gauche » de
@@ -18,7 +18,7 @@
 //! à l'autre, la différence de niveau est donc la vraie.
 
 use super::autofilter::FilterSet;
-use super::field::{BandSelection, Field, Playing};
+use super::field::{BandSelection, Field, Route};
 use super::matrix::Channel;
 use super::output::{Output, Pair};
 use super::predict::predict;
@@ -71,12 +71,12 @@ fn edges(f: f64) -> f64 {
 
 /// Ce que reçoivent les deux sorties, en bruit rose et sans interférence entre enceintes : un
 /// peigne changerait d'une tête à l'autre sans que le niveau perçu ne change.
-fn energy(field: &Field, point: DVec3, pairs: &[Pair]) -> Result<f64, String> {
+fn energy(field: &Field, point: DVec3, routes: &[Route], pairs: &[Pair]) -> Result<f64, String> {
     let mut sum = 0.0;
     for f in BandSelection::Wide.lines()? {
         let mut each = pairs.iter();
-        field.each_pressure(point, f, |_, p| {
-            let [left, right] = each.next().expect("une paire par enceinte").gains(f);
+        field.each_pressure(point, routes, f, |_, _, p| {
+            let [left, right] = each.next().expect("une paire par trajet").gains(f);
             sum += p.norm_sqr() * (left.norm_sqr() + right.norm_sqr());
         });
     }
@@ -101,8 +101,8 @@ pub fn listen(
     let here = field.levels_db(&[point], &BandSelection::Wide.lines()?)[0];
     let reference = reference.unwrap_or(here);
 
-    let arrivals = field.arrivals_s(point).map(|(_, t)| t);
-    let [first, last] = arrivals.fold([f64::INFINITY, f64::NEG_INFINITY], |[a, b], t| [a.min(t), b.max(t)]);
+    let routes = field.routes(point);
+    let [first, last] = routes.iter().map(|r| r.at_s).fold([f64::INFINITY, f64::NEG_INFINITY], |[a, b], t| [a.min(t), b.max(t)]);
     if last - first > MAX_SPREAD_S {
         return Err(format!("les sources arrivent ici sur {:.1} s : c'est trop étalé pour l'écouter", last - first));
     }
@@ -113,16 +113,16 @@ pub fn listen(
     let speed = scene.atmosphere.speed_of_sound();
     let last_bin = ((HIGH_FADE_HZ[1] / rate * length as f64) as usize).min(length / 2 - 1);
     let pairs = |output: Output| -> Vec<Pair> {
-        let toward = |p: &Playing| {
-            let d = (p.source.origin - point).normalize_or_zero();
+        let toward = |r: &Route| {
+            let d = (r.from - point).normalize_or_zero();
             DVec3::new(-d.x, -d.y, d.z)
         };
-        field.playing().map(|p| output.toward(toward(p), speed)).collect()
+        routes.iter().map(|r| output.toward(toward(r), speed)).collect()
     };
     let ears = pairs(output);
     // Comparer deux têtes n'a de sens qu'à niveau égal : le plus fort paraît toujours meilleur.
     let gain = if output == Output::Sphere {
-        gain * (energy(&field, point, &pairs(Output::Headphones))? / energy(&field, point, &ears)?).sqrt()
+        gain * (energy(&field, point, &routes, &pairs(Output::Headphones))? / energy(&field, point, &routes, &ears)?).sqrt()
     } else {
         gain
     };
@@ -132,8 +132,8 @@ pub fn listen(
         let common = Bin::from_polar(gain * edges(f), TAU * f * shift);
         let mut sum = [[Bin::new(0.0, 0.0); 2]; Channel::ALL.len()];
         let mut each = ears.iter();
-        field.each_pressure(point, f, |from, p| {
-            let pair = each.next().expect("une paire par enceinte");
+        field.each_pressure(point, &routes, f, |_, from, p| {
+            let pair = each.next().expect("une paire par trajet");
             let ears = pair.gains(f).map(|gain| Bin::new(p.re, p.im) * common * gain);
             for (channel, send) in sum.iter_mut().zip(from.sends) {
                 channel.iter_mut().zip(ears).for_each(|(s, ear)| *s += ear * send);

@@ -4,8 +4,12 @@
 use std::borrow::Cow;
 use super::air::Atmosphere;
 use super::matrix::Matrix;
+use super::reflection::Reflections;
 use super::source::{Balloons, PlacedSource};
 use super::target::TargetGroup;
+use super::waves::Solid;
+use grappe_wave::Waves;
+use std::sync::Arc;
 use glam::DVec3;
 use serde::{Deserialize, Serialize};
 
@@ -59,6 +63,12 @@ pub struct SoundScene<'a> {
     pub surfaces: Cow<'a, [Surface]>,
     pub autofilter: AutofilterSettings,
     pub target: Option<AimedTarget<'a>>,
+    /// Le sol et les objets qui renvoient le son. Vide : champ libre.
+    pub reflections: Reflections<'a>,
+    /// Les mêmes objets, avec toute leur forme : ce que lit le calcul d'ondes.
+    pub solids: Vec<Solid<'a>>,
+    /// Le grave de cette scène, déjà calculé comme une onde (`waves::compute`).
+    pub waves: Option<Arc<Waves>>,
     /// Les grappes : leurs enceintes se somment en complexe.
     pub arrays: Vec<PlacedSystem<'a>>,
     /// Les enceintes posées seules.
@@ -66,8 +76,8 @@ pub struct SoundScene<'a> {
     /// Modèles qui jouent autrement qu'en omnidirectionnel, ou qui ont des ballons, sans
     /// répétition.
     pub playing: Vec<PlayingModel<'a>>,
-    /// Relevés illisibles : le modèle seul les remplace, et on le dit.
-    pub problems: &'a [String],
+    /// Données illisibles ou absentes : le calcul s'en passe, et on le dit.
+    pub problems: Vec<String>,
 }
 
 /// Une grappe, ou une enceinte posée.
@@ -125,6 +135,11 @@ impl Tuned<'_, '_> {
 }
 
 impl<'a> SoundScene<'a> {
+    /// Le grave calculé comme une onde, s'il vaut ici : chaque source y a sa vraie phase.
+    pub(crate) fn usable_waves(&self) -> Option<&Waves> {
+        self.waves.as_deref().filter(|_| self.phase == Phase::Real)
+    }
+
     /// Les grappes qui jouent.
     pub fn active_arrays(&self) -> Vec<&PlacedSystem<'a>> {
         self.arrays.iter().filter(|a| a.plays()).collect()

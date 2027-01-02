@@ -27,7 +27,7 @@ fn cabinet(id: &str, y: f64, gain: f64, delay_s: f64) -> PlacedSystem<'_> {
 fn scene<'a>(surfaces: &'a [Surface], cabinets: Vec<PlacedSystem<'a>>) -> SoundScene<'a> {
     SoundScene {
         name: "essai", atmosphere: Atmosphere::default(), phase: Default::default(), surfaces: surfaces.into(), autofilter: Default::default(), target: None,
-        arrays: Vec::new(), cabinets, playing: Vec::new(), problems: &[],
+        arrays: Vec::new(), cabinets, playing: Vec::new(), problems: Vec::new(), reflections: Default::default(), solids: Vec::new(), waves: None,
     }
 }
 

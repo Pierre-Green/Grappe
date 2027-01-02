@@ -51,7 +51,7 @@ fn scene<'a>(surfaces: &'a [Surface], group: &'a TargetGroup, level_dba: f64) ->
     SoundScene {
         name: "essai", atmosphere: Atmosphere::default(), phase: Default::default(), surfaces: surfaces.into(), autofilter: Default::default(),
         target: Some(AimedTarget { settings, group: Some(group) }), arrays: vec![column("face", 0.0, 8, 0.0)],
-        cabinets: Vec::new(), playing: Vec::new(), problems: &[],
+        cabinets: Vec::new(), playing: Vec::new(), problems: Vec::new(), reflections: Default::default(), solids: Vec::new(), waves: None,
     }
 }
 

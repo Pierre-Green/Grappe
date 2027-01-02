@@ -8,7 +8,7 @@
 //! désignés par leur empreinte SHA-256 ; `project` dit où ils se rangent.
 
 use crate::scene::Scene;
-use grappe_acoustics::TargetGroup;
+use grappe_acoustics::{Material, TargetGroup};
 use grappe_rigging::attachment::AdapterModel;
 use grappe_rigging::bumper::{BumperBarModel, BumperModel};
 use crate::cabinet::CabinetModel;
@@ -37,6 +37,7 @@ pub struct Equipment {
     pub adapters: Vec<AdapterModel>,
     pub cabinets: Vec<CabinetModel>,
     pub targets: Vec<TargetGroup>,
+    pub materials: Vec<Material>,
     /// Mesures et modèles 3D des enceintes qui en ont.
     pub folders: Vec<Folder>,
 }
@@ -74,6 +75,7 @@ pub struct Needs {
     models: BTreeSet<String>,
     bumpers: BTreeSet<String>,
     target: Option<String>,
+    materials: BTreeSet<String>,
 }
 
 impl Needs {
@@ -90,6 +92,8 @@ impl Needs {
         let mut needs = Self::of_clusters(&scene.clusters);
         needs.models.extend(scene.cabinets.iter().map(|c| c.model_id.clone()));
         needs.target = scene.target.as_ref().map(|t| t.group_id.clone());
+        needs.materials.extend(scene.ground_material_id.clone());
+        needs.materials.extend(scene.scenery.iter().filter_map(|m| m.material_id.clone()));
         needs
     }
 }
@@ -107,7 +111,7 @@ macro_rules! part {
         }
     )+};
 }
-part!(SpeakerModel, BumperModel, BumperBarModel, AdapterModel, CabinetModel, TargetGroup);
+part!(SpeakerModel, BumperModel, BumperBarModel, AdapterModel, CabinetModel, TargetGroup, Material);
 
 fn find<'a, T: Part>(parts: &'a [T], id: &str) -> Option<&'a T> {
     parts.iter().find(|p| p.id() == id)
@@ -169,6 +173,7 @@ impl Equipment {
             take(&mut self.bumper_bars, &from.bumper_bars, bar_of(&self.bumpers, &id, &from.bumper_bars).as_ref());
         }
         take(&mut self.targets, &from.targets, &needs.target);
+        take(&mut self.materials, &from.materials, &needs.materials);
         Ok(())
     }
 
@@ -182,6 +187,7 @@ impl Equipment {
         keep(&mut self.cabinets, &library.cabinets, |id| needs.models.contains(id));
         keep(&mut self.bumpers, &library.bumpers, |id| needs.bumpers.contains(id));
         keep(&mut self.targets, &library.targets, |id| needs.target.as_deref() == Some(id));
+        keep(&mut self.materials, &library.materials, |id| needs.materials.contains(id));
         let bars: BTreeSet<String> = self.bumpers.iter().filter_map(|b| Some(b.bar(&self.bumper_bars)?.id.clone())).collect();
         keep(&mut self.bumper_bars, &library.bumper_bars, |id| bars.contains(id));
         let Self { speakers, cabinets, folders, .. } = self;
@@ -235,6 +241,10 @@ impl Equipment {
             let Some(theirs) = find(&library.targets, &mine.id) else { continue };
             note(&mine.id, &theirs.name, if mine != theirs { vec!["courbes"] } else { vec![] }, false);
         }
+        for mine in &self.materials {
+            let Some(theirs) = find(&library.materials, &mine.id) else { continue };
+            note(&mine.id, &theirs.name, if mine != theirs { vec!["fiche"] } else { vec![] }, false);
+        }
         Ok(out)
     }
 
@@ -269,6 +279,7 @@ impl Equipment {
                 }
             }
             replace(&mut self.targets, &library.targets, id);
+            replace(&mut self.materials, &library.materials, id);
         }
         Ok(())
     }
@@ -300,8 +311,10 @@ impl Equipment {
         unique(&self.adapters)?;
         unique(&self.cabinets)?;
         unique(&self.targets)?;
+        unique(&self.materials)?;
         self.cabinets.iter().try_for_each(CabinetModel::check)?;
         self.targets.iter().try_for_each(TargetGroup::check)?;
+        self.materials.iter().try_for_each(Material::check)?;
         self.folders.iter().try_for_each(|f| f.data.check())?;
         let sources = self.folders.iter().filter_map(|f| f.mesh.as_ref()).map(|m| m.source.as_str());
         match self.files().into_iter().chain(sources).find(|f| !is_fingerprint(f)) {

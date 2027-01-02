@@ -1,0 +1,30 @@
+{
+  "id": "acier",
+  "name": "Tôle d'acier",
+  "family": "metal",
+  "matter": {
+    "densityKgM3": 7850.0,
+    "thicknessMm": 1.0,
+    "kind": "solid",
+    "soundSpeedMS": 5100.0,
+    "lossFactor": 0.01
+  },
+  "absorption": [
+    0.1,
+    0.08,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "scattering": [
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25
+  ],
+  "basis": "estimated",
+  "note": "Bardage ou bac nervuré nu, sans isolant. Absorption et diffusion estimées."
+}

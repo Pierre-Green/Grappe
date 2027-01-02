@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Un modèle 3D du décor : son échelle, son sens, sa place.
+// Un modèle 3D : son échelle, son sens, sa place, et ce dont il est fait.
 import { computed } from "vue";
 import NumField from "@/components/common/NumField.vue";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { decimal } from "@/lib/format";
 import { FILE_UNITS, placeScenery } from "@/lib/scenery";
 import type { Scenery } from "@/lib/types";
 import { useProjectContext } from "../../context";
+import MaterialFields from "./MaterialFields.vue";
 import ObjectHeader from "./ObjectHeader.vue";
 
 const props = defineProps<{ scenery: Scenery }>();
@@ -56,7 +57,8 @@ const tip = (axis: 0 | 1) => (props.scenery.tiltDeg[axis] = (props.scenery.tiltD
       <Button size="xs" variant="outline" @click="tip(1)">Basculer de côté</Button>
     </div>
   </div>
+  <MaterialFields :object="scenery" />
   <p class="text-xs text-muted-foreground">
-    Décor seulement : il ne réfléchit ni n'arrête le son. Verrouille-le pour cliquer à travers dans la vue 3D.
+    {{ scenery.materialId ? "Ses faces planes de 1 m² et plus renvoient le son. Il n'arrête le son direct que dans le grave, avec le calcul d'ondes." : "Un simple décor : sans matériau, il ne change aucun niveau." }} Verrouille-le pour cliquer à travers dans la vue 3D.
   </p>
 </template>

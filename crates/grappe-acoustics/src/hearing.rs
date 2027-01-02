@@ -1,13 +1,13 @@
 //! Ce que les deux oreilles reçoivent, en chiffres : de quoi vérifier une écoute sans
 //! l'entendre.
 //!
-//! - `arrivals` : ce qui arrive en un point, dans l'ordre, avec sa direction ;
+//! - `arrivals` : ce qui arrive en direct en un point, dans l'ordre, avec sa direction ;
 //! - `interaural` : l'écart entre les deux oreilles dans une bande.
 //!
 //! L'auditeur regarde la scène, vers `−x` : sa gauche est vers `−y` (voir `listening`).
 
 use super::autofilter::FilterSet;
-use super::field::{BandSelection, Field};
+use super::field::{BandSelection, Field, Route};
 use super::matrix::Channel;
 use super::scene::SoundScene;
 use super::source::Complex;
@@ -42,14 +42,16 @@ pub fn arrivals<'a>(scene: &'a SoundScene<'a>, point: DVec3, filters: Option<&'a
     }
     let field = Field::new(scene, filters);
     let mut seen: BTreeMap<&str, Seen> = BTreeMap::new();
-    for (p, at_s) in field.arrivals_s(point) {
+    let mut routes = field.routes(point);
+    routes.retain(Route::is_direct);
+    for (p, at_s) in field.playing().zip(routes.iter().map(|r| r.at_s)) {
         let one = seen.entry(p.system).or_insert(Seen { at_s: f64::INFINITY, energy: 0.0, toward: DVec3::ZERO, sends: p.sends });
         one.at_s = one.at_s.min(at_s);
     }
     let lines = BandSelection::Wide.lines()?;
     for &f in &lines {
         let mut sums: BTreeMap<&str, Complex> = BTreeMap::new();
-        field.each_pressure(point, f, |from, p| {
+        field.each_pressure(point, &routes, f, |_, from, p| {
             sums.entry(from.system).or_default().add(p);
             let one = seen.get_mut(from.system).expect("vue plus haut");
             one.toward += (from.source.origin - point).normalize_or_zero() * p.norm_sqr();

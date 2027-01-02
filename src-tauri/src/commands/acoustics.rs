@@ -1,7 +1,9 @@
 //! Prédiction, autofilter et export des FIR.
 
+use super::waves::WaveCache;
 use crate::equipment;
 use crate::persistence;
+use crate::shapes::ShapeCache;
 use crate::speaker_files::BalloonCache;
 use grappe_acoustics::{
     autofilter, gains, AutofilterResult, BandSelection, FilterSet, GainProposal, PointResponse, SoundScene,
@@ -12,10 +14,11 @@ use grappe_core::scene::Scene;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_dialog::DialogExt;
 
-/// Prête le matériel du projet au calcul acoustique.
+/// Prête le matériel du projet au calcul acoustique. `waves` : le calcul d'ondes à utiliser.
 fn with_prediction_context<T>(
     app: &AppHandle,
     scene: &Scene,
+    waves: Option<u64>,
     run: impl FnOnce(&PredictionContext) -> Result<T, String>,
 ) -> Result<T, String> {
     // Une pièce tout juste ajoutée peut ne pas y être encore.
@@ -23,6 +26,7 @@ fn with_prediction_context<T>(
     equipment::complete(app, &mut own, &Needs::of(scene), None)?;
     let settings = persistence::load_settings(app)?;
     let balloons = app.state::<BalloonCache>().load(app, &mut own)?;
+    let shapes = app.state::<ShapeCache>().load(app, scene)?;
     run(&PredictionContext {
         clusters: &scene.clusters,
         speakers: &own.speakers,
@@ -32,6 +36,9 @@ fn with_prediction_context<T>(
         targets: &own.targets,
         cabinets: &own.cabinets,
         balloons: &balloons,
+        materials: &own.materials,
+        shapes: &shapes,
+        waves: app.state::<WaveCache>().get(waves),
     })
 }
 
@@ -41,10 +48,11 @@ pub(super) fn with_sound_scene<T>(
     scene: &Scene,
     run: impl FnOnce(&SoundScene) -> Result<T, String>,
 ) -> Result<T, String> {
-    with_prediction_context(app, scene, |ctx| run(&prediction::resolve(scene, ctx).sound))
+    with_prediction_context(app, scene, None, |ctx| run(&prediction::resolve(scene, ctx).sound))
 }
 
-/// Niveaux sur les surfaces de la scène telle qu'éditée, enregistrée ou non.
+/// Niveaux sur les surfaces de la scène telle qu'éditée, enregistrée ou non. `waves` : le numéro
+/// du calcul d'ondes de cette même scène.
 /// Hors du fil principal : le calcul ne doit pas figer la fenêtre.
 #[tauri::command(async)]
 pub fn compute_prediction(
@@ -54,8 +62,9 @@ pub fn compute_prediction(
     spacing_m: f64,
     slice_array_id: Option<String>,
     filters: Option<FilterSet>,
+    waves: Option<u64>,
 ) -> Result<PredictionResult, String> {
-    with_prediction_context(&app, &scene, |ctx| {
+    with_prediction_context(&app, &scene, waves, |ctx| {
         prediction::predict(
             &scene, band, spacing_m, slice_array_id.as_deref(), filters.as_ref(), ctx,
         )
@@ -70,9 +79,11 @@ pub fn compute_point_response(
     point: [f64; 3],
     surface_id: Option<String>,
     filters: Option<FilterSet>,
+    waves: Option<u64>,
 ) -> Result<PointResponse, String> {
-    with_sound_scene(&app, &scene, |sound| {
-        grappe_acoustics::point_response(sound, point.into(), surface_id.as_deref(), filters.as_ref())
+    with_prediction_context(&app, &scene, waves, |ctx| {
+        let sound = prediction::resolve(&scene, ctx).sound;
+        grappe_acoustics::point_response(&sound, point.into(), surface_id.as_deref(), filters.as_ref())
     })
 }
 

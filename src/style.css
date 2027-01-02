@@ -1,9 +1,10 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+/* Aucun `@import` distant ici : tant qu'il charge, WebKit ignore toute la feuille, et
+ * les vues 3D lisent des couleurs de thème vides, donc un fond noir. */
 
 /* Rien que l'interface : sinon Tailwind lit aussi les projets rangés dans le dépôt, et
  * chaque enregistrement recharge la page en développement. */
 @import "tailwindcss" source(".");
+@import "@fontsource-variable/geist";
 @import "tw-animate-css";
 @import "shadcn-vue/tailwind.css";
 

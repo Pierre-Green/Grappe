@@ -15,7 +15,9 @@ import SurfaceInspector from "./inspector/SurfaceInspector.vue";
 import AirPanel from "./sound/AirPanel.vue";
 import AutofilterPanel from "./sound/AutofilterPanel.vue";
 import GainPanel from "./sound/GainPanel.vue";
+import GroundPanel from "./sound/GroundPanel.vue";
 import TargetPanel from "./sound/TargetPanel.vue";
+import WavesPanel from "./sound/WavesPanel.vue";
 
 const { scene, layers, selection, selectedArray, selectedCabinet, selectedSurface, selectedMic, selectedScenery } = useProjectContext().project;
 const node = computed(() => (selection.value ? layers.nodes.value.get(selection.value.id) : undefined));
@@ -52,6 +54,10 @@ const unlock = () => node.value && layers.set([node.value.id, ...node.value.pare
       <AutofilterPanel />
       <Separator />
       <GainPanel />
+      <Separator />
+      <GroundPanel />
+      <Separator />
+      <WavesPanel />
       <Separator />
       <AirPanel />
     </template>

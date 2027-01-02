@@ -2,8 +2,7 @@
 //! fichiers.
 //!
 //! Les relevés réduits, les ballons et les modèles 3D allégés sont dans `project-files/`, nommés
-//! par leur empreinte. Un brouillon les y laisse ; un fichier projet les emporte, et les y remet à
-//! l'ouverture. Les sons y sont aussi, mais seule la bibliothèque les cite.
+//! par leur empreinte. Un fichier projet les emporte, et les y remet à l'ouverture. Les sons y sont aussi, mais seule la bibliothèque les cite.
 
 use crate::persistence;
 use crate::speaker_files;
@@ -52,35 +51,35 @@ pub fn open(app: &AppHandle, hash: &str) -> Result<File, String> {
     File::open(path_of(app, hash)?).map_err(|e| format!("fichier du projet manquant ({e})"))
 }
 
-/// Efface les fichiers que ni un brouillon ni la bibliothèque de sons ne citent. Au lancement seulement :
+/// Efface les fichiers que ne citent ni la bibliothèque de sons, ni un projet d'avant qui attend encore
+/// son fichier. Au lancement seulement :
 /// aucun projet n'est ouvert, donc rien ne peut encore être annulé.
 pub fn clean(app: &AppHandle) -> Result<(), String> {
     let store = store(app)?;
     if !store.exists() {
         return Ok(());
     }
-    // Le texte brut suffit, et protège aussi les fichiers d'un brouillon illisible.
-    let mut drafts = Vec::new();
+    // Le texte brut suffit, et protège aussi les fichiers d'une fiche illisible.
+    let mut sheets = Vec::new();
     let data = persistence::data_dir(app)?;
-    let sounds = data.join("sounds");
-    for dir in [Some(data.join("scenes")), sounds.exists().then_some(sounds)].into_iter().flatten() {
+    for dir in ["scenes", "sounds"].map(|d| data.join(d)).into_iter().filter(|d| d.exists()) {
         for entry in fs::read_dir(dir).map_err(|e| e.to_string())? {
-            drafts.push(fs::read_to_string(entry.map_err(|e| e.to_string())?.path()).unwrap_or_default());
+            sheets.push(fs::read_to_string(entry.map_err(|e| e.to_string())?.path()).unwrap_or_default());
         }
     }
-    for path in unused(&store, &drafts)? {
+    for path in unused(&store, &sheets)? {
         fs::remove_file(path).map_err(|e| e.to_string())?;
     }
     Ok(())
 }
 
 /// Seuls nos fichiers comptent : un autre nom n'est pas à nous.
-fn unused(store: &Path, drafts: &[String]) -> Result<Vec<PathBuf>, String> {
+fn unused(store: &Path, sheets: &[String]) -> Result<Vec<PathBuf>, String> {
     let mut out = Vec::new();
     for entry in fs::read_dir(store).map_err(|e| e.to_string())? {
         let entry = entry.map_err(|e| e.to_string())?;
         let name = entry.file_name().to_string_lossy().into_owned();
-        if is_fingerprint(&name) && !drafts.iter().any(|d| d.contains(&name)) {
+        if is_fingerprint(&name) && !sheets.iter().any(|d| d.contains(&name)) {
             out.push(entry.path());
         }
     }
@@ -96,6 +95,7 @@ pub fn library(app: &AppHandle) -> Result<Equipment, String> {
         bumper_bars: persistence::list(app)?,
         cabinets: persistence::list(app)?,
         targets: persistence::list(app)?,
+        materials: persistence::list(app)?,
         ..Default::default()
     })
 }
@@ -237,27 +237,12 @@ pub fn packed(app: &AppHandle, mut scene: Scene) -> Result<Scene, String> {
     Ok(scene)
 }
 
-/// Donne leur matériel aux brouillons enregistrés avant qu'ils l'emportent, et leurs ballons à
-/// ceux d'avant les ballons.
-pub fn equip_drafts(app: &AppHandle) -> Result<(), String> {
-    for scene in persistence::list::<Scene>(app)? {
-        let mut packed = if scene.equipment == Equipment::default() { packed(app, scene.clone())? } else { scene.clone() };
-        for e in give_balloons(app, &mut packed.equipment) {
-            eprintln!("projet « {} » : {e}", scene.name);
-        }
-        if packed != scene {
-            persistence::save(app, &packed)?;
-        }
-    }
-    Ok(())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn cleaning_keeps_what_a_draft_cites_and_what_is_not_ours() {
+    fn cleaning_keeps_what_a_sheet_cites_and_what_is_not_ours() {
         let dir = std::env::temp_dir().join(format!("project-files-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         let [cited, lost] = [b"cited", b"-lost"].map(|b| fingerprint(b));

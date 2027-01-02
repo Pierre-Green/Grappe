@@ -3,11 +3,11 @@
 
 import { computed, inject, provide, type InjectionKey } from "vue";
 import type { Equipment } from "@/lib/types";
-import { useBumperModelsStore, useCabinetsStore, useSpeakerModelsStore, useTargetsStore } from "@/stores/library";
+import { useBumperModelsStore, useCabinetsStore, useMaterialsStore, useSpeakerModelsStore, useTargetsStore } from "@/stores/library";
 
 /** Matériel d'un projet qui n'en a pas encore. */
 export const noEquipment = (): Equipment => ({
-  speakers: [], bumpers: [], bumperBars: [], adapters: [], cabinets: [], targets: [], folders: [],
+  speakers: [], bumpers: [], bumperBars: [], adapters: [], cabinets: [], targets: [], materials: [], folders: [],
 });
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "fr", { numeric: true });
@@ -19,12 +19,13 @@ function merged<T extends { id: string; name: string }>(own: T[] | undefined, li
 /** `equipment` : les pièces du projet. `null` hors d'un projet. */
 export function makeCatalog(equipment: () => Equipment | null) {
   const [speakers, bumpers] = [useSpeakerModelsStore(), useBumperModelsStore()];
-  const [cabinets, targets] = [useCabinetsStore(), useTargetsStore()];
+  const [cabinets, targets, materials] = [useCabinetsStore(), useTargetsStore(), useMaterialsStore()];
   return {
     speakers: computed(() => merged(equipment()?.speakers, speakers.items)),
     bumpers: computed(() => merged(equipment()?.bumpers, bumpers.items)),
     cabinets: computed(() => merged(equipment()?.cabinets, cabinets.items)),
     targets: computed(() => merged(equipment()?.targets, targets.items)),
+    materials: computed(() => merged(equipment()?.materials, materials.items)),
     /** À joindre à chaque calcul. */
     equipment,
   };

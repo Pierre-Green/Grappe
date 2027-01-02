@@ -9,7 +9,7 @@ import { useActiveHistory, useHistoryShortcuts } from "@/composables/useHistory"
 import { useLibrarySync } from "@/composables/useLibrarySync";
 import { useLoadsFeed } from "@/composables/useLoadsProject";
 import UnreadableNotice from "@/components/common/UnreadableNotice.vue";
-import OnlineGllNotice from "@/components/common/OnlineGllNotice.vue";
+import OnlineNotice from "@/components/common/OnlineNotice.vue";
 import UpdateNotice from "@/components/common/UpdateNotice.vue";
 import HistoryButtons from "@/components/common/HistoryButtons.vue";
 import { Button } from "@/components/ui/button";
@@ -60,7 +60,7 @@ const modifier = navigator.userAgent.includes("Mac") ? "⌥⌘" : "Ctrl+Alt+";
         </Button>
       </header>
       <UpdateNotice v-if="!route.meta.standalone" />
-      <OnlineGllNotice v-if="!route.meta.standalone" />
+      <OnlineNotice v-if="!route.meta.standalone" />
       <UnreadableNotice v-if="!route.meta.standalone" />
       <main class="min-h-0 flex-1">
         <RouterView />

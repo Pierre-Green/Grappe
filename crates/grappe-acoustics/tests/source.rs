@@ -9,9 +9,9 @@ use grappe_acoustics::source::{band_response, crossover, horizontal_attenuation_
 
 fn sheet(cca: bool) -> SpeakerAcousticsModel {
     let raw = if cca {
-        include_str!("../../../src-tauri/assets/speakers/sa303-cca.json")
+        include_str!("../../../pieces/sa303/speakers/sa303-cca.json")
     } else {
-        include_str!("../../../src-tauri/assets/speakers/sa303-isophase.json")
+        include_str!("../../../pieces/sa303/speakers/sa303-isophase.json")
     };
     let sheet: serde_json::Value = serde_json::from_str(raw).unwrap();
     serde_json::from_value(sheet["acoustics"].clone()).unwrap()

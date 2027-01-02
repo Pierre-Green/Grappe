@@ -258,6 +258,10 @@ pub fn compare(
     let (mut named, mut known) = (parts.bumpers.clone(), library.bumpers.clone());
     name_bars(&mut named, &parts.bumper_bars);
     name_bars(&mut known, &library.bumper_bars);
+    // Ce que la barre disait de ses bumpers vient de passer chez eux, comme à l'import.
+    let [bars, known_bars] = [&parts.bumper_bars, &library.bumper_bars].map(|all| {
+        all.iter().map(|b| BumperBarModel { compatible_bumpers: vec![], ..b.clone() }).collect::<Vec<_>>()
+    });
     let unconfirmed = |k: &Key| match k.kind {
         Family::Speakers => parts.speakers.iter().any(|p| p.id == k.id && p.to_confirm),
         Family::Bumpers => parts.bumpers.iter().any(|p| p.id == k.id && p.to_confirm),
@@ -272,7 +276,7 @@ pub fn compare(
             Family::Speakers => sheet(&library.speakers, &parts.speakers, id),
             Family::Cabinets => sheet(&library.cabinets, &parts.cabinets, id),
             Family::Bumpers => sheet(&known, &named, id),
-            Family::BumperBars => sheet(&library.bumper_bars, &parts.bumper_bars, id),
+            Family::BumperBars => sheet(&known_bars, &bars, id),
         };
         // Une enceinte ne prend pas le dossier d'une enceinte d'un autre type.
         let taken = match key.kind {
@@ -347,7 +351,7 @@ pub fn settle(mut parts: Equipment, choices: &[Choice]) -> Result<Equipment, Str
     parts.bumpers.retain(|p| wanted(Family::Bumpers, &p.id));
     parts.bumper_bars.retain(|p| wanted(Family::BumperBars, &p.id));
     parts.folders.retain(|f| wanted(Family::Speakers, &f.data.speaker_id) || wanted(Family::Cabinets, &f.data.speaker_id));
-    (parts.targets, parts.adapters) = (vec![], vec![]);
+    (parts.targets, parts.materials, parts.adapters) = (vec![], vec![], vec![]);
 
     let follow = |kind: Family, id: &mut String| {
         if let Some(new) = renamed.get(&Key { kind, id: id.clone() }) {

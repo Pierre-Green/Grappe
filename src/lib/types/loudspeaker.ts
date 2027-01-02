@@ -83,14 +83,18 @@ export interface GllContent {
   /** Les pièces déjà prises dans ce GLL en ligne, à mettre à jour. */
   imported: string[];
 }
-/** Les GLL d'un constructeur, en ligne. */
+/** D'où vient un fichier en ligne : le GLL d'un constructeur, ou une graine, des pièces entières. */
+export type OnlineSource = "gll" | "grain";
+/** Ce que propose une marque, en ligne. */
 export interface OnlineBrand {
   id: string;
   name: string;
-  version: string;
   files: OnlineFile[];
 }
 export interface OnlineFile {
+  source: OnlineSource;
+  /** Celle de la marque, pour cette provenance. */
+  version: string;
   id: string;
   name: string;
   /** Le nom que lui donne le constructeur. */
@@ -102,6 +106,14 @@ export interface OnlineFile {
   /** Rangés par type. Vide : son contenu n'est pas décrit. */
   models: GllModel[];
   bumpers: number;
+  /** Barres de déport : une graine seulement. */
+  bars: number;
+}
+/** Une graine téléchargée, à ouvrir comme un fichier reçu. */
+export interface ReceivedGrain {
+  path: string;
+  /** Les pièces déjà prises dans cette graine, à mettre à jour. */
+  imported: string[];
 }
 /** Une enceinte d'un GLL, toutes ses versions réunies : « K2 » pour K2 70 et K2 110. */
 export interface GllModel {

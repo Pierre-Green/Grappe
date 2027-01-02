@@ -1,12 +1,17 @@
 <script setup lang="ts">
-// Ce que contient un GLL en ligne, avant de le télécharger.
+// Ce que contient un GLL ou une graine en ligne, avant de le télécharger.
 import { computed } from "vue";
 import InfoTip from "@/components/ui/info-tip/InfoTip.vue";
 import { decimal, formatHz, formatKg } from "@/lib/format";
 import { SOURCE_KINDS } from "@/lib/sources";
 import type { GllModel, OnlineFile } from "@/lib/types";
+import OnlineSourceBadge from "./OnlineSourceBadge.vue";
+import { SOURCES } from "./onlineSources";
 
 const props = defineProps<{ file: OnlineFile; facts: string[] }>();
+const MEASURED =
+  "Cotes : largeur, hauteur, profondeur. Bande et ouvertures à −6 dB, mesurées sur le ballon ; les ouvertures sont une moyenne de 1 à 8 kHz, elles peuvent s'écarter de celles qu'annonce le constructeur.";
+const SHEET = "Cotes : largeur, hauteur, profondeur. Bande et ouvertures sont celles de la fiche.";
 
 const kinds = computed(() =>
   SOURCE_KINDS.map((k) => ({ ...k, models: props.file.models.filter((m) => m.kind === k.kind) })).filter((k) => k.models.length > 0),
@@ -24,9 +29,10 @@ function aperture({ horizontalDeg: h, verticalDeg: v }: GllModel) {
   <div class="flex flex-col gap-4 text-sm">
     <header>
       <h3 class="text-base font-semibold wrap-anywhere">{{ file.name }}</h3>
+      <p class="mt-1 mb-1.5 flex items-center gap-1 text-xs"><OnlineSourceBadge :source="file.source" />{{ SOURCES[file.source].detail }}</p>
       <p v-for="f in facts" :key="f" class="text-xs wrap-anywhere text-muted-foreground">{{ f }}</p>
     </header>
-    <p v-if="file.models.length === 0" class="text-xs text-muted-foreground">Le contenu de ce fichier n'est pas décrit. Télécharge-le pour le voir.</p>
+    <p v-if="file.models.length === 0 && file.source === 'gll'" class="text-xs text-muted-foreground">Le contenu de ce fichier n'est pas décrit. Télécharge-le pour le voir.</p>
     <section v-for="k in kinds" :key="k.kind" :aria-label="k.plural">
       <h4 class="mb-1 text-xs font-medium text-muted-foreground">{{ k.models.length > 1 || k.kind === "cca" ? k.plural : k.plural.slice(0, -1) }}</h4>
       <ul class="divide-y divide-border rounded-lg border border-border">
@@ -43,7 +49,7 @@ function aperture({ horizontalDeg: h, verticalDeg: v }: GllModel) {
     </section>
     <p v-if="file.models.length > 0" class="flex items-center gap-1 text-xs text-muted-foreground">
       Valeurs lues dans le fichier
-      <InfoTip text="Cotes : largeur, hauteur, profondeur. Bande et ouvertures à −6 dB, mesurées sur le ballon ; les ouvertures sont une moyenne de 1 à 8 kHz, elles peuvent s'écarter de celles qu'annonce le constructeur." />
+      <InfoTip :text="file.source === 'gll' ? MEASURED : SHEET" />
     </p>
   </div>
 </template>

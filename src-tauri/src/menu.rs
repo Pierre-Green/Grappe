@@ -12,7 +12,6 @@ use tauri::{AppHandle, Emitter, Manager, State, Wry};
 /// Écouté par `useAppMenu.ts`, qui connaît les mêmes identifiants.
 const EVENT: &str = "menu";
 const RECENT: &str = "recent:";
-const DRAFT: &str = "draft:";
 const SHOW_LOADS: &str = "show-loads";
 const SHOW_WST: &str = "show-wst";
 const SHOW_LIBRARY: &str = "show-library";
@@ -20,10 +19,7 @@ const SHOW_LIBRARY: &str = "show-library";
 /// Ce qui suit le projet ouvert.
 pub struct ProjectMenu {
     recent: Submenu<Wry>,
-    drafts: Submenu<Wry>,
     needs_project: Vec<MenuItem<Wry>>,
-    /// Un fichier se supprime dans le Finder.
-    delete: MenuItem<Wry>,
 }
 
 fn item(app: &AppHandle, id: &str, text: &str, keys: Option<&str>) -> tauri::Result<MenuItem<Wry>> {
@@ -33,16 +29,14 @@ fn item(app: &AppHandle, id: &str, text: &str, keys: Option<&str>) -> tauri::Res
 pub fn install(app: &AppHandle) -> tauri::Result<()> {
     let line = || Native::separator(app);
     let recent = Submenu::new(app, "Projets récents", false)?;
-    let drafts = Submenu::new(app, "Projets sans fichier", false)?;
     let save = item(app, "project-save", "Enregistrer", Some("CmdOrCtrl+S"))?;
     let save_as = item(app, "project-saveAs", "Enregistrer sous…", Some("CmdOrCtrl+Shift+S"))?;
     let settings = item(app, "project-settings", "Réglages du projet", Some("CmdOrCtrl+,"))?;
-    let delete = item(app, "project-delete", "Supprimer le projet…", None)?;
     let file = Submenu::with_items(app, "Fichier", true, &[
         &item(app, "project-new", "Nouveau projet", Some("CmdOrCtrl+N"))?,
         &item(app, "project-open", "Ouvrir…", Some("CmdOrCtrl+O"))?,
         &recent,
-        &drafts,
+        &item(app, "project-examples", "Projets d'exemple…", None)?,
         &line()?,
         &item(app, "library-import", "Importer des pièces…", None)?,
         &line()?,
@@ -50,8 +44,6 @@ pub fn install(app: &AppHandle) -> tauri::Result<()> {
         &save_as,
         &line()?,
         &settings,
-        &line()?,
-        &delete,
         &line()?,
         &Native::close_window(app, Some("Fermer la fenêtre"))?,
     ])?;
@@ -112,7 +104,7 @@ pub fn install(app: &AppHandle) -> tauri::Result<()> {
     let menus: [&dyn IsMenuItem<Wry>; 6] = [&file, &edit, &view, &toolbox, &window, &help];
 
     app.set_menu(Menu::with_items(app, &menus)?)?;
-    app.manage(ProjectMenu { recent, drafts, needs_project: vec![save, save_as, settings, loads, left, right], delete });
+    app.manage(ProjectMenu { recent, needs_project: vec![save, save_as, settings, loads, left, right] });
     app.on_menu_event(|app, event| dispatch(app, event.id().as_ref()));
     Ok(())
 }
@@ -129,7 +121,7 @@ fn dispatch(app: &AppHandle, id: &str) {
     // Annuler vise la fenêtre où l'on travaille, le projet la fenêtre principale.
     let target = if id == "undo" || id == "redo" {
         windows.values().find(|w| w.is_focused().unwrap_or(false))
-    } else if ["project-", "view-", "update-", RECENT, DRAFT].iter().any(|p| id.starts_with(p)) {
+    } else if ["project-", "view-", "update-", RECENT].iter().any(|p| id.starts_with(p)) {
         windows.get("main")
     } else {
         None
@@ -163,29 +155,20 @@ pub struct ListedProject {
 pub struct ProjectList {
     /// Fichiers, du dernier ouvert au plus ancien : l'identifiant est le chemin.
     recent: Vec<ListedProject>,
-    /// Projets gardés par l'application, faute de fichier.
-    drafts: Vec<ListedProject>,
     opened: bool,
-    /// Le projet ouvert n'a pas de fichier.
-    draft: bool,
 }
 
 /// Synchrone, donc sur le fil principal : deux mises à jour ne se mélangent pas.
 #[tauri::command]
 pub fn update_project_menu(app: AppHandle, menu: State<ProjectMenu>, list: ProjectList) -> Result<(), String> {
-    let fill = |submenu: &Submenu<Wry>, prefix: &str, projects: &[ListedProject]| -> tauri::Result<()> {
-        while submenu.remove_at(0)?.is_some() {}
-        for p in projects {
-            // « & » souligne la lettre suivante : doublé, il s'affiche.
-            submenu.append(&item(&app, &format!("{prefix}{}", p.id), &p.name.replace('&', "&&"), None)?)?;
-        }
-        submenu.set_enabled(!projects.is_empty())
-    };
     let update = || -> tauri::Result<()> {
-        fill(&menu.recent, RECENT, &list.recent)?;
-        fill(&menu.drafts, DRAFT, &list.drafts)?;
-        menu.needs_project.iter().try_for_each(|i| i.set_enabled(list.opened))?;
-        menu.delete.set_enabled(list.draft)
+        while menu.recent.remove_at(0)?.is_some() {}
+        for p in &list.recent {
+            // « & » souligne la lettre suivante : doublé, il s'affiche.
+            menu.recent.append(&item(&app, &format!("{RECENT}{}", p.id), &p.name.replace('&', "&&"), None)?)?;
+        }
+        menu.recent.set_enabled(!list.recent.is_empty())?;
+        menu.needs_project.iter().try_for_each(|i| i.set_enabled(list.opened))
     };
     update().map_err(|e| e.to_string())
 }

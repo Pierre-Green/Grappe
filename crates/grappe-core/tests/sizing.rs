@@ -8,7 +8,7 @@ use grappe_rigging::speaker::RiggedSpeaker;
 
 macro_rules! asset {
     ($path:literal) => {
-        serde_json::from_str(include_str!(concat!("../../../src-tauri/assets/", $path))).unwrap()
+        serde_json::from_str(include_str!(concat!("../../../", $path))).unwrap()
     };
 }
 
@@ -17,9 +17,9 @@ macro_rules! asset {
 fn every_box_of_every_sizing_cluster_is_balanced() {
     let raw = include_bytes!("../../../projects/Dimensionnement accastillage SA303.grappe");
     let project = read_scene(raw, "Dimensionnement").unwrap();
-    let speakers: [RiggedSpeaker; 2] = [asset!("speakers/sa303-cca.json"), asset!("speakers/sa303-isophase.json")];
-    let bumper: BumperModel = asset!("bumpers/sa303-bumper.json");
-    let bar: BumperBarModel = asset!("bumper-bars/sa303-bumper-bar.json");
+    let speakers: [RiggedSpeaker; 2] = [asset!("pieces/sa303/speakers/sa303-cca.json"), asset!("pieces/sa303/speakers/sa303-isophase.json")];
+    let bumper: BumperModel = asset!("pieces/sa303/bumpers/sa303-bumper.json");
+    let bar: BumperBarModel = asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json");
     let mut count = 0;
     for c in project.clusters {
         let Ok(boxes) = frame_export(&speakers, &c, &Settings::default(), &bumper, &[bar.clone()]) else { continue };

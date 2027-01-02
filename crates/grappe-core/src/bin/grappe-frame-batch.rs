@@ -2,7 +2,7 @@
 //!
 //! ```text
 //! cargo run --release -p grappe-core --bin grappe-frame-batch -- \
-//!     --assets src-tauri/assets --out frames.jsonl \
+//!     --assets pieces/sa303 --out frames.jsonl \
 //!     --speaker <identifiant> --bumper <identifiant> \
 //!     [--settings <settings.json>] [--project <projet.grappe>]... \
 //!     [--max-flown 16] [--max-stack 5]

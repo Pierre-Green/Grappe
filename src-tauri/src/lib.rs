@@ -5,6 +5,7 @@ mod menu;
 mod persistence;
 mod player;
 mod seed;
+mod shapes;
 mod speaker_files;
 mod tools;
 
@@ -36,6 +37,8 @@ pub fn run() {
         })
         .manage(commands::project::AskedFile::default())
         .manage(speaker_files::BalloonCache::default())
+        .manage(shapes::ShapeCache::default())
+        .manage(commands::waves::WaveCache::default())
         .manage(speaker_files::ShownBalloons::default())
         .manage(equipment::MadeBalloons::default())
         .manage(equipment::FilePrints::default())
@@ -43,6 +46,8 @@ pub fn run() {
         .manage(commands::loudspeaker::PendingImport::default())
         .manage(commands::gll::OpenGll::default())
         .manage(commands::online::Catalogue::default())
+        .manage(commands::online::Downloads::default())
+        .manage(commands::examples::Examples::default())
         .manage(commands::measure::Bench::default())
         .manage(commands::listening::Listener::default())
         .manage(commands::update::PendingUpdate::default())
@@ -53,6 +58,7 @@ pub fn run() {
             commands::update::download_update,
             commands::update::install_update,
             commands::project::take_asked_file,
+            commands::project::move_drafts,
             commands::project::pick_project,
             commands::project::pick_project_destination,
             commands::project::save_project_file,
@@ -89,6 +95,10 @@ pub fn run() {
             commands::library::list_targets,
             commands::library::save_target,
             commands::library::delete_target,
+            commands::library::list_materials,
+            commands::library::save_material,
+            commands::library::delete_material,
+            commands::library::material_wall,
             commands::library::list_sounds,
             commands::library::save_sound,
             commands::library::delete_sound,
@@ -100,10 +110,7 @@ pub fn run() {
             commands::listening::seek_player,
             commands::listening::get_player_position,
             commands::listening::set_player_place,
-            commands::library::list_scenes,
             commands::library::list_unreadable,
-            commands::library::save_scene,
-            commands::library::delete_scene,
             commands::library::get_settings,
             commands::library::save_settings,
             commands::rigging::compute_cluster_result,
@@ -113,6 +120,8 @@ pub fn run() {
             commands::rigging::compute_ansys_export,
             commands::rigging::export_ansys_json,
             commands::rigging::export_frame_json,
+            commands::waves::compute_waves,
+            commands::waves::cancel_waves,
             commands::acoustics::compute_prediction,
             commands::acoustics::compute_point_response,
             commands::acoustics::compute_autofilter,
@@ -135,8 +144,12 @@ pub fn run() {
             commands::gll::find_gll_existing,
             commands::gll::import_gll_cabinets,
             commands::gll::import_gll_balloons,
-            commands::online::list_online_gll,
+            commands::examples::list_examples,
+            commands::examples::download_example,
+            commands::examples::save_example,
+            commands::online::list_online,
             commands::online::open_online_gll,
+            commands::online::open_online_grain,
             commands::loudspeaker::make_speaker_balloon,
             commands::loudspeaker::compute_speaker_radiation,
             commands::loudspeaker::list_speaker_meshes,

@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "brands": [
+    {
+      "id": "sound-agency",
+      "name": "Sound Agency",
+      "version": "1.0"
+    }
+  ]
+}

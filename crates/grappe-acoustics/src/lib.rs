@@ -1,8 +1,10 @@
-//! Prédiction acoustique 3D : champ direct des grappes et des enceintes posées
-//! sur les surfaces d'une scène. Un module par responsabilité :
+//! Prédiction acoustique 3D : champ direct et premières réflexions des grappes et des
+//! enceintes posées, sur les surfaces d'une scène. Un module par responsabilité :
 //!
 //! - `air` : célérité et absorption atmosphérique (ISO 9613-1) ;
 //! - `sheet` : ce qu'une fiche dit du rayonnement d'une enceinte ;
+//! - `material` : de quoi sont faits le sol et les objets ;
+//! - `reflection` : ce qu'ils renvoient, et par où ;
 //! - `scene` : la scène à calculer, où tout est déjà posé (`SoundScene`) ;
 //! - `source` : une enceinte posée et ce que rayonnent ses ballons ;
 //! - `subs` : les montages de subs, et ce que chaque caisse y reçoit ;
@@ -31,8 +33,8 @@
 //! **Repère de la scène**, en mètres : `x` vers le public, `y` vers la gauche
 //! vue depuis la scène, `z` vers le haut, sol à `z = 0`.
 //!
-//! **Ce que le calcul ne fait pas** : ni réflexion, ni diffraction, ni masquage
-//! par un obstacle. Les niveaux sont relatifs, faute de sensibilité mesurée.
+//! **Ce que le calcul ne fait pas** : ni réverbération, ni diffraction, ni masquage
+//! du son direct par un obstacle. Les niveaux sont relatifs, faute de sensibilité mesurée.
 
 pub mod air;
 pub mod autofilter;
@@ -46,17 +48,20 @@ mod head;
 mod hrtf;
 pub mod hearing;
 pub mod listening;
+pub mod material;
 pub mod matrix;
 pub mod model;
 pub mod output;
 pub mod measured;
 pub mod peq;
 pub mod predict;
+pub mod reflection;
 pub mod scene;
 pub mod sheet;
 pub mod source;
 pub mod subs;
 pub mod target;
+pub mod waves;
 pub mod wst;
 
 pub use autofilter::{AutofilterResult, FilterSet};
@@ -64,11 +69,13 @@ pub use balloons::Directivity;
 pub use field::BandSelection;
 pub use gains::{GainProposal, GainStatus};
 pub use listening::{listen, Listening};
+pub use material::Material;
 pub use matrix::{Channel, Feed, Matrix};
 pub use output::Output;
 pub use low::Low;
 pub use measured::Measured;
 pub use predict::{point_response, predict, LevelMaps, PointResponse};
+pub use reflection::Reflections;
 pub use scene::SoundScene;
 pub use source::{BalloonLibrary, Balloons};
 pub use target::TargetGroup;

@@ -1,0 +1,30 @@
+{
+  "id": "bache",
+  "name": "Bâche PVC",
+  "family": "membrane",
+  "matter": {
+    "densityKgM3": 1300.0,
+    "thicknessMm": 0.5,
+    "kind": "solid",
+    "soundSpeedMS": 1400.0,
+    "lossFactor": 0.05
+  },
+  "absorption": [
+    0.72,
+    0.4,
+    0.14,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "scattering": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "basis": "estimated",
+  "note": "650 g/m². L'absorption est surtout ce qui traverse, déduit de la loi de masse : dans le grave, la bâche n'arrête presque rien."
+}

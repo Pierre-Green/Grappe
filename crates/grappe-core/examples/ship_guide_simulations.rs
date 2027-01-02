@@ -2,7 +2,7 @@
 //! leurs guides :
 //!
 //! ```text
-//! cargo run -p grappe-core --example ship_guide_simulations -- ../../Acoustics/Simulations src-tauri/assets
+//! cargo run -p grappe-core --example ship_guide_simulations -- ../../Acoustics/Simulations pieces/sa303
 //! ```
 
 use grappe_core::speaker::SpeakerModel;

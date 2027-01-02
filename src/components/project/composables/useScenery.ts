@@ -1,4 +1,4 @@
-// Les modèles 3D du décor : les importer dans le projet, et garder leurs formes prêtes à dessiner.
+// Les modèles 3D de la salle : les importer dans le projet, et garder leurs formes prêtes à dessiner.
 import { computed, ref, shallowRef, watch, type Ref } from "vue";
 import type * as THREE from "three";
 import { api } from "@/lib/api";
@@ -62,7 +62,7 @@ export function useScenery(scene: Ref<Scene | null>) {
         if (!geometries.value.has(file)) keep(file, light);
         const [x, y, z] = at ?? [0, 0, 0];
         const made: Scenery = {
-          id: crypto.randomUUID(), name, file, ...guessFrame(extension, geometries.value.get(file)!), x, y, z, azimuthDeg: 0, opacity: 1,
+          id: crypto.randomUUID(), name, file, ...guessFrame(extension, geometries.value.get(file)!), x, y, z, azimuthDeg: 0, opacity: 1, materialId: null, wallMm: null, enabled: true,
         };
         scene.value!.scenery.push(made);
         added.push(made);

@@ -1,0 +1,29 @@
+{
+  "id": "herbe",
+  "name": "Herbe",
+  "family": "ground",
+  "matter": {
+    "densityKgM3": 1200.0,
+    "thicknessMm": 100.0,
+    "kind": "porous",
+    "flowResistivity": 200000.0
+  },
+  "absorption": [
+    0.11,
+    0.26,
+    0.6,
+    0.69,
+    0.92,
+    0.99
+  ],
+  "scattering": [
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25
+  ],
+  "basis": "usual",
+  "note": "Pelouse sur terre. Résistance à l'air usuelle : 100 000 à 300 000 selon les mesures, le tassement et la pluie. Ordre de grandeur des tables d'acoustique. Diffusion estimée."
+}

@@ -43,9 +43,12 @@ fn main() -> Result<(), String> {
         })?;
         balloons.speakers.insert(subject.id().into(), Balloons { imported: None, made: Arc::new(Directivity::read(&grain)?) });
     }
+    // Le sol seulement : les modèles 3D restent dans le fichier du projet.
+    let shapes = Default::default();
     let context = PredictionContext {
         clusters: &scene.clusters, speakers: &own.speakers, bumpers: &own.bumpers, bumper_bars: &own.bumper_bars,
         settings: &Settings::default(), targets: &own.targets, cabinets: &own.cabinets, balloons: &balloons,
+        materials: &own.materials, shapes: &shapes, waves: None,
     };
     let sound = resolve(&scene, &context).sound;
     let filters = if scene.autofilter.enabled { Some(autofilter::compute(&sound)?.filters) } else { None };

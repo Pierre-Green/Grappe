@@ -16,7 +16,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 fn asset(path: &str) -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../src-tauri/assets").join(path)
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../pieces/sa303").join(path)
 }
 
 fn read<T: serde::de::DeserializeOwned>(path: &str) -> T {

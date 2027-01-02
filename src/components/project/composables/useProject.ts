@@ -1,6 +1,5 @@
 // Le projet ouvert : sélection, ajouts, suppressions et enregistrement. Chaque
-// modification s'enregistre d'elle-même : dans son fichier s'il en a un, sinon
-// dans le dossier de l'application, en brouillon.
+// modification s'enregistre d'elle-même dans son fichier : un projet en a toujours un.
 
 import { computed, ref, watch } from "vue";
 import { useStorage } from "@vueuse/core";
@@ -17,7 +16,7 @@ import { useBuiltinsStore } from "@/stores/builtins";
 import {
   useBumperModelsStore,
   useCabinetsStore,
-  useScenesStore,
+  useMaterialsStore,
   useSpeakerModelsStore,
   useTargetsStore,
 } from "@/stores/library";
@@ -62,16 +61,19 @@ function newSurface(preset: SurfacePreset): Surface {
 }
 
 export function useProject() {
-  const store = useScenesStore();
   const cabinets = useCabinetsStore();
   const targets = useTargetsStore();
+  const materials = useMaterialsStore();
   /** Chemins, du dernier ouvert au plus ancien. */
   const recentFiles = useStorage<string[]>("fichiers-recents", []);
-  /** Rouvert au lancement. La clé d'avant ne connaissait que les brouillons. */
-  const last = useStorage<{ path: string | null; draft: string | null }>("projet-ouvert", {
+  /** Rouvert au lancement. `draft` : un projet d'avant, sans fichier, jusqu'à ce qu'il en reçoive un. */
+  const last = useStorage<{ path: string | null; draft?: string | null }>("projet-ouvert", {
     path: null, draft: localStorage.getItem("dernier-projet"),
   });
-  /** Fichier du projet ouvert ; `null` : un brouillon. */
+  /** Projets d'avant qui viennent de recevoir un fichier : leur chemin, tant qu'on ne l'a pas vu. */
+  const moved = useStorage<string[]>("projets-mis-en-fichiers", []);
+  const unmoved = ref<string[]>([]);
+  /** Fichier du projet ouvert. */
   const path = ref<string | null>(null);
 
   const scene = ref<Scene | null>(null);
@@ -79,9 +81,7 @@ export function useProject() {
   const { selection } = layers;
   const loaded = ref(false);
   const failure = ref<string | null>(null);
-  const autosave = useAutosave<EquippedScene>((s) =>
-    path.value ? api.saveProjectFile(path.value, s) : store.save(s),
-  );
+  const autosave = useAutosave<EquippedScene>((s) => api.saveProjectFile(path.value!, s));
 
   // Ouvrir un projet remplace l'objet, le modifier non : seul le second cas est
   // à enregistrer.
@@ -117,15 +117,15 @@ export function useProject() {
     }
   }
 
-  function show({ equipment: parts, ...opened }: EquippedScene, file: string | null) {
+  function show({ equipment: parts, ...opened }: EquippedScene, file: string) {
     path.value = file;
     own.load(parts);
     // Un projet d'avant les calques les reçoit ici ; il ne se réécrit qu'à la première modification.
     syncLayers(opened);
     scene.value = opened;
     selection.value = null;
-    last.value = file ? { path: file, draft: null } : { path: null, draft: opened.id };
-    if (file) remember(file);
+    last.value = { path: file };
+    remember(file);
   }
   function remember(file: string) {
     recentFiles.value = [file, ...recentFiles.value.filter((p) => p !== file)].slice(0, RECENT_COUNT);
@@ -139,22 +139,19 @@ export function useProject() {
     }
   }
 
-  const openDraft = (id: string) =>
-    attempt(async () => {
-      await settle();
-      const found = store.items.find((s) => s.id === id);
-      if (found) show(plain(found), null);
-    });
-
   const openFile = (file: string) =>
     attempt(async () => {
       await settle();
+      let opened: EquippedScene;
       try {
-        show(await api.openProjectFile(file), file);
+        opened = await api.openProjectFile(file);
       } catch (e) {
         recentFiles.value = recentFiles.value.filter((p) => p !== file);
         throw e;
       }
+      // Modifié pendant la lecture, l'ancien projet s'écrit encore dans son fichier à lui.
+      await settle();
+      show(opened, file);
     });
 
   async function pick() {
@@ -174,31 +171,37 @@ export function useProject() {
     attempt(async () => {
       const current = scene.value;
       if (!current) return;
-      const file = await api.pickProjectDestination(path.value ? fileName(path.value) : current.name);
+      const file = await api.pickProjectDestination(fileName(path.value!));
       if (!file || scene.value !== current) return;
       await autosave.flush();
       await api.saveProjectFile(file, equipped(plain(current)));
-      const wasDraft = !path.value;
       path.value = file;
-      last.value = { path: file, draft: null };
+      last.value = { path: file };
       remember(file);
       // Ce que l'ancien endroit a refusé part dans le nouveau.
       await autosave.flush();
-      // Rangé dans son fichier : le brouillon ferait doublon.
-      if (wasDraft) await store.remove(current.id);
     });
 
-  const save = () => (path.value ? autosave.flush() : saveAs());
+  const save = () => autosave.flush();
+
+  /** Où ranger un projet qui n'existe pas encore. `null` si annulé. */
+  async function destination(name: string) {
+    const file = await api.pickProjectDestination(name);
+    if (file && file === path.value) throw "ce fichier est celui du projet ouvert : choisis un autre nom";
+    return file;
+  }
 
   const create = () =>
     attempt(async () => {
+      const file = await destination("Nouveau projet");
+      if (!file) return;
       await settle();
-      let number = 1;
-      while (store.items.some((s) => s.name === `Projet ${number}`)) number++;
       const created: EquippedScene = {
         id: crypto.randomUUID(),
-        name: `Projet ${number}`,
+        name: fileName(file),
         atmosphere: { temperatureC: 20, humidityPct: 50, pressureKpa: 101.325 },
+        groundMaterialId: null,
+        waves: false,
         phase: "real",
         clusters: [],
         arrays: [],
@@ -211,36 +214,35 @@ export function useProject() {
         equipment: noEquipment(),
         layers: [],
       };
-      await store.save(created);
-      show(plain(created), null);
+      await api.saveProjectFile(file, created);
+      await settle();
+      show(plain(created), file);
     });
 
-  /** Un brouillon seulement : un fichier se supprime dans le système. */
-  const remove = () =>
-    attempt(async () => {
-      if (!scene.value || path.value) return;
-      await autosave.cancel();
-      await store.remove(scene.value.id);
-      scene.value = null;
-      selection.value = null;
-    });
+  /** L'application gardait des projets sans fichier : chacun en reçoit un. */
+  async function moveDrafts() {
+    const { files, problems } = await api.moveDrafts();
+    unmoved.value = problems;
+    if (files.length === 0) return;
+    for (const f of files) remember(f.path);
+    moved.value = [...moved.value, ...files.map((f) => f.path)];
+    const opened = files.find((f) => f.id === last.value.draft);
+    if (opened && !last.value.path) last.value = { path: opened.path };
+  }
 
   async function init() {
     await attempt(async () => {
       await Promise.all([
-        store.fetchAll(),
         targets.fetchAll(),
+        materials.fetchAll(),
         cabinets.fetchAll(),
         useSpeakerModelsStore().fetchAll(),
         useBumperModelsStore().fetchAll(),
         useBuiltinsStore().fetchOnce(),
       ]);
     });
-    if (!failure.value && !(await openAsked())) {
-      const draft = store.items.find((s) => s.id === last.value.draft) ?? store.items[0];
-      if (last.value.path) await openFile(last.value.path);
-      else if (draft) await openDraft(draft.id);
-    }
+    if (!failure.value) await attempt(moveDrafts);
+    if (!failure.value && !(await openAsked()) && last.value.path) await openFile(last.value.path);
     loaded.value = true;
   }
 
@@ -356,13 +358,13 @@ export function useProject() {
   );
 
   return {
-    drafts: computed(() => store.items), recentFiles, path, catalog, equipment, differences: own.differences, updateEquipment,
+    recentFiles, moved, unmoved, path, catalog, equipment, differences: own.differences, updateEquipment,
     scene, selection, selectedArray, selectedCabinet, selectedSurface, selectedMic, selectedScenery, shownArray, loaded,
     status: autosave.status,
     error: computed(() => failure.value ?? autosave.error.value ?? own.error.value),
     /** Une demande refusée se lit puis se ferme ; les autres erreurs durent tant que leur cause. */
     refused: failure,
-    init, create, pick, openFile, openDraft, openAsked, save, saveAs, remove, addClusters, placedWith, removeCluster, addArrays, addSingle, addSurface, addMic, addScenery, scenery,
+    init, create, pick, openFile, openAsked, save, saveAs, destination, addClusters, placedWith, removeCluster, addArrays, addSingle, addSurface, addMic, addScenery, scenery,
     layers, history,
   };
 }

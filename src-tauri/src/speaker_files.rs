@@ -6,7 +6,6 @@
 
 use crate::equipment;
 use crate::persistence;
-use crate::seed;
 use grain_format::Grain;
 use grappe_acoustics::{BalloonLibrary, Balloons, Directivity};
 use grappe_core::cabinet::CabinetModel;
@@ -16,7 +15,7 @@ use grappe_core::view::Subject;
 use grappe_core::project::MAX_FILE_BYTES;
 use grappe_loudspeaker::{check_id, BalloonFile, Mesh, SpeakerData};
 use grappe_core::speaker::SpeakerModel;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{HashMap, HashSet};
 use std::fs::{self, File};
 use std::io::{BufReader, BufWriter, Cursor, Write};
 use std::path::{Path, PathBuf};
@@ -327,94 +326,10 @@ pub fn read_mesh(app: &AppHandle, speaker_id: &str, file: &str) -> Result<Vec<u8
     fs::read(&path).map_err(|e| format!("modèle 3D {} : {e}", path.display()))
 }
 
-/// Relevé livré par une version passée puis reconnu faux : une courbe au bord du
-/// secteur, dont le niveau n'était pas ramené à l'axe.
-const WRONG_SET: &str = "guide-20deg-bord";
-/// Modèle livré sans ses couleurs, remplacé à la même pose.
-const COLOURLESS_MESH: &str = "sa303-1.glb";
-
-/// Ajoute au dossier ce que cette version livre et qui n'y a jamais été installé.
-/// Un relevé livré que l'utilisateur a retiré ne revient donc pas.
-fn merge(data: &mut SpeakerData, shipped: SpeakerData, installed: &mut Vec<String>) -> bool {
-    let sets = data.measurements.len();
-    data.measurements.retain(|m| m.id != WRONG_SET);
-    let mut changed = data.measurements.len() != sets;
-    if let (Some(mine), Some(new)) = (&mut data.mesh, &shipped.mesh) {
-        if mine.file == COLOURLESS_MESH {
-            mine.file = new.file.clone();
-            changed = true;
-        }
-    }
-    let mut is_new = |id: &str| {
-        let new = !installed.iter().any(|i| i == id);
-        if new {
-            installed.push(id.into());
-        }
-        new
-    };
-    for mut set in shipped.measurements {
-        if is_new(&set.id) && data.measurements.iter().all(|m| m.id != set.id) {
-            if data.origins.iter().all(|o| o.id != set.origin_id) {
-                set.origin_id = data.origins[0].id.clone();
-            }
-            data.measurements.push(set);
-            changed = true;
-        }
-    }
-    if let Some(mesh) = shipped.mesh {
-        if is_new(&mesh.file) && data.mesh.is_none() {
-            data.mesh = Some(mesh);
-            changed = true;
-        }
-    }
-    changed
-}
-
-/// Un fichier commun à plusieurs enceintes : embarqué une fois, copié chez chacune.
-fn shared(file: &str) -> Option<&'static [u8]> {
-    seed::speaker_data_files().iter().find(|(path, _)| path.strip_prefix("shared/") == Some(file)).map(|f| f.1)
-}
-
-/// Installe les dossiers livrés avec le logiciel, à chaque lancement, sans rien
-/// écraser de ce que l'utilisateur y a mis.
-pub fn install_shipped(app: &AppHandle) -> Result<(), String> {
-    let manifest = root(app)?.join("shipped.json");
-    let mut installed: BTreeMap<String, Vec<String>> =
-        fs::read_to_string(&manifest).ok().and_then(|raw| serde_json::from_str(&raw).ok()).unwrap_or_default();
-    let before = installed.clone();
+/// Donne un ballon à chaque enceinte qui en attend un, à chaque lancement.
+pub fn complete_library(app: &AppHandle) -> Result<(), String> {
     let mut problems = Vec::new();
-    for (path, bytes) in seed::speaker_data_files() {
-        let Some((speaker_id, file)) = path.split_once('/').filter(|p| p.0 != "shared") else { continue };
-        let mut install = || -> Result<(), String> {
-            if file != "speaker.json" {
-                let target = dir(app, speaker_id)?.join(file);
-                return if target.exists() { Ok(()) } else { write_bytes(&target, bytes) };
-            }
-            let shipped: SpeakerData = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
-            if let Some(mesh) = &shipped.mesh {
-                let target = dir(app, speaker_id)?.join(&mesh.file);
-                if let (false, Some(bytes)) = (target.exists(), shared(&mesh.file)) {
-                    write_bytes(&target, bytes)?;
-                }
-            }
-            let mut data = load(app, speaker_id)?;
-            let mut known = installed.get(speaker_id).cloned().unwrap_or_default();
-            if merge(&mut data, shipped, &mut known) {
-                save(app, &data)?;
-            }
-            installed.insert(speaker_id.into(), known);
-            Ok(())
-        };
-        if let Err(e) = install() {
-            problems.push(format!("{path} : {e}"));
-        }
-    }
-    if let Err(e) = give_balloons(app, &mut problems) {
-        problems.push(e);
-    }
-    if installed != before {
-        write_bytes(&manifest, &serde_json::to_vec_pretty(&installed).map_err(|e| e.to_string())?)?;
-    }
+    give_balloons(app, &mut problems)?;
     if problems.is_empty() { Ok(()) } else { Err(problems.join(" ; ")) }
 }
 
@@ -471,6 +386,7 @@ impl BalloonCache {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::seed::sa303;
     use grappe_acoustics::source::Pattern;
     use grappe_acoustics::Measured;
 
@@ -505,71 +421,29 @@ mod tests {
         assert!(examine("bumper").unwrap_err().contains("aucune source"));
         fs::remove_file(&out).unwrap();
         let mut parts = Cursor::new(Vec::new());
-        let speakers = seed::builtin_speakers().into_iter().map(|s| s.model).take(1).collect();
+        let speakers = sa303::speakers().into_iter().take(1).collect();
         grappe_core::parts::write(&mut parts, &Equipment { speakers, ..Default::default() }, |_| Err("rien".into())).unwrap();
         assert!(examine_balloons(parts.get_ref(), "p".into()).unwrap_err().contains("des pièces"));
     }
 
-    fn shipped() -> Vec<(&'static str, SpeakerData)> {
-        let parse = |(path, bytes): &(&'static str, &'static [u8])| {
-            let id = path.strip_suffix("/speaker.json")?;
-            Some((id, serde_json::from_slice(bytes).expect("dossier livré lisible")))
-        };
-        seed::speaker_data_files().iter().filter_map(parse).collect()
-    }
-
+    /// Ce dossier devient la graine qu'on télécharge.
     #[test]
-    fn every_shipped_folder_describes_a_shipped_speaker_and_has_its_files() {
-        let files = seed::speaker_data_files();
-        assert_eq!(shipped().len(), 2);
-        for (id, data) in shipped() {
+    fn every_sa303_folder_describes_its_speaker_and_has_its_files() {
+        for sheet in sa303::speakers() {
+            let id = &sheet.id;
+            let data: SpeakerData = sa303::read(&format!("speaker-data/{id}/speaker.json"));
             data.check().unwrap();
-            assert_eq!(data.speaker_id, id);
-            let sheet = seed::builtin_speakers().into_iter().find(|s| s.id == id).expect("fiche livrée");
-            let pattern = Pattern::from_speaker(&sheet.model.acoustics).unwrap().0;
+            assert_eq!(&data.speaker_id, id);
+            let pattern = Pattern::from_speaker(&sheet.acoustics).unwrap().0;
             let measured = Measured::new(pattern, &data, |set| {
-                let path = format!("{id}/measurements/{}.set", set.id);
-                let bytes = files.iter().find(|f| f.0 == path).expect("relevé livré").1;
-                let mut file = Reader::open(std::io::Cursor::new(bytes))?;
+                let path = sa303::path(&format!("speaker-data/{id}/measurements/{}.set", set.id));
+                let mut file = Reader::open(File::open(path).expect("relevé présent"))?;
                 file.for_balloon(set)
             });
             assert!(measured.unwrap().is_some(), "{id}");
             if let Some(mesh) = &data.mesh {
-                assert!(files.iter().any(|f| f.0 == format!("{id}/{}", mesh.file)) || shared(&mesh.file).is_some());
+                assert!([id.as_str(), "shared"].iter().any(|d| sa303::path(&format!("speaker-data/{d}/{}", mesh.file)).exists()));
             }
         }
-    }
-
-    #[test]
-    fn a_shipped_set_joins_the_users_folder_once_and_stays_removed() {
-        let (_, ship) = shipped().remove(0);
-        let mut mine = ship.clone();
-        mine.measurements.truncate(1);
-        mine.measurements[0].id = "la-mienne".into();
-        mine.measurements[0].origin_id = "autre".into();
-        mine.origins[0].id = "autre".into();
-        let mut installed = Vec::new();
-        assert!(merge(&mut mine, ship.clone(), &mut installed));
-        assert_eq!(mine.measurements.len(), 1 + ship.measurements.len());
-        mine.check().unwrap();
-        mine.measurements.truncate(1);
-        assert!(!merge(&mut mine, ship, &mut installed));
-        assert_eq!(mine.measurements.len(), 1);
-    }
-
-    #[test]
-    fn what_an_earlier_version_shipped_wrong_is_replaced() {
-        let (_, ship) = shipped().into_iter().find(|s| s.0 == "sa303-cca").unwrap();
-        let mut mine = ship.clone();
-        mine.measurements.truncate(1);
-        mine.measurements[0].id = WRONG_SET.into();
-        let mesh = mine.mesh.as_mut().unwrap();
-        (mesh.file, mesh.offset_mm) = (COLOURLESS_MESH.into(), [1.0, 2.0, 3.0]);
-        let mut installed = vec![WRONG_SET.into(), COLOURLESS_MESH.into()];
-        assert!(merge(&mut mine, ship.clone(), &mut installed));
-        assert_eq!(mine.measurements, ship.measurements);
-        let mesh = mine.mesh.as_ref().unwrap();
-        assert_eq!((&mesh.file, mesh.offset_mm), (&ship.mesh.as_ref().unwrap().file, [1.0, 2.0, 3.0]));
-        assert!(!merge(&mut mine, ship, &mut installed));
     }
 }

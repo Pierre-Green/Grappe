@@ -8,12 +8,15 @@
 use crate::cabinet::CabinetModel;
 use crate::layers;
 use crate::scene::{PlacedArray, PlacedCabinet, Scene};
+use crate::shape::ShapeLibrary;
 use crate::speaker::SpeakerModel;
 use glam::DVec3;
+use grappe_acoustics::reflection::Reflector;
 use grappe_acoustics::scene::{AimedTarget, PlacedSystem, PlayingModel};
 use grappe_acoustics::sheet::CabinetKind;
+use grappe_acoustics::waves::{Solid, Waves};
 use grappe_acoustics::source::{Pattern, PlacedSource};
-use grappe_acoustics::{BalloonLibrary, Balloons, BandSelection, FilterSet, LevelMaps, SoundScene, TargetGroup};
+use grappe_acoustics::{BalloonLibrary, Balloons, BandSelection, FilterSet, LevelMaps, Material, Reflections, SoundScene, TargetGroup};
 use grappe_rigging::bumper::{BumperBarModel, BumperModel};
 use grappe_rigging::checks::ClusterChecks;
 use grappe_rigging::cluster::{Cluster, Compartment};
@@ -24,6 +27,7 @@ use grappe_rigging::vector::Vec2;
 use serde::Serialize;
 use std::borrow::Cow;
 use std::collections::{BTreeSet, HashSet};
+use std::sync::Arc;
 
 /// Catalogues nécessaires pour résoudre une scène.
 pub struct PredictionContext<'a> {
@@ -35,6 +39,11 @@ pub struct PredictionContext<'a> {
     pub targets: &'a [TargetGroup],
     pub cabinets: &'a [CabinetModel],
     pub balloons: &'a BalloonLibrary,
+    pub materials: &'a [Material],
+    /// Les formes des objets qui ont un matériau.
+    pub shapes: &'a ShapeLibrary,
+    /// Le grave de ce projet, déjà calculé comme une onde.
+    pub waves: Option<Arc<Waves>>,
 }
 
 impl<'a> PredictionContext<'a> {
@@ -384,6 +393,31 @@ fn place_box<'a>(placed: &PlacedCabinet, model: &Loose, balloons: &'a Balloons) 
     (BoxView { name: model.name.into(), model_id, center, up, corners, origin, axis: forward, sub: source.is_sub() }, source)
 }
 
+/// Ce qui renvoie le son : le sol, et les objets qui ont un matériau. Ce qui manque est dit
+/// dans `problems`.
+fn reflections<'a>(scene: &Scene, muted: &HashSet<&str>, ctx: &PredictionContext<'a>, problems: &mut Vec<String>) -> (Reflections<'a>, Vec<Solid<'a>>) {
+    let mut material = |id: &str, what: &str| {
+        let found = ctx.materials.iter().find(|m| m.id == id);
+        if found.is_none() {
+            problems.push(format!("{what} : son matériau a été supprimé, il ne renvoie rien."));
+        }
+        found
+    };
+    let ground = scene.ground_material_id.as_ref().and_then(|id| material(id, "sol"));
+    let (mut faces, mut solids, mut dropped) = (Vec::new(), Vec::new(), 0);
+    for s in scene.scenery.iter().filter(|s| s.counts() && !muted.contains(s.id.as_str())) {
+        let Some(material) = s.material_id.as_ref().and_then(|id| material(id, &s.name)) else { continue };
+        // Une forme illisible a déjà son message.
+        let Some(shape) = ctx.shapes.shapes.get(&s.id) else { continue };
+        dropped += shape.dropped();
+        solids.push(Solid { points: &shape.points, triangles: &shape.triangles, to_room: shape.to_room(s), material, wall_mm: s.wall_mm });
+        faces.extend(shape.placed(s).into_iter().map(|f| Reflector { face: Some(f), material }));
+    }
+    let mut out = Reflections::new(ground, faces);
+    out.dropped += dropped;
+    (out, solids)
+}
+
 /// Les modèles qui jouent.
 fn playing<'a>(scene: &Scene, muted: &HashSet<&str>, ctx: &PredictionContext<'a>) -> Vec<PlayingModel<'a>> {
     let clusters = scene.arrays.iter().filter(|a| a.enabled && !muted.contains(a.id.as_str()));
@@ -466,6 +500,8 @@ pub fn resolve<'a>(scene: &'a Scene, ctx: &PredictionContext<'a>) -> Resolved<'a
         settings: t.clone(),
         group: ctx.targets.iter().find(|g| g.id == t.group_id),
     });
+    let mut problems = [&ctx.balloons.problems[..], &ctx.shapes.problems[..]].concat();
+    let (reflections, solids) = reflections(scene, &muted, ctx, &mut problems);
     Resolved {
         arrays,
         cabinets,
@@ -476,10 +512,13 @@ pub fn resolve<'a>(scene: &'a Scene, ctx: &PredictionContext<'a>) -> Resolved<'a
             surfaces,
             autofilter: scene.autofilter,
             target,
+            reflections,
+            solids,
+            waves: ctx.waves.clone(),
             arrays: array_systems,
             cabinets: cabinet_systems,
             playing: playing(scene, &muted, ctx),
-            problems: &ctx.balloons.problems,
+            problems,
         },
     }
 }

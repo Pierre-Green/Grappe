@@ -1,6 +1,7 @@
 # Les GLL en ligne
 
-Les GLL des constructeurs que l'application propose dans la bibliothèque, « GLL en ligne ».
+Les GLL des constructeurs que l'application propose dans la bibliothèque, « Télécharger… ».
+Les pièces entières, au format `.grain`, sont à côté, dans [`grains`](../grains/README.md).
 
 ```text
 gll/manifest.json                    les marques, et la version proposée de chacune
@@ -11,7 +12,7 @@ gll/<marque>/<version>/*.gll
 ## Ajouter ou mettre à jour une marque
 
 ```bash
-node scripts/gll.mjs add "Ma marque" 17 ~/Downloads/dossier-des-gll
+node scripts/online.mjs gll add "Ma marque" 17 ~/Downloads/dossier-des-gll
 ```
 
 L'outil copie les GLL, écrit les manifests et dit ce qui change. Les fichiers d'une version publiée
@@ -24,7 +25,7 @@ référence, la date ni la version ; il se corrige à la main dans le manifest, 
 le garde. Pour tout relire, noms compris, après un changement du lecteur de GLL :
 
 ```bash
-node scripts/gll.mjs describe
+node scripts/online.mjs gll describe
 ```
 
 L'`id` relie un fichier d'une version à l'autre. L'outil le garde quand seuls la date ou le numéro
@@ -32,10 +33,10 @@ L'`id` relie un fichier d'une version à l'autre. L'outil le garde quand seuls l
 au nouveau dans le manifest, sans quoi personne ne verra la mise à jour.
 
 ```bash
-node scripts/gll.mjs check
+node scripts/online.mjs check
 ```
 
-La CI lance cette vérification quand ce dossier change.
+La CI lance cette vérification, pour `gll` et `grains`, quand l'un des deux change.
 
 ## Ce qui arrive chez les utilisateurs
 

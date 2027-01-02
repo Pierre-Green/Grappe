@@ -163,7 +163,7 @@ est mesuré, il remplace le modèle de la bouche et les relevés.
 ### Fabriqués par l'application
 
 La prédiction ne lit que des ballons. Une enceinte qui n'en a pas en reçoit un, tiré de sa
-fiche et de ses relevés : au lancement pour la bibliothèque et les brouillons, à l'ouverture
+fiche et de ses relevés : au lancement pour la bibliothèque, à l'ouverture
 pour un projet. Un ballon importé passe devant ; celui-ci le complète là où il ne dit rien.
 
 L'onglet Acoustique dessine ce mélange tel que la prédiction le lit, sur une sphère de 3 m, de

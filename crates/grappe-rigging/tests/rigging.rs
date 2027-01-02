@@ -1,5 +1,5 @@
 //! Accroche sur trous réels (bumper + barre de déport), avec le perçage livré
-//! dans `src-tauri/assets`.
+//! dans `pieces/sa303`.
 
 use grappe_rigging::bumper::{BumperBarModel, BumperModel};
 use grappe_rigging::cluster::{
@@ -25,15 +25,15 @@ fn settings() -> Settings {
 
 fn catalogue() -> (RiggedSpeaker, BumperModel, BumperBarModel) {
     let speaker = serde_json::from_str(include_str!(
-        "../../../src-tauri/assets/speakers/sa303-isophase.json"
+        "../../../pieces/sa303/speakers/sa303-isophase.json"
     ))
     .unwrap();
     let bumper = serde_json::from_str(include_str!(
-        "../../../src-tauri/assets/bumpers/sa303-bumper.json"
+        "../../../pieces/sa303/bumpers/sa303-bumper.json"
     ))
     .unwrap();
     let bar = serde_json::from_str(include_str!(
-        "../../../src-tauri/assets/bumper-bars/sa303-bumper-bar.json"
+        "../../../pieces/sa303/bumper-bars/sa303-bumper-bar.json"
     ))
     .unwrap();
     (speaker, bumper, bar)

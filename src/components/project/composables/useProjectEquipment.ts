@@ -9,7 +9,7 @@ import { api } from "@/lib/api";
 import { lightModel } from "@/lib/lightModel";
 import type { Difference, Equipment, EquippedScene, MeshPlacement, Scene } from "@/lib/types";
 import {
-  useBumperBarModelsStore, useBumperModelsStore, useCabinetsStore, useSpeakerModelsStore, useTargetsStore,
+  useBumperBarModelsStore, useBumperModelsStore, useCabinetsStore, useMaterialsStore, useSpeakerModelsStore, useTargetsStore,
 } from "@/stores/library";
 
 /** Modèles déjà allégés depuis le lancement. Plusieurs enceintes partagent souvent le
@@ -123,7 +123,8 @@ export function useProjectEquipment(scene: Ref<Scene | null>, history: History, 
     const s = scene.value;
     if (!s) return "";
     const parts = [...s.clusters.flatMap((c) => [...c.speakerModelIds, c.bumperModelId]), ...s.cabinets.map((c) => c.modelId)];
-    return JSON.stringify([[...new Set(parts)].sort(), s.target?.groupId]);
+    const materials = [s.groundMaterialId, ...s.scenery.map((m) => m.materialId)];
+    return JSON.stringify([[...new Set(parts)].sort(), s.target?.groupId, [...new Set(materials)].sort()]);
   });
   watch([scene, needs], () => void complete());
   watch([scene, equipment], () => {
@@ -131,7 +132,7 @@ export function useProjectEquipment(scene: Ref<Scene | null>, history: History, 
     void compare();
   });
   // La bibliothèque change dans une autre page, ou dans l'éditeur d'enceinte.
-  const stores = [useSpeakerModelsStore(), useBumperModelsStore(), useBumperBarModelsStore(), useCabinetsStore(), useTargetsStore()];
+  const stores = [useSpeakerModelsStore(), useBumperModelsStore(), useBumperBarModelsStore(), useCabinetsStore(), useTargetsStore(), useMaterialsStore()];
   watch(stores.map((s) => () => s.items), () => void compare());
   const heard = listen("speaker-data-saved", () => {
     failed.clear();

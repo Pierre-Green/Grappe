@@ -15,7 +15,7 @@ use std::io::Cursor;
 
 macro_rules! asset {
     ($path:literal) => {
-        serde_json::from_str(include_str!(concat!("../../../src-tauri/assets/", $path))).unwrap()
+        serde_json::from_str(include_str!(concat!("../../../", $path))).unwrap()
     };
 }
 
@@ -29,9 +29,9 @@ fn library() -> Equipment {
             .unwrap()
     };
     Equipment {
-        speakers: vec![asset!("speakers/sa303-isophase.json"), asset!("speakers/sa303-cca.json")],
-        bumpers: vec![asset!("bumpers/sa303-bumper.json")],
-        bumper_bars: vec![asset!("bumper-bars/sa303-bumper-bar.json")],
+        speakers: vec![asset!("pieces/sa303/speakers/sa303-isophase.json"), asset!("pieces/sa303/speakers/sa303-cca.json")],
+        bumpers: vec![asset!("pieces/sa303/bumpers/sa303-bumper.json")],
+        bumper_bars: vec![asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json")],
         targets: vec![target("t", "Ma cible"), target("other", "Sans rapport")],
         ..Default::default()
     }
@@ -41,7 +41,7 @@ fn folder(id: &str) -> Result<Option<Folder>, String> {
     if id != ISOPHASE {
         return Ok(None);
     }
-    let data: SpeakerData = asset!("speaker-data/sa303-isophase/speaker.json");
+    let data: SpeakerData = asset!("pieces/sa303/speaker-data/sa303-isophase/speaker.json");
     let sets = data.measurements.iter().map(|m| (m.id.clone(), fingerprint(m.id.as_bytes()))).collect();
     let mesh = EmbeddedMesh { source: fingerprint(b"original"), light: Some(fingerprint(MESH)) };
     Ok(Some(Folder { data, sets, mesh: Some(mesh), balloons: None }))
@@ -198,6 +198,32 @@ fn mics_and_scenery_travel_with_the_project() {
     assert!(read_scene(&send(&scene), "x").unwrap_err().contains("empreinte invalide"));
 }
 
+/// Un objet 3D emporte son matériau ; celui que plus rien ne cite s'en va.
+#[test]
+fn materials_follow_the_objects_made_of_them() {
+    let mut library = library();
+    library.materials = vec![asset!("src-tauri/assets/materials/beton.json"), asset!("src-tauri/assets/materials/bache.json")];
+    let mut project = equipped();
+    let object = |material: serde_json::Value| serde_json::json!([{"id": "m", "name": "Mur", "file": fingerprint(b"x"), "unitMm": 1000.0,
+        "tiltDeg": [0.0, 0.0], "x": 0.0, "y": 0.0, "z": 0.0, "azimuthDeg": 0.0, "opacity": 1.0, "materialId": material, "wallMm": 200.0}]);
+    project.scenery = serde_json::from_value(object("beton".into())).unwrap();
+    project.equipment.complete(&Needs::of(&project), &library, folder).unwrap();
+    assert_eq!(project.equipment.materials, library.materials[..1]);
+    project.check().unwrap();
+
+    library.materials[0].absorption[0] = 0.5;
+    let found = project.equipment.differences(&library, folder).unwrap();
+    assert!(found.iter().any(|d| d.id == "beton" && d.parts == ["fiche"] && !d.affects_loads));
+    project.equipment.update(&["beton".into()], &library, folder).unwrap();
+    assert_eq!(project.equipment.materials, library.materials[..1]);
+
+    project.scenery[0].wall_mm = Some(-1.0);
+    assert!(project.check().unwrap_err().contains("épaisseur"));
+    project.scenery = serde_json::from_value(object(serde_json::Value::Null)).unwrap();
+    project.equipment.prune(&Needs::of(&project), &library);
+    assert!(project.equipment.materials.is_empty());
+}
+
 #[test]
 fn a_newer_library_changes_nothing_until_asked() {
     let mut project = equipped();
@@ -295,7 +321,7 @@ fn a_foreign_or_hostile_file_is_refused() {
 
 #[test]
 fn a_reduced_set_predicts_the_same_and_loses_only_its_full_curves() {
-    let raw: &[u8] = include_bytes!("../../../src-tauri/assets/speaker-data/sa303-isophase/measurements/guide-isophase-horizontal.set");
+    let raw: &[u8] = include_bytes!("../../../pieces/sa303/speaker-data/sa303-isophase/measurements/guide-isophase-horizontal.set");
     let mut full = Reader::open(Cursor::new(raw)).unwrap();
     let small = full.reduced(false).unwrap();
     assert!(small.len() < raw.len());

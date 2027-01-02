@@ -6,6 +6,7 @@ members = [
     "crates/grappe-loudspeaker",
     "crates/grappe-measure",
     "crates/grappe-acoustics",
+    "crates/grappe-wave",
     "crates/grappe-core",
     "crates/grappe-playback",
     "crates/grain-format",
@@ -23,6 +24,8 @@ strip = true
 # La prédiction acoustique somme des millions de sources élémentaires : sans
 # optimisation, `tauri dev` mettrait plusieurs secondes par carte.
 [profile.dev.package.grappe-acoustics]
+opt-level = 3
+[profile.dev.package.grappe-wave]
 opt-level = 3
 # Vérifier et ouvrir un `.grain` à ballons.
 [profile.dev.package.grain-format]

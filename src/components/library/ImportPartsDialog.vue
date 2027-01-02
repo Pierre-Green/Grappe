@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api } from "@/lib/api";
-import type { IncomingPart, PartChoice } from "@/lib/types";
+import type { IncomingPart, PartChoice, ReceivedGrain } from "@/lib/types";
 import { FAMILY } from "./families";
 
-const path = defineModel<string | null>("path", { required: true });
+const file = defineModel<{ path: string } | ReceivedGrain | null>("file", { required: true });
 const emit = defineEmits<{ imported: [count: number] }>();
 
 type Action = PartChoice["action"];
@@ -18,26 +18,32 @@ const actions = ref<Record<string, Action>>({});
 const state = ref<"reading" | "ready" | "importing">("reading");
 const error = ref<string | null>(null);
 
-const open = computed({ get: () => path.value !== null, set: (v) => !v && state.value !== "importing" && (path.value = null) });
-const fileName = computed(() => path.value?.split(/[\\/]/).pop() ?? "");
+const open = computed({ get: () => file.value !== null, set: (v) => !v && state.value !== "importing" && (file.value = null) });
+const fileName = computed(() => file.value?.path.split(/[\\/]/).pop() ?? "");
 const key = (p: IncomingPart) => `${p.kind}:${p.id}`;
 const count = computed(() => found.value.filter((p) => actions.value[key(p)] !== "skip").length);
 const replaced = computed(() => found.value.filter((p) => p.status === "different" && actions.value[key(p)] === "take").map((p) => p.name));
 
-watch(path, async (file) => {
-  if (!file) return;
+/** Pris en ligne : ce qu'on décide est retenu, jusqu'à la prochaine version. */
+const online = computed(() => !!file.value && "imported" in file.value);
+/** Tout garder tel quel est aussi une réponse à une mise à jour. */
+const keeps = computed(() => online.value && count.value === 0 && found.value.some((p) => p.status === "different"));
+
+watch(file, async (now) => {
+  if (!now) return;
+  const updated = "imported" in now ? now.imported : [];
   [found.value, actions.value, error.value, state.value] = [[], {}, null, "reading"];
   try {
-    const parts = await api.previewParts(file);
-    if (path.value !== file) return;
-    // Par défaut, rien de ce qui existe n'est touché.
+    const parts = await api.previewParts(now.path);
+    if (file.value !== now) return;
+    // Par défaut, rien de ce qui existe n'est touché, sauf une pièce qu'on met à jour.
     const usual = { new: "take", same: "skip", different: "copy" } as const;
-    actions.value = Object.fromEntries(parts.map((p) => [key(p), usual[p.status]]));
+    actions.value = Object.fromEntries(parts.map((p) => [key(p), p.status === "different" && p.replaceable && updated.includes(p.id) ? "take" : usual[p.status]]));
     found.value = parts;
   } catch (e) {
-    if (path.value === file) error.value = String(e);
+    if (file.value === now) error.value = String(e);
   }
-  if (path.value === file) state.value = "ready";
+  if (file.value === now) state.value = "ready";
 }, { immediate: true });
 
 function options(p: IncomingPart): { value: Action; label: string }[] {
@@ -59,9 +65,9 @@ async function run() {
       return action === "copy" ? { kind, id, action, newId: crypto.randomUUID() } : { kind, id, action };
     });
     const added = count.value;
-    await api.importParts(path.value!, choices);
-    path.value = null;
-    emit("imported", added);
+    await api.importParts(file.value!.path, choices);
+    file.value = null;
+    if (added > 0) emit("imported", added);
   } catch (e) {
     error.value = String(e);
   } finally {
@@ -99,8 +105,8 @@ async function run() {
       </p>
       <p v-if="error" role="alert" class="text-xs wrap-anywhere text-destructive">{{ error }}</p>
       <div class="flex justify-end gap-2">
-        <Button variant="outline" :disabled="state === 'importing'" @click="open = false">{{ found.length > 0 && count === 0 ? "Fermer" : "Annuler" }}</Button>
-        <Button v-if="count > 0" :disabled="state !== 'ready'" @click="run">{{ state === "importing" ? "Import…" : `Importer (${count})` }}</Button>
+        <Button variant="outline" :disabled="state === 'importing'" @click="open = false">{{ found.length > 0 && count === 0 && !keeps ? "Fermer" : "Annuler" }}</Button>
+        <Button v-if="count > 0 || keeps" :disabled="state !== 'ready'" @click="run">{{ state === "importing" ? "Import…" : keeps ? "Garder les miennes" : `Importer (${count})` }}</Button>
       </div>
     </DialogContent>
   </Dialog>

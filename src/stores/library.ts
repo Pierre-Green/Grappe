@@ -44,15 +44,15 @@ export const useBumperModelsStore = editableStore("bumperModels", api.listBumper
 export const useBumperBarModelsStore = editableStore("bumperBarModels", api.listBumperBarModels, api.saveBumperBarModel, api.deleteBumperBarModel);
 export const useCabinetsStore = editableStore("cabinets", api.listCabinets, api.saveCabinet, api.deleteCabinet);
 export const useTargetsStore = editableStore("targets", api.listTargets, api.saveTarget, api.deleteTarget);
+/** De quoi sont faits les objets 3D. */
+export const useMaterialsStore = editableStore("materials", api.listMaterials, api.saveMaterial, api.deleteMaterial);
 /** Les morceaux à écouter dans la salle. */
 export const useSoundsStore = editableStore("sounds", api.listSounds, api.saveSound, api.deleteSound);
-/** Les projets. */
-export const useScenesStore = editableStore("scenes", api.listScenes, api.saveScene, api.deleteScene);
 
 /** La bibliothèque entière. Les éditeurs ont chacun leur fenêtre, donc leur copie. */
 export const fetchLibrary = () =>
   Promise.all(
-    [useSpeakerModelsStore(), useBumperModelsStore(), useBumperBarModelsStore(), useCabinetsStore(), useTargetsStore(), useSoundsStore()].map((s) =>
+    [useSpeakerModelsStore(), useBumperModelsStore(), useBumperBarModelsStore(), useCabinetsStore(), useTargetsStore(), useMaterialsStore(), useSoundsStore()].map((s) =>
       s.fetchAll(),
     ),
   );

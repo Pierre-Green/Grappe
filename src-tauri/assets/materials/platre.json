@@ -1,0 +1,30 @@
+{
+  "id": "platre",
+  "name": "Plaque de plâtre",
+  "family": "masonry",
+  "matter": {
+    "densityKgM3": 750.0,
+    "thicknessMm": 13.0,
+    "kind": "solid",
+    "soundSpeedMS": 1800.0,
+    "lossFactor": 0.02
+  },
+  "absorption": [
+    0.29,
+    0.1,
+    0.05,
+    0.04,
+    0.07,
+    0.09
+  ],
+  "scattering": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "basis": "usual",
+  "note": "Absorption d'une plaque de 13 mm sur ossature : l'effet de la lame d'air derrière est dedans. Ordre de grandeur des tables d'acoustique. Diffusion estimée."
+}

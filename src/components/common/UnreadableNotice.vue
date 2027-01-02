@@ -7,7 +7,7 @@ import { api } from "@/lib/api";
 import type { Unreadable } from "@/lib/types";
 
 const KINDS: Record<Unreadable["kind"], string> = {
-  scenes: "Projet", speakers: "Enceinte", cabinets: "Enceinte", bumpers: "Bumper", bumperBars: "Barre de déport", targets: "Target", sounds: "Son",
+  scenes: "Projet", speakers: "Enceinte", cabinets: "Enceinte", bumpers: "Bumper", bumperBars: "Barre de déport", targets: "Target", materials: "Matériau", sounds: "Son",
 };
 const files = ref<Unreadable[]>([]);
 onMounted(async () => {

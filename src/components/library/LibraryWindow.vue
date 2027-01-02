@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // La bibliothèque dans sa fenêtre, ouverte par `src-tauri/src/tools.rs` qui dit quoi montrer.
-// Le matériel, les targets et les sons n'ont rien en commun : chacun a son onglet.
+// Le matériel, les targets, les matériaux et les sons n'ont rien en commun : chacun a son onglet.
 import { defineAsyncComponent, nextTick, onMounted, onScopeDispose, ref } from "vue";
-import { MusicIcon, SlidersVerticalIcon, SpeakerIcon } from "@lucide/vue";
+import { BrickWallIcon, MusicIcon, SlidersVerticalIcon, SpeakerIcon } from "@lucide/vue";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import UnreadableNotice from "@/components/common/UnreadableNotice.vue";
 import HistoryButtons from "@/components/common/HistoryButtons.vue";
@@ -10,10 +10,12 @@ import { api } from "@/lib/api";
 import LibraryBrowser from "./LibraryBrowser.vue";
 
 const TargetLibrary = defineAsyncComponent(() => import("@/components/targets/TargetLibrary.vue"));
+const MaterialLibrary = defineAsyncComponent(() => import("@/components/materials/MaterialLibrary.vue"));
 const SoundLibrary = defineAsyncComponent(() => import("./SoundLibrary.vue"));
 const TABS = [
   { value: "parts", label: "Matériel", icon: SpeakerIcon },
   { value: "targets", label: "Targets", icon: SlidersVerticalIcon },
+  { value: "materials", label: "Matériaux", icon: BrickWallIcon },
   { value: "sounds", label: "Sons", icon: MusicIcon },
 ] as const;
 
@@ -29,7 +31,7 @@ async function step(by: number) {
 }
 
 async function show(part: string) {
-  tab.value = part === "targets" || part === "sounds" ? part : "parts";
+  tab.value = part === "targets" || part === "materials" || part === "sounds" ? part : "parts";
   if (part === "import") return browser.value?.pick();
   if (part === "online") return browser.value?.showOnline(true);
   if (part !== "asked") return;
@@ -63,6 +65,7 @@ onMounted(() => void show(props.part || "parts"));
       <!-- Gardé en place : on y retrouve sa marque et sa pièce. -->
       <LibraryBrowser v-show="tab === 'parts'" ref="browser" class="h-full" />
       <TargetLibrary v-if="tab === 'targets'" />
+      <MaterialLibrary v-else-if="tab === 'materials'" />
       <SoundLibrary v-else-if="tab === 'sounds'" />
     </div>
   </div>

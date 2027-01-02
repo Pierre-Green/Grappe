@@ -1,12 +1,15 @@
-//! Le champ direct : la somme de tout ce qui joue, en un point et dans une bande.
+//! Le champ : la somme de tout ce qui joue et de ses premières réflexions, en un point et dans
+//! une bande.
 
 use super::air::Atmosphere;
 use super::autofilter::FilterSet;
 use super::fir::Fir;
 use super::matrix::{Channel, Matrix};
+use super::reflection::{Path, Reaction, Reflections};
 use super::scene::{Phase, PlacedSystem, SoundScene};
 use super::source::{Complex, PlacedSource, Radiator};
 use glam::DVec3;
+use grappe_wave::Waves;
 use serde::{Deserialize, Serialize};
 
 /// Bandes d'octave sommées par la lecture large bande.
@@ -64,6 +67,12 @@ const COHERENT_BELOW_HZ: f64 = 160.0;
 fn coherence(f: f64) -> f64 {
     let octaves = (f / COHERENT_BELOW_HZ).log2().clamp(0.0, 1.0);
     0.5 + 0.5 * (std::f64::consts::PI * octaves).cos()
+}
+
+/// Ce qu'une enceinte envoie en un point par un trajet réfléchi.
+fn reflected(radiator: &Radiator, path: &Path, origin: DVec3, reactions: &[Reaction], f: f64, speed: f64) -> Complex {
+    let kept = path.kept(reactions, f, (path.toward - origin).length(), speed);
+    radiator.pressure(path.toward).times(Complex { re: kept.re, im: kept.im })
 }
 
 /// Le déphasage d'un son en retard de `s` secondes.
@@ -130,11 +139,37 @@ impl Playing<'_> {
 /// la droite gardent leur écart de distance, et ce qui joue les deux se cale sur l'ensemble,
 /// à l'écoute sur le côté le plus proche. Chaque montage de subs est alors un groupe : ce qu'il annule à
 /// l'arrière est voulu, comme la directivité d'une grappe.
+///
+/// **Réflexions.** Ce qu'un plan renvoie d'une grappe se somme en complexe, puis s'ajoute au
+/// reste comme un groupe de plus : avec sa phase dans le grave, en énergie au-dessus. En phase
+/// idéale, elles gardent leur vrai retard sur le son direct de leur groupe.
 pub(crate) struct Field<'a> {
     groups: Vec<Group<'a>>,
     filters: Option<&'a FilterSet>,
     atmosphere: Atmosphere,
     phase: Phase,
+    /// `None` : champ direct seul.
+    reflections: Option<&'a Reflections<'a>>,
+    /// Remplace tout le reste aux fréquences qu'il couvre.
+    waves: Option<&'a Waves>,
+}
+
+/// Un trajet du son, d'une enceinte à un point.
+pub(crate) struct Route {
+    group: usize,
+    source: usize,
+    /// D'où il semble venir.
+    pub from: DVec3,
+    /// Instant d'arrivée, s, retard compris. En phase idéale, chaque groupe commence à l'heure
+    /// de son côté.
+    pub at_s: f64,
+    path: Option<Path>,
+}
+
+impl Route {
+    pub fn is_direct(&self) -> bool {
+        self.path.is_none()
+    }
 }
 
 impl<'a> Field<'a> {
@@ -175,7 +210,8 @@ impl<'a> Field<'a> {
             groups.push(Group { id: Some(cabinet.id), playing: group });
         }
         groups.retain(|g| !g.playing.is_empty());
-        Self { groups, filters, atmosphere: scene.atmosphere, phase: scene.phase }
+        let reflections = Some(&scene.reflections).filter(|r| !r.is_empty());
+        Self { groups, filters, atmosphere: scene.atmosphere, phase: scene.phase, reflections, waves: scene.usable_waves() }
     }
 
     /// Rien ne joue : il n'y a pas de niveau à calculer.
@@ -183,33 +219,42 @@ impl<'a> Field<'a> {
         self.groups.is_empty()
     }
 
-    /// Le champ de chaque grappe ou enceinte prise seule, subs exclus.
+    /// Le champ direct de chaque grappe ou enceinte prise seule, subs exclus.
     pub fn split(self) -> Vec<(&'a str, Field<'a>)> {
-        let Self { groups, filters, atmosphere, phase } = self;
+        let Self { groups, filters, atmosphere, phase, .. } = self;
         groups
             .into_iter()
-            .filter_map(|g| Some((g.id?, Field { groups: vec![g], filters, atmosphere, phase })))
+            .filter_map(|g| Some((g.id?, Field { groups: vec![g], filters, atmosphere, phase, reflections: None, waves: None })))
             .collect()
     }
 
     fn radiators(&self, f: f64) -> Vec<Vec<Radiator<'a>>> {
-        let speed = self.atmosphere.speed_of_sound();
-        let absorption = self.atmosphere.absorption_db_per_m(f);
+        let shared = self.shared(f);
+        self.groups.iter().map(|g| g.playing.iter().map(|p| self.tuned(p, f, shared)).collect()).collect()
+    }
+
+    /// Une seule enceinte, filtres compris.
+    pub fn radiator(&self, p: &Playing<'a>, f: f64) -> Radiator<'a> {
+        self.tuned(p, f, self.shared(f))
+    }
+
+    /// Le gain et la phase que reçoit tout ce que règle l'autofilter.
+    fn shared(&self, f: f64) -> (f64, Complex) {
         let common = self.filters.map_or(1.0, |s| 10f64.powf(s.common_db_at(f) / 20.0));
         // Les FIR sont à phase linéaire, leur retard compensé ; les IIR du timbre non.
         let low_eq = self.filters.map_or(&[][..], |s| &s.low_eq);
-        let turned = low_eq.iter().fold(Complex { re: 1.0, im: 0.0 }, |all, p| all.times(p.response(f).turn()));
-        let one = |p: &Playing<'a>| {
-            let shared = if p.equalized { common } else { 1.0 };
-            let filter = p.fir.as_ref().map_or(1.0, |h| h.gain_at(f));
-            let source = PlacedSource { gain: p.source.gain * shared * filter, ..*p.source };
-            let mut radiator = Radiator::new(source, f, speed, absorption);
-            if p.equalized {
-                radiator.turn(turned);
-            }
-            radiator
-        };
-        self.groups.iter().map(|g| g.playing.iter().map(one).collect()).collect()
+        (common, low_eq.iter().fold(Complex { re: 1.0, im: 0.0 }, |all, p| all.times(p.response(f).turn())))
+    }
+
+    fn tuned(&self, p: &Playing<'a>, f: f64, (common, turned): (f64, Complex)) -> Radiator<'a> {
+        let shared = if p.equalized { common } else { 1.0 };
+        let filter = p.fir.as_ref().map_or(1.0, |h| h.gain_at(f));
+        let source = PlacedSource { gain: p.source.gain * shared * filter, ..*p.source };
+        let mut radiator = Radiator::new(source, f, self.atmosphere.speed_of_sound(), self.atmosphere.absorption_db_per_m(f));
+        if p.equalized {
+            radiator.turn(turned);
+        }
+        radiator
     }
 
     /// Toutes les enceintes qui jouent.
@@ -217,31 +262,48 @@ impl<'a> Field<'a> {
         self.groups.iter().flat_map(|g| &g.playing)
     }
 
-    /// Ce que chaque enceinte apporte en un point à une fréquence : elle, et sa pression.
-    /// En phase idéale, chaque groupe y arrive à l'heure de son côté, dans la même polarité.
-    pub fn each_pressure(&self, point: DVec3, f: f64, mut take: impl FnMut(&Playing<'a>, Complex)) {
+    /// Tous les trajets du son jusqu'à un point : le direct de chaque enceinte, puis ses réflexions.
+    pub fn routes(&self, point: DVec3) -> Vec<Route> {
         let speed = self.atmosphere.speed_of_sound();
         let sides = self.sides_s(point);
-        for (group, radiators) in self.groups.iter().zip(self.radiators(f)) {
-            let turn = match self.phase {
-                Phase::Real => Complex { re: 1.0, im: 0.0 },
-                _ => late(f, self.start_s(group, &sides) - group.first_s(point, speed)).scaled(group.sign()),
-            };
-            for (p, r) in group.playing.iter().zip(radiators) {
-                take(p, r.pressure(point).times(turn));
+        let mut out = Vec::new();
+        for (group, g) in self.groups.iter().enumerate() {
+            let moved = if self.phase == Phase::Real { 0.0 } else { self.start_s(g, &sides) - g.first_s(point, speed) };
+            for (source, p) in g.playing.iter().enumerate() {
+                out.push(Route { group, source, from: p.source.origin, at_s: p.arrival_s(point, speed) + moved, path: None });
+                if let Some(r) = self.reflections {
+                    r.paths(p.source.origin, point, speed, |path| {
+                        out.push(Route { group, source, from: path.image, at_s: p.arrival_s(path.toward, speed) + moved, path: Some(path) });
+                    });
+                }
             }
         }
+        out
     }
 
-    /// Instant où le son de chaque enceinte arrive en un point, s, retard compris. En phase
-    /// idéale, chaque groupe commence à l'heure de son côté.
-    pub fn arrivals_s(&self, point: DVec3) -> impl Iterator<Item = (&Playing<'a>, f64)> {
+    /// Ce que chaque trajet apporte à une fréquence, `routes` venant du même point. En phase
+    /// idéale, chaque groupe y arrive à l'heure de son côté, dans la même polarité.
+    pub fn each_pressure(&self, point: DVec3, routes: &[Route], f: f64, mut take: impl FnMut(&Route, &Playing<'a>, Complex)) {
         let speed = self.atmosphere.speed_of_sound();
         let sides = self.sides_s(point);
-        self.groups.iter().flat_map(move |g| {
-            let moved = if self.phase == Phase::Real { 0.0 } else { self.start_s(g, &sides) - g.first_s(point, speed) };
-            g.playing.iter().map(move |p| (p, p.arrival_s(point, speed) + moved))
-        })
+        let radiators = self.radiators(f);
+        let reactions = self.reflections.map(|r| r.reactions(f)).unwrap_or_default();
+        let turns: Vec<Complex> = self
+            .groups
+            .iter()
+            .map(|group| match self.phase {
+                Phase::Real => Complex { re: 1.0, im: 0.0 },
+                _ => late(f, self.start_s(group, &sides) - group.first_s(point, speed)).scaled(group.sign()),
+            })
+            .collect();
+        for route in routes {
+            let (radiator, playing) = (&radiators[route.group][route.source], &self.groups[route.group].playing[route.source]);
+            let p = match &route.path {
+                None => radiator.pressure(point),
+                Some(path) => reflected(radiator, path, playing.source.origin, &reactions, f, speed),
+            };
+            take(route, playing, p.times(turns[route.group]));
+        }
     }
 
     /// Quand chaque côté arrive en un point, s : le temps de trajet depuis son enceinte la plus
@@ -266,27 +328,73 @@ impl<'a> Field<'a> {
 
     /// Niveau en chaque point, dB, énergie moyennée sur les fréquences données.
     pub fn levels_db(&self, points: &[DVec3], lines: &[f64]) -> Vec<f64> {
-        let radiators: Vec<_> = lines.iter().map(|&f| (f, self.radiators(f))).collect();
+        let speed = self.atmosphere.speed_of_sound();
+        let reactions = |f| self.reflections.map(|r| r.reactions(f)).unwrap_or_default();
+        let radiators: Vec<_> = lines.iter().map(|&f| (f, self.radiators(f), reactions(f))).collect();
+        // Par fréquence : son rang dans le calcul d'ondes.
+        let covered: Vec<Option<usize>> = lines.iter().map(|f| self.waves?.lines_hz().iter().position(|l| (l / f - 1.0).abs() < 1e-9)).collect();
         let at = |p: DVec3| -> f64 {
+            let waves = self.waves.filter(|_| covered.iter().any(Option::is_some)).and_then(|w| w.at(p));
+            if let Some((w, true)) = waves.as_ref().map(|w| (w, covered.iter().all(Option::is_some))) {
+                return to_db(covered.iter().flatten().map(|i| w[*i].norm_sqr()).sum::<f64>() / lines.len() as f64);
+            }
             let sides = self.sides_s(p);
+            // Par groupe : l'enceinte et son trajet. Les mêmes à toutes les fréquences.
+            let paths: Vec<Vec<(usize, Path)>> = self.reflections.map_or_else(Vec::new, |r| {
+                let of = |g: &Group| {
+                    let mut out = Vec::new();
+                    for (i, one) in g.playing.iter().enumerate() {
+                        r.paths(one.source.origin, p, speed, |path| out.push((i, path)));
+                    }
+                    // Par suite de plans, pour les sommer ensemble.
+                    out.sort_by_key(|(_, path)| path.way);
+                    out
+                };
+                self.groups.iter().map(of).collect()
+            });
             let total: f64 = radiators
                 .iter()
-                .map(|(f, groups)| {
-                    // `together` : l'amplitude de ce qui s'ajoute toujours en phase au reste.
+                .zip(&covered)
+                .map(|((f, groups, reactions), covered)| {
+                    if let Some((w, i)) = waves.as_ref().zip(*covered) {
+                        return w[i].norm_sqr();
+                    }
+                    // `together` : l'amplitude de ce qui s'ajoute toujours en phase au reste, et
+                    // `echoes` ses réflexions, comptées depuis cette phase.
                     let (mut all, mut together, mut energy) = (Complex::default(), 0.0, 0.0);
-                    for (group, from) in groups.iter().zip(&self.groups) {
+                    let mut echoes = Complex::default();
+                    for (i, (group, from)) in groups.iter().zip(&self.groups).enumerate() {
                         let mut sum = Complex::default();
                         group.iter().for_each(|r| sum.add(r.pressure(p)));
+                        let mut back = Complex::default();
+                        for same in paths.get(i).map_or(&[][..], Vec::as_slice).chunk_by(|a, b| a.1.way == b.1.way) {
+                            let mut one = Complex::default();
+                            same.iter().for_each(|(s, path)| one.add(reflected(&group[*s], path, from.playing[*s].source.origin, reactions, *f, speed)));
+                            energy += one.norm_sqr();
+                            back.add(one);
+                        }
+                        let size = sum.norm_sqr().sqrt();
+                        // Ramène une réflexion à la phase du son direct de son groupe.
+                        let turn = if size > 0.0 { Complex { re: sum.re / size, im: -sum.im / size } } else { Complex { re: 1.0, im: 0.0 } };
                         let side = if self.phase == Phase::Sides { from.side() } else { None };
                         match (self.phase, side) {
-                            (Phase::Real, _) => all.add(sum),
-                            (_, Some(i)) => all.add(late(*f, sides[i]).scaled(sum.norm_sqr().sqrt())),
-                            _ => together += sum.norm_sqr().sqrt(),
+                            (Phase::Real, _) => {
+                                all.add(sum);
+                                all.add(back);
+                            }
+                            (_, Some(i)) => {
+                                all.add(late(*f, sides[i]).scaled(size));
+                                all.add(back.times(turn).times(late(*f, sides[i])));
+                            }
+                            _ => {
+                                together += size;
+                                echoes.add(back.times(turn));
+                            }
                         }
                         energy += sum.norm_sqr();
                     }
-                    let (coherent, all) = (coherence(*f), all.norm_sqr().sqrt() + together);
-                    coherent * all * all + (1.0 - coherent) * energy
+                    let (coherent, all) = (coherence(*f), all.norm_sqr().sqrt() + together + echoes.re);
+                    coherent * all * all + coherent * echoes.im * echoes.im + (1.0 - coherent) * energy
                 })
                 .sum();
             to_db(total / lines.len() as f64)

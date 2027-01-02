@@ -1,5 +1,5 @@
 //! Export Ansys de la popup Bumper (`grappe_rigging::ansys`), sur le catalogue
-//! livré dans `src-tauri/assets` : équilibre, conventions de repère et cas de
+//! livré dans `pieces/sa303` : équilibre, conventions de repère et cas de
 //! référence mesuré dans Ansys.
 
 use grappe_rigging::ansys::{ansys_export, norm, AnsysLoadCase};
@@ -27,13 +27,13 @@ fn settings() -> Settings {
 
 fn catalogue() -> (RiggedSpeaker, BumperModel, BumperBarModel) {
     let speaker =
-        serde_json::from_str(include_str!("../../../src-tauri/assets/speakers/sa303-cca.json"))
+        serde_json::from_str(include_str!("../../../pieces/sa303/speakers/sa303-cca.json"))
             .unwrap();
     let bumper =
-        serde_json::from_str(include_str!("../../../src-tauri/assets/bumpers/sa303-bumper.json"))
+        serde_json::from_str(include_str!("../../../pieces/sa303/bumpers/sa303-bumper.json"))
             .unwrap();
     let bar = serde_json::from_str(include_str!(
-        "../../../src-tauri/assets/bumper-bars/sa303-bumper-bar.json"
+        "../../../pieces/sa303/bumper-bars/sa303-bumper-bar.json"
     ))
     .unwrap();
     (speaker, bumper, bar)

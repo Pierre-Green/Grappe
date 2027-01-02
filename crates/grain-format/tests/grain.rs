@@ -84,7 +84,7 @@ fn rename(mut bytes: Vec<u8>, from: &str, to: &str) -> Vec<u8> {
 #[test]
 fn every_example_packs_without_error() {
     let temp = Temp::new("exemples");
-    let folders = ["docs/grain/exemples", "grains"].map(|d| fs::read_dir(root().join(d)).unwrap());
+    let folders = ["docs/grain/exemples", "docs/grain/sa303"].map(|d| fs::read_dir(root().join(d)).unwrap());
     let folders: Vec<PathBuf> = folders.into_iter().flatten().map(|e| e.unwrap().path()).filter(|p| p.is_dir()).collect();
     assert_eq!(folders.len(), 6);
     for folder in folders {
@@ -257,7 +257,7 @@ fn missing_data_is_reported_never_filled_in() {
 
 #[test]
 fn the_same_interface_type_has_one_definition() {
-    for (folder, count) in [("grains", 6), ("docs/grain/exemples", 3)] {
+    for (folder, count) in [("docs/grain/sa303", 6), ("docs/grain/exemples", 3)] {
         let mut seen = std::collections::BTreeMap::new();
         let mut files = 0;
         for element in fs::read_dir(root().join(folder)).unwrap().map(|e| e.unwrap().path()).filter(|p| p.is_dir()) {

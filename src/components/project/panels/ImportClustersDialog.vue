@@ -23,7 +23,7 @@ function close() {
   layout.importing = null;
 }
 
-/** Projet choisi : le chemin d'un fichier, ou l'identifiant d'un brouillon. */
+/** Projet choisi : le chemin de son fichier. */
 const from = ref<string | null>(null);
 /** Fichier choisi ici, s'il n'était pas dans les récents. */
 const other = ref<string | null>(null);
@@ -34,15 +34,9 @@ const checked = ref(new Set<string>());
 const search = ref("");
 const error = ref<string | null>(null);
 
-const drafts = computed(() =>
-  project.drafts.value.filter((s) => s.clusters.length > 0 && (project.path.value || s.id !== project.scene.value?.id)),
-);
 const sources = computed(() => {
   const files = [...new Set([...(other.value ? [other.value] : []), ...project.recentFiles.value])];
-  return [
-    { label: "Fichiers", items: files.filter((p) => p !== project.path.value).map((p) => ({ id: p, name: fileName(p) })) },
-    { label: "Projets sans fichier", items: drafts.value.map((s) => ({ id: s.id, name: s.name })) },
-  ];
+  return [{ label: "Projets récents", items: files.filter((p) => p !== project.path.value).map((p) => ({ id: p, name: fileName(p) })) }];
 });
 const groups = computed(() => {
   const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -60,7 +54,7 @@ async function read(id: string) {
   checked.value = new Set();
   error.value = null;
   try {
-    const found = drafts.value.find((s) => s.id === id) ?? await api.openProjectFile(id);
+    const found = await api.openProjectFile(id);
     if (from.value === id) [clusters.value, equipment.value] = [found.clusters, found.equipment];
   } catch (e) {
     if (from.value === id) error.value = String(e);

@@ -40,8 +40,8 @@ jobs:
           done
           exit $failed
 
-  gll:
-    name: GLL en ligne
+  online:
+    name: GLL, graines et exemples en ligne
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -59,9 +59,9 @@ jobs:
         run: |
           # Lancé à la main, ou historique réécrit : rien à comparer.
           git cat-file -e "$FROM^{commit}" 2>/dev/null || exit 0
-          if git diff --quiet "$FROM" "$TO" -- gll scripts/gll.mjs; then exit 0; fi
+          if git diff --quiet "$FROM" "$TO" -- gll grains projects scripts/online.mjs; then exit 0; fi
           git sparse-checkout disable
-          node scripts/gll.mjs check
+          node scripts/online.mjs check
 
   interface:
     name: Interface

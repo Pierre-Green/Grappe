@@ -1,8 +1,9 @@
 //! Catalogue de base embarqué dans le logiciel (brief §3, §6).
 //!
-//! Enceintes, bumpers et barres ne sont plus construits en Rust mais
-//! lus depuis `src-tauri/assets/`, un fichier JSON par élément, au format exact
-//! de ceux qu'écrit l'application. Trois conséquences voulues :
+//! Targets et matériaux sont lus depuis `src-tauri/assets/`, un fichier JSON par
+//! élément, au format exact de ceux qu'écrit l'application. Les enceintes et leur
+//! accroche n'en font pas partie : elles se téléchargent (`commands::online`).
+//! Trois conséquences voulues :
 //!
 //! - un composant se conçoit dans l'éditeur puis se dépose ici, sans code ;
 //! - le format des assets est par construction celui des fichiers réels, il ne
@@ -16,12 +17,9 @@
 //! Les réglages (`Settings::default`) restent du code : ce ne sont pas des
 //! composants du catalogue mais des préférences que l'utilisateur ajuste.
 
-use grappe_acoustics::TargetGroup;
-use grappe_rigging::bumper::{BumperBarModel, BumperModel};
-use grappe_core::cabinet::CabinetModel;
+use grappe_acoustics::{Material, TargetGroup};
 #[cfg(test)]
 use grappe_rigging::settings::Settings;
-use grappe_core::speaker::SpeakerModel;
 use serde::de::DeserializeOwned;
 
 // Tables des assets embarqués, produites par `build.rs` à partir du contenu
@@ -55,16 +53,33 @@ fn parse_assets<T: DeserializeOwned>(assets: &[(&str, &str)], kind: &str) -> Vec
         .collect()
 }
 
-pub fn builtin_speakers() -> Vec<Builtin<SpeakerModel>> {
-    parse_assets(&SPEAKER_ASSETS, "speakers")
-}
+/// La SA303, telle que `pieces/sa303` la décrit : l'application ne la livre pas, des tests s'en
+/// servent.
+#[cfg(test)]
+pub mod sa303 {
+    use grappe_core::speaker::SpeakerModel;
+    use grappe_rigging::bumper::{BumperBarModel, BumperModel};
+    use std::path::PathBuf;
 
-pub fn builtin_bumpers() -> Vec<Builtin<BumperModel>> {
-    parse_assets(&BUMPER_ASSETS, "bumpers")
-}
+    pub fn path(file: &str) -> PathBuf {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../pieces/sa303").join(file)
+    }
 
-pub fn builtin_bumper_bars() -> Vec<Builtin<BumperBarModel>> {
-    parse_assets(&BUMPER_BAR_ASSETS, "bumper-bars")
+    pub fn read<T: serde::de::DeserializeOwned>(file: &str) -> T {
+        serde_json::from_slice(&std::fs::read(path(file)).unwrap()).unwrap()
+    }
+
+    pub fn speakers() -> Vec<SpeakerModel> {
+        ["cca", "isophase"].map(|n| read(&format!("speakers/sa303-{n}.json"))).into()
+    }
+
+    pub fn bumpers() -> Vec<BumperModel> {
+        vec![read("bumpers/sa303-bumper.json")]
+    }
+
+    pub fn bars() -> Vec<BumperBarModel> {
+        vec![read("bumper-bars/sa303-bumper-bar.json")]
+    }
 }
 
 /// Les grappes du projet qui sert au dimensionnement.
@@ -74,23 +89,17 @@ pub fn sizing_clusters() -> Vec<grappe_rigging::cluster::Cluster> {
     grappe_core::project::read_scene(raw, "Dimensionnement").unwrap().clusters
 }
 
-/// Les fichiers des dossiers d'enceinte livrés, par chemin : `<fiche>/speaker.json`,
-/// `<fiche>/measurements/…`.
-pub fn speaker_data_files() -> &'static [(&'static str, &'static [u8])] {
-    &SPEAKER_DATA_ASSETS
-}
-
 pub fn builtin_targets() -> Vec<Builtin<TargetGroup>> {
     parse_assets(&TARGET_ASSETS, "targets")
 }
 
-pub fn builtin_cabinets() -> Vec<Builtin<CabinetModel>> {
-    parse_assets(&CABINET_ASSETS, "cabinets")
+pub fn builtin_materials() -> Vec<Builtin<Material>> {
+    parse_assets(&MATERIAL_ASSETS, "materials")
 }
 
 // Perçage de référence de l'accastillage SA303. Il ne sert plus à construire
-// l'enceinte — c'est l'asset qui fait foi — mais à le vérifier : un test
-// confronte la grille livrée à ces deux arcs, donc une faute de frappe dans le
+// l'enceinte — c'est sa fiche qui fait foi — mais à le vérifier : un test
+// confronte la grille de la fiche à ces deux arcs, donc une faute de frappe dans le
 // JSON ne peut pas passer.
 /// Trous de réglage d'orientation percés sur l'arc court, c'est-à-dire la
 /// couronne intérieure (rayon `radius − delta`). C'est cette liste que la
@@ -132,9 +141,9 @@ fn dump_catalogue_load_table() {
     use grappe_rigging::checks::{check_bar, utilization, SandwichSpec};
     use grappe_rigging::compute_cluster;
 
-    let speakers: Vec<_> = builtin_speakers().into_iter().map(|b| b.model.rigging()).collect();
-    let bumpers: Vec<_> = builtin_bumpers().into_iter().map(|b| b.model).collect();
-    let bars: Vec<_> = builtin_bumper_bars().into_iter().map(|b| b.model).collect();
+    let speakers: Vec<_> = sa303::speakers().iter().map(|s| s.rigging()).collect();
+    let bumpers = sa303::bumpers();
+    let bars = sa303::bars();
     let clusters = sizing_clusters();
     let settings = Settings::default();
     let spec = SandwichSpec::new(&speakers[0].mechanical.hardware.unwrap(), settings.safety_factor);
@@ -259,9 +268,9 @@ fn dump_catalogue_load_table() {
 fn dump_audit_export_file() {
     use grappe_rigging::export::build_audit_export;
 
-    let speakers: Vec<_> = builtin_speakers().into_iter().map(|b| b.model.rigging()).collect();
-    let bumpers: Vec<_> = builtin_bumpers().into_iter().map(|b| b.model).collect();
-    let bars: Vec<_> = builtin_bumper_bars().into_iter().map(|b| b.model).collect();
+    let speakers: Vec<_> = sa303::speakers().iter().map(|s| s.rigging()).collect();
+    let bumpers = sa303::bumpers();
+    let bars = sa303::bars();
     let clusters = sizing_clusters();
     let settings = Settings::default();
 

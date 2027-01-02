@@ -17,6 +17,10 @@ export const shortHz = (f: number) => (f < 1000 ? `${f}` : `${String(f / 1000).r
 
 export const formatKg = (v: number) => `${Math.round(v).toLocaleString("fr-FR")} kg`;
 
+/** Taille d'un fichier : « 0,7 Mo », « 11 Mo ». */
+export const formatMegabytes = (bytes: number) =>
+  `${Math.max(0.1, bytes / 1e6).toLocaleString("fr", { maximumFractionDigits: bytes < 1e7 ? 1 : 0 })} Mo`;
+
 export const formatPercent = (ratio: number) => `${Math.round(ratio * 100)} %`;
 
 /** Minutes et secondes : « 3:07 ». */

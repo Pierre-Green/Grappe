@@ -16,7 +16,7 @@ use std::sync::Arc;
 const SPEED: f64 = 343.2;
 
 fn speaker() -> SpeakerModel {
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../src-tauri/assets/speakers/sa303-isophase.json");
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../pieces/sa303/speakers/sa303-isophase.json");
     serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap()
 }
 

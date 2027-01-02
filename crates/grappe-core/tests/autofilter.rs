@@ -17,9 +17,11 @@ use grappe_core::speaker::SpeakerModel;
 
 macro_rules! asset {
     ($path:literal) => {
-        serde_json::from_str(include_str!(concat!("../../../src-tauri/assets/", $path))).unwrap()
+        serde_json::from_str(include_str!(concat!("../../../", $path))).unwrap()
     };
 }
+
+static NO_SHAPES: std::sync::OnceLock<grappe_core::shape::ShapeLibrary> = std::sync::OnceLock::new();
 
 struct Catalog {
     speakers: Vec<SpeakerModel>,
@@ -45,15 +47,15 @@ impl Catalog {
             "bumperModelId": "sa303-bumper", "bumperHeight": 9500.0
         }))
         .unwrap();
-        let speakers: Vec<SpeakerModel> = vec![asset!("speakers/sa303-isophase.json"), asset!("speakers/sa303-cca.json")];
+        let speakers: Vec<SpeakerModel> = vec![asset!("pieces/sa303/speakers/sa303-isophase.json"), asset!("pieces/sa303/speakers/sa303-cca.json")];
         Self {
             balloons: common::balloons(&speakers, &[]),
             speakers,
-            bumpers: vec![asset!("bumpers/sa303-bumper.json")],
-            bars: vec![asset!("bumper-bars/sa303-bumper-bar.json")],
+            bumpers: vec![asset!("pieces/sa303/bumpers/sa303-bumper.json")],
+            bars: vec![asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json")],
             clusters: vec![cluster],
             settings: Settings::default(),
-            targets: vec![asset!("targets/techno.json")],
+            targets: vec![asset!("src-tauri/assets/targets/techno.json")],
         }
     }
     fn ctx(&self) -> PredictionContext<'_> {
@@ -66,6 +68,9 @@ impl Catalog {
             targets: &self.targets,
             cabinets: &[],
             balloons: &self.balloons,
+            materials: &[],
+            shapes: NO_SHAPES.get_or_init(Default::default),
+            waves: None,
         }
     }
 }
@@ -81,6 +86,7 @@ fn surface(id: &str, role: SurfaceRole, x: f64, z: f64, incline: f64, length: f6
 
 fn scene() -> Scene {
     Scene {
+        ground_material_id: None, waves: false,
         clusters: vec![],
         equipment: Default::default(),
         layers: Vec::new(),

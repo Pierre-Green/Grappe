@@ -36,11 +36,11 @@ fn interfaces<'a>(element: &'a Value, prefix: &'a str) -> Vec<&'a Value> {
 
 #[test]
 fn the_box_has_the_dimensions_of_both_shipped_sheets() {
-    let grain = load("grains/sa303/element.json");
+    let grain = load("docs/grain/sa303/sa303/element.json");
     let bottom = interfaces(&grain, "bottom")[0];
     let top = interfaces(&grain, "top")[0];
     for name in ["isophase", "cca"] {
-        let sheet = load(&format!("src-tauri/assets/speakers/sa303-{name}.json"));
+        let sheet = load(&format!("pieces/sa303/speakers/sa303-{name}.json"));
         let mut read = BTreeSet::new();
         let mut same = |core: &str, v: &Value, path: &str, convert: fn(f64) -> f64| {
             assert_eq!(convert(at(v, path)).to_bits(), at(&sheet, core).to_bits(), "{name} {core}");
@@ -106,8 +106,8 @@ fn the_box_has_the_dimensions_of_both_shipped_sheets() {
 
 #[test]
 fn the_hardware_is_the_same() {
-    let hardware = &load("src-tauri/assets/speakers/sa303-isophase.json")["hardware"];
-    let kind = load("grains/sa303/interfaces/sa303.rigging.v1.json");
+    let hardware = &load("pieces/sa303/speakers/sa303-isophase.json")["hardware"];
+    let kind = load("docs/grain/sa303/sa303/interfaces/sa303.rigging.v1.json");
     assert_eq!(mm(at(&kind, "/pins/0/diameter_m")), at(hardware, "/pin/diameter"));
     assert_eq!(at(&kind, "/pins/0/net_section_ratio"), at(hardware, "/pin/netSection"));
     assert_eq!(at(&kind, "/materials/pin/ultimate_strength_pa") / 1e6, at(hardware, "/pin/ultimate"));
@@ -118,8 +118,8 @@ fn the_hardware_is_the_same() {
 
 #[test]
 fn the_bumper_and_its_bar_have_the_shipped_holes() {
-    let sheet = load("src-tauri/assets/bumpers/sa303-bumper.json");
-    let grain = load("grains/sa303-bumper/element.json");
+    let sheet = load("pieces/sa303/bumpers/sa303-bumper.json");
+    let grain = load("docs/grain/sa303/sa303-bumper/element.json");
     assert_eq!(grain["mechanical"]["mass_kg"], sheet["cad"]["massKg"]);
     let cad = |i: usize, offset: &str| at(&sheet["cad"], &format!("/cgMm/{i}")) - at(&sheet["cad"], offset);
     assert!((-mm(at(&grain, "/mechanical/cog_m/0")) - cad(1, "/yOffsetMm")).abs() < 1e-6);
@@ -139,8 +139,8 @@ fn the_bumper_and_its_bar_have_the_shipped_holes() {
     let links = &sheet["rigging"]["barLinkHoles"];
     let link_holes = &interfaces(&grain, "bar")[0]["joint_parameters"]["link_holes_m"];
 
-    let bar_sheet = load("src-tauri/assets/bumper-bars/sa303-bumper-bar.json");
-    let bar = load("grains/sa303-bumper-bar/element.json");
+    let bar_sheet = load("pieces/sa303/bumper-bars/sa303-bumper-bar.json");
+    let bar = load("docs/grain/sa303/sa303-bumper-bar/element.json");
     assert_eq!(bar["mechanical"]["mass_kg"], bar_sheet["mass"]["massKg"]);
     same_point(&bar_sheet["mass"]["cgMm"], &bar["mechanical"]["cog_m"]);
     let pins = &interfaces(&bar, "bumper")[0]["joint_parameters"]["link_pins_m"];

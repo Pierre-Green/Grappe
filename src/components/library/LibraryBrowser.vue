@@ -14,11 +14,11 @@ import { api } from "@/lib/api";
 import type { MenuItem } from "@/lib/menu";
 import type { SingleSource } from "@/lib/sources";
 import type { Cluster, Compartment, GllContent, GllWanted, PartKey } from "@/lib/types";
-import { useOnlineGll, useOnlineGllSync } from "@/composables/useOnlineGll";
+import { useOnline, useOnlineSync } from "@/composables/useOnline";
 import GllDialog from "@/components/common/GllDialog.vue";
 import ImportPartsDialog from "./ImportPartsDialog.vue";
 import NewPartDialog from "./NewPartDialog.vue";
-import OnlineGllDialog from "./OnlineGllDialog.vue";
+import OnlineDialog from "./OnlineDialog.vue";
 import SendPartsDialog from "./SendPartsDialog.vue";
 import { useParts, type Part } from "./useParts";
 
@@ -43,9 +43,11 @@ function showOnline(late = false) {
   updates.value = late;
   online.value = true;
 }
-const { outdated, refresh } = useOnlineGll();
-useOnlineGllSync();
+const { outdated, refresh } = useOnline();
+useOnlineSync();
 const loaded = ref(false);
+/** Rien à monter ni à poser : Grappe ne livre aucune enceinte. */
+const empty = computed(() => [...sources.value, ...rigging.value].every((g) => g.parts.length === 0) && !props.clusters?.length);
 
 type Entry = { key: string; name: string; hint: string; words: string } & ({ cluster: Cluster; part?: undefined } | { part: Part; cluster?: undefined });
 interface Family { id: string; label: string; entries: Entry[]; empty: string }
@@ -190,7 +192,7 @@ onMounted(async () => {
   await library.load();
   loaded.value = true;
 });
-defineExpose({ pick: library.pick, showOnline, receive: (path: string) => (importing.value = path) });
+defineExpose({ pick: library.pick, showOnline, receive: (path: string) => (importing.value = { path }) });
 </script>
 
 <template>
@@ -211,8 +213,8 @@ defineExpose({ pick: library.pick, showOnline, receive: (path: string) => (impor
       <div class="flex gap-2">
         <Input v-model="search" type="search" :placeholder="adding ? 'Chercher partout : 12u, 60m, CCA…' : 'Chercher une pièce'" aria-label="Chercher dans la bibliothèque" class="flex-1" />
         <Button variant="outline" title="Des pièces (.grain) ou un GLL d'EASE" @click="library.pick">Importer…</Button>
-        <Button variant="outline" title="Les GLL des constructeurs, à télécharger" @click="showOnline()">
-          GLL en ligne<span v-if="outdated.length > 0" class="rounded-full bg-primary px-1.5 text-xs text-primary-foreground tabular-nums" :title="`${outdated.length} à mettre à jour`">{{ outdated.length }}</span>
+        <Button variant="outline" title="Les GLL des constructeurs et les graines, en ligne" @click="showOnline()">
+          Télécharger…<span v-if="outdated.length > 0" class="rounded-full bg-primary px-1.5 text-xs text-primary-foreground tabular-nums" :title="`${outdated.length} à mettre à jour`">{{ outdated.length }}</span>
         </Button>
         <Button variant="outline" @click="creating = true">Nouvelle pièce</Button>
       </div>
@@ -233,7 +235,11 @@ defineExpose({ pick: library.pick, showOnline, receive: (path: string) => (impor
             <SourceThumbnail :target="targets.get(item.id)!" @click="selectedKey = item.id" @dblclick="activate(item.id)" />
           </template>
         </GroupedList>
-        <p v-if="loaded && entries.length === 0 && (searching || !shelf)" class="px-2 py-4 text-xs text-muted-foreground">Rien ne correspond.</p>
+        <div v-if="loaded && empty" class="flex flex-col items-center gap-3 px-6 py-12 text-center text-sm text-muted-foreground">
+          <p>Ta bibliothèque est vide. Télécharge des enceintes, importe un fichier, ou pars d'une nouvelle pièce.</p>
+          <Button @click="showOnline()">Télécharger des pièces</Button>
+        </div>
+        <p v-else-if="loaded && entries.length === 0 && (searching || !shelf)" class="px-2 py-4 text-xs text-muted-foreground">Rien ne correspond.</p>
       </div>
       <div v-if="adding && !search" class="flex flex-wrap items-center gap-2">
         <Button v-if="type !== 'stacked'" size="sm" variant="outline" @click="emit('create', 'flown', true)">Monter une grappe</Button>
@@ -260,8 +266,8 @@ defineExpose({ pick: library.pick, showOnline, receive: (path: string) => (impor
 
     <NewPartDialog v-model:open="creating" @created="created" />
     <SendPartsDialog :part="sending" :others="library.others.value" :bar="library.bar.value?.name" @close="sending = null" @sent="library.sent" />
-    <OnlineGllDialog v-model:open="online" :updates="updates" @opened="gll = $event" />
+    <OnlineDialog v-model:open="online" :updates="updates" @gll="gll = $event" @grain="importing = $event" />
     <GllDialog v-model:content="gll" several :take="takeGll" />
-    <ImportPartsDialog v-model:path="importing" @imported="library.imported" />
+    <ImportPartsDialog v-model:file="importing" @imported="library.imported" />
   </div>
 </template>

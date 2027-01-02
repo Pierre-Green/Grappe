@@ -15,13 +15,13 @@ use std::io::Cursor;
 
 macro_rules! asset {
     ($path:literal) => {
-        serde_json::from_str(include_str!(concat!("../../../src-tauri/assets/", $path))).unwrap()
+        serde_json::from_str(include_str!(concat!("../../../", $path))).unwrap()
     };
 }
 const MESH: &[u8] = b"un modele 3D";
 const SETS: [(&str, &[u8]); 2] = [
-    ("guide-isophase-vertical", include_bytes!("../../../src-tauri/assets/speaker-data/sa303-isophase/measurements/guide-isophase-vertical.set")),
-    ("guide-isophase-horizontal", include_bytes!("../../../src-tauri/assets/speaker-data/sa303-isophase/measurements/guide-isophase-horizontal.set")),
+    ("guide-isophase-vertical", include_bytes!("../../../pieces/sa303/speaker-data/sa303-isophase/measurements/guide-isophase-vertical.set")),
+    ("guide-isophase-horizontal", include_bytes!("../../../pieces/sa303/speaker-data/sa303-isophase/measurements/guide-isophase-horizontal.set")),
 ];
 
 fn key(kind: Family, id: &str) -> Key {
@@ -29,19 +29,19 @@ fn key(kind: Family, id: &str) -> Key {
 }
 
 fn library() -> Equipment {
-    let mut speaker: SpeakerModel = asset!("speakers/sa303-isophase.json");
+    let mut speaker: SpeakerModel = asset!("pieces/sa303/speakers/sa303-isophase.json");
     (speaker.id, speaker.name) = ("a-moi".into(), "À moi".into());
     speaker.compatible_below[0].speaker_model_id = "a-moi".into();
-    let mut bumper: BumperModel = asset!("bumpers/sa303-bumper.json");
+    let mut bumper: BumperModel = asset!("pieces/sa303/bumpers/sa303-bumper.json");
     bumper.id = "mon-bumper".into();
     bumper.compatible_speakers[0].speaker_model_id = "a-moi".into();
     bumper.bumper_bar_id = Some("ma-barre".into());
-    let mut bar: BumperBarModel = asset!("bumper-bars/sa303-bumper-bar.json");
+    let mut bar: BumperBarModel = asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json");
     (bar.id, bar.compatible_bumpers) = ("ma-barre".into(), vec![]);
     Equipment {
-        speakers: vec![speaker, asset!("speakers/sa303-cca.json")],
-        bumpers: vec![bumper, asset!("bumpers/sa303-bumper.json")],
-        bumper_bars: vec![asset!("bumper-bars/sa303-bumper-bar.json"), bar],
+        speakers: vec![speaker, asset!("pieces/sa303/speakers/sa303-cca.json")],
+        bumpers: vec![bumper, asset!("pieces/sa303/bumpers/sa303-bumper.json")],
+        bumper_bars: vec![asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json"), bar],
         ..Default::default()
     }
 }
@@ -50,7 +50,7 @@ fn folder(id: &str) -> Result<Option<Folder>, String> {
     if id != "a-moi" {
         return Ok(None);
     }
-    let mut data: SpeakerData = asset!("speaker-data/sa303-isophase/speaker.json");
+    let mut data: SpeakerData = asset!("pieces/sa303/speaker-data/sa303-isophase/speaker.json");
     data.speaker_id = id.into();
     let sets = SETS.iter().map(|(id, bytes)| (id.to_string(), fingerprint(bytes))).collect::<BTreeMap<_, _>>();
     Ok(Some(Folder { data, sets, mesh: Some(EmbeddedMesh { source: fingerprint(MESH), light: None }), balloons: None }))
@@ -85,21 +85,21 @@ fn a_sent_part_arrives_whole() {
 /// Son et accroche ensemble : la SA303 entière, avec son vrai modèle 3D.
 #[test]
 fn a_whole_system_fits_in_one_grain() {
-    let glb: &[u8] = include_bytes!("../../../src-tauri/assets/speaker-data/shared/sa303-2.glb");
+    let glb: &[u8] = include_bytes!("../../../pieces/sa303/speaker-data/shared/sa303-2.glb");
     let sets = [
         ("sa303-isophase", "guide-isophase-vertical", SETS[0].1),
         ("sa303-isophase", "guide-isophase-horizontal", SETS[1].1),
-        ("sa303-cca", "guide-20deg-vertical", include_bytes!("../../../src-tauri/assets/speaker-data/sa303-cca/measurements/guide-20deg-vertical.set")),
-        ("sa303-cca", "guide-isophase-horizontal", include_bytes!("../../../src-tauri/assets/speaker-data/sa303-cca/measurements/guide-isophase-horizontal.set")),
+        ("sa303-cca", "guide-20deg-vertical", include_bytes!("../../../pieces/sa303/speaker-data/sa303-cca/measurements/guide-20deg-vertical.set")),
+        ("sa303-cca", "guide-isophase-horizontal", include_bytes!("../../../pieces/sa303/speaker-data/sa303-cca/measurements/guide-isophase-horizontal.set")),
     ];
     let shipped = Equipment {
-        speakers: vec![asset!("speakers/sa303-isophase.json"), asset!("speakers/sa303-cca.json")],
-        bumpers: vec![asset!("bumpers/sa303-bumper.json")],
-        bumper_bars: vec![asset!("bumper-bars/sa303-bumper-bar.json")],
+        speakers: vec![asset!("pieces/sa303/speakers/sa303-isophase.json"), asset!("pieces/sa303/speakers/sa303-cca.json")],
+        bumpers: vec![asset!("pieces/sa303/bumpers/sa303-bumper.json")],
+        bumper_bars: vec![asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json")],
         ..Default::default()
     };
     let folder = |id: &str| {
-        let data: SpeakerData = if id == "sa303-cca" { asset!("speaker-data/sa303-cca/speaker.json") } else { asset!("speaker-data/sa303-isophase/speaker.json") };
+        let data: SpeakerData = if id == "sa303-cca" { asset!("pieces/sa303/speaker-data/sa303-cca/speaker.json") } else { asset!("pieces/sa303/speaker-data/sa303-isophase/speaker.json") };
         let sets = sets.iter().filter(|s| s.0 == id).map(|s| (s.1.to_string(), fingerprint(s.2))).collect();
         Ok(Some(Folder { data, sets, mesh: Some(EmbeddedMesh { source: fingerprint(glb), light: None }), balloons: None }))
     };

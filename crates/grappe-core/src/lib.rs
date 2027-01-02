@@ -21,6 +21,7 @@ pub mod parts;
 pub mod prediction;
 pub mod project;
 pub mod scene;
+pub mod shape;
 pub mod sound;
 pub mod speaker;
 pub mod view;

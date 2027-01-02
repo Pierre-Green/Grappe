@@ -123,6 +123,32 @@ fn too_close(scene: &SoundScene, audience: &[DVec3]) -> Vec<String> {
     out
 }
 
+/// Ce que le calcul renvoie, et ce qu'il laisse de côté.
+fn reflections(scene: &SoundScene) -> Vec<String> {
+    let r = &scene.reflections;
+    if r.is_empty() {
+        return vec!["Champ direct seul : ni réflexion, ni masquage par un obstacle ou un balcon.".into()];
+    }
+    let ground = r.ground().map(|m| format!("le sol ({}), plat à l'altitude 0", m.name));
+    let faces = (r.faces() > 0).then(|| match r.faces() {
+        1 => "une face d'objet 3D".to_string(),
+        n => format!("{n} faces d'objets 3D"),
+    });
+    let listed = ground.into_iter().chain(faces).collect::<Vec<_>>().join(" et ");
+    let mut out = vec![
+        format!("Premières réflexions : {listed}. Un rebond, ou deux si l'un est au sol. Les surfaces ne renvoient rien, et la réverbération n'est pas calculée."),
+        "Sous 160 Hz, une réflexion s'ajoute avec sa phase ; au-dessus de 320 Hz, en énergie : ses creux et ses bosses ne se voient pas sur la carte, mais s'entendent à l'écoute.".into(),
+        "L'autofilter et les gains proposés ne regardent que le son direct.".into(),
+    ];
+    if r.faces() > 0 {
+        out.push("Un objet 3D arrête les réflexions qui le croisent, mais pas le son direct, sauf par le calcul d'ondes. Ses faces de moins de 1 m² ne comptent pas.".into());
+    }
+    if r.dropped > 0 {
+        out.push(format!("{} petites faces d'objets 3D laissées de côté : le calcul garde les {} plus grandes.", r.dropped, super::reflection::MAX_FACES));
+    }
+    out
+}
+
 fn assumptions(scene: &SoundScene, audience: &[DVec3]) -> Vec<String> {
     let mut out: Vec<String> = scene.problems.iter().map(|p| format!("Données ignorées, {p}")).collect();
     for model in &scene.playing {
@@ -151,8 +177,11 @@ fn assumptions(scene: &SoundScene, audience: &[DVec3]) -> Vec<String> {
         let list = lows.iter().map(f64::to_string).collect::<Vec<_>>().join(", ");
         out.push(format!("Grave des enceintes à guide coupé à la limite de leur fiche ({list} Hz, −6 dB), à 24 dB par octave : pente et phase supposées (Linkwitz-Riley)."));
     }
+    out.extend(reflections(scene));
+    if let Some(w) = scene.usable_waves() {
+        out.extend(super::waves::assumptions(w));
+    }
     out.extend([
-        "Champ direct seul : ni réflexion, ni masquage par un obstacle ou un balcon.",
         "Niveaux relatifs : la sensibilité et le SPL max de l'enceinte ne sont pas mesurés.",
     ]
     .map(String::from));
@@ -180,7 +209,7 @@ fn assumptions(scene: &SoundScene, audience: &[DVec3]) -> Vec<String> {
 }
 
 /// Plan vertical dans l'axe d'une grappe, assez grand pour contenir la scène.
-fn slice_plane(array: &PlacedSystem, scene: &SoundScene) -> Surface {
+pub(crate) fn slice_plane(array: &PlacedSystem, scene: &SoundScene) -> Surface {
     const MARGIN_M: f64 = 3.0;
     let (sa, ca) = array.azimuth_deg.to_radians().sin_cos();
     let ahead = DVec3::new(ca, sa, 0.0);

@@ -30,4 +30,8 @@ app.config.warnHandler = (msg, _instance, trace) => {
   console.warn(`[Vue warn]: ${msg}${trace}`);
 };
 
+// Un canvas ne se redessine pas quand la police arrive : les étiquettes des vues 3D
+// garderaient celle de secours. Elle est dans l'application, l'attente est brève.
+await document.fonts.load("600 28px 'Geist Variable'", "A").catch(console.warn);
+
 app.use(createPinia()).use(router).use(VueKonva).mount("#app");

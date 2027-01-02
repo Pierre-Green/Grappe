@@ -2,7 +2,7 @@
 
 use super::library::announce;
 use super::project::{destination, has_extension, name_of};
-use super::editor;
+use super::{editor, online};
 use crate::persistence::{self, Entity, EntityKind};
 use crate::{equipment, speaker_files};
 use grappe_core::blank::{self, NewBar, NewBumper, NewSpeaker};
@@ -86,8 +86,11 @@ fn kind_of(family: Family) -> EntityKind {
 /// Ne change rien : montre ce que contient le fichier.
 #[tauri::command(async)]
 pub fn preview_parts(app: AppHandle, path: PathBuf) -> Result<Vec<Incoming>, String> {
-    let found = examine(&app, &path).map_err(|e| format!("« {} » ne s'ouvre pas : {e}", name_of(&path)))?;
-    Ok(found.1)
+    let (_, found) = examine(&app, &path).map_err(|e| format!("« {} » ne s'ouvre pas : {e}", name_of(&path)))?;
+    if online::recognize(&app, &path, &found)? {
+        announce(&app)?;
+    }
+    Ok(found)
 }
 
 #[tauri::command(async)]
@@ -151,6 +154,14 @@ pub fn import_parts(app: AppHandle, path: PathBuf, choices: Vec<Choice>) -> Resu
     save_all(&app, &new.cabinets)?;
     save_all(&app, &new.bumper_bars)?;
     save_all(&app, &new.bumpers)?;
+    let settled = choices.into_iter().map(|c| match c.action {
+        Action::Copy { new_id } => new_id,
+        Action::Skip | Action::Take => c.key.id,
+    });
+    // Les pièces sont là : au pire, la prochaine version ne sera pas signalée.
+    if let Err(e) = online::settled(&app, &path, settled) {
+        eprintln!("gll-online.json : {e}");
+    }
     for id in new.speakers.iter().map(|s| &s.id).chain(new.cabinets.iter().map(|c| &c.id)) {
         app.emit("speaker-data-saved", id).map_err(|e| e.to_string())?;
     }

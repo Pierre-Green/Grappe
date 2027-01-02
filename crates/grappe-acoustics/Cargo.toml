@@ -9,6 +9,7 @@ description = "Prédiction acoustique, réglage des systèmes et critères de li
 glam = { version = "0.33.7", features = ["serde"] }
 grain-format = { path = "../grain-format" }
 grappe-loudspeaker = { path = "../grappe-loudspeaker" }
+grappe-wave = { path = "../grappe-wave" }
 num-complex = "0.4"
 realfft = "3.5"
 serde = { version = "1", features = ["derive"] }

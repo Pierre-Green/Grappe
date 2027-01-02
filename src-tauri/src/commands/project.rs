@@ -1,15 +1,16 @@
 //! Les projets rangés par l'utilisateur, dans des fichiers qu'il peut envoyer.
 
-use crate::{equipment, speaker_files};
+use crate::{equipment, persistence, speaker_files};
 use grappe_core::scene::Scene;
 use grappe_core::equipment::{Difference, Equipment, Needs};
 use grappe_core::project::{self, EXTENSION};
+use serde::Serialize;
 use std::fs::File;
 use std::io::BufReader;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use tauri::ipc::{InvokeBody, Request, Response};
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 use tauri_plugin_dialog::DialogExt;
 
 /// Projet à ouvrir demandé par le système : un double clic dans le Finder.
@@ -46,10 +47,14 @@ pub async fn pick_project_destination(app: AppHandle, name: String) -> Result<Op
     destination(&app, "Enregistrer le projet", &name, "Projet", EXTENSION)
 }
 
+/// « / » et « : » séparent des dossiers.
+fn file_name(name: &str, extension: &str) -> String {
+    format!("{}.{extension}", name.replace(['/', '\\', ':'], "-"))
+}
+
 /// Demande où écrire un fichier, extension comprise. `None` si annulé.
 pub fn destination(app: &AppHandle, title: &str, name: &str, what: &str, extension: &str) -> Result<Option<PathBuf>, String> {
-    // « / » et « : » séparent des dossiers.
-    let name = format!("{}.{extension}", name.replace(['/', '\\', ':'], "-"));
+    let name = file_name(name, extension);
     let dialog = app.dialog().file().set_title(title).set_file_name(name).add_filter(what, &[extension]);
     let Some(file) = dialog.blocking_save_file() else { return Ok(None) };
     let path = file.into_path().map_err(|e| e.to_string())?;
@@ -113,6 +118,48 @@ pub fn update_equipment(app: AppHandle, mut equipment: Equipment, ids: Vec<Strin
     Ok(equipment)
 }
 
+/// Un projet d'avant, gardé par l'application faute de fichier, et le fichier qu'il a maintenant.
+#[derive(Serialize)]
+pub struct MovedDraft {
+    id: String,
+    path: PathBuf,
+}
+
+#[derive(Default, Serialize)]
+pub struct MovedDrafts {
+    files: Vec<MovedDraft>,
+    /// Ceux qui n'ont pas pu s'écrire : on réessaiera au prochain lancement.
+    problems: Vec<String>,
+}
+
+/// Un nom libre dans ce dossier : on n'écrase jamais un fichier de l'utilisateur.
+fn free(folder: &Path, name: &str) -> PathBuf {
+    let name = if name.trim().is_empty() { "Projet" } else { name.trim() };
+    let numbered = (2..).map(|n| format!("{name} {n}"));
+    std::iter::once(name.to_string()).chain(numbered).map(|n| folder.join(file_name(&n, EXTENSION))).find(|p| !p.exists()).expect("il reste un numéro")
+}
+
+/// L'application gardait les projets sans fichier. Chacun en reçoit un, dans Documents/Grappe.
+#[tauri::command(async)]
+pub fn move_drafts(app: AppHandle) -> Result<MovedDrafts, String> {
+    let mut out = MovedDrafts::default();
+    let drafts = persistence::drafts(&app)?;
+    if drafts.is_empty() {
+        return Ok(out);
+    }
+    let folder = app.path().document_dir().or_else(|_| app.path().home_dir()).map_err(|e| e.to_string())?.join("Grappe");
+    for (sheet, scene) in drafts {
+        let (id, name) = (scene.id.clone(), scene.name.clone());
+        let path = free(&folder, &name);
+        // La fiche d'origine ne bouge qu'une fois le fichier écrit.
+        match save_project_file(app.clone(), path.clone(), scene).and_then(|()| persistence::retire_draft(&app, &sheet)) {
+            Ok(()) => out.files.push(MovedDraft { id, path }),
+            Err(e) => out.problems.push(format!("« {name} » : {e}")),
+        }
+    }
+    Ok(out)
+}
+
 /// Formats lus par `src/lib/loadMesh.ts`.
 const SCENERY_EXTENSIONS: [&str; 4] = ["glb", "obj", "stl", "3mf"];
 /// Le modèle passe en entier dans la mémoire de l'interface.
@@ -150,4 +197,22 @@ pub fn store_project_file(app: AppHandle, request: Request<'_>) -> Result<String
 #[tauri::command(async)]
 pub fn read_project_file(app: AppHandle, hash: String) -> Result<Response, String> {
     equipment::get(&app, &hash)?.map(Response::new).ok_or_else(|| "ce fichier n'est plus dans le projet".into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_draft_never_takes_the_place_of_a_file() {
+        let dir = std::env::temp_dir().join(format!("grappe-libre-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(free(&dir, "Salle 1/2"), dir.join("Salle 1-2.grappe"));
+        for taken in ["Salle.grappe", "Salle 2.grappe"] {
+            std::fs::write(dir.join(taken), "").unwrap();
+        }
+        assert_eq!(free(&dir, "Salle"), dir.join("Salle 3.grappe"));
+        assert_eq!(free(&dir, " "), dir.join("Projet.grappe"));
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }

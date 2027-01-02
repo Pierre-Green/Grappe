@@ -2,7 +2,7 @@
 //! dossier de données. Un fichier qui ne correspond pas au modèle courant est
 //! une erreur de lecture, jamais une migration silencieuse.
 
-use grappe_acoustics::TargetGroup;
+use grappe_acoustics::{Material, TargetGroup};
 use grappe_core::scene::Scene;
 use grappe_rigging::bumper::{BumperBarModel, BumperModel};
 use grappe_core::cabinet::CabinetModel;
@@ -13,6 +13,7 @@ use grappe_core::sound::Sound;
 use grappe_core::speaker::SpeakerModel;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
+use crate::commands::online;
 use crate::seed::{self, Builtin};
 use crate::speaker_files;
 use std::collections::BTreeMap;
@@ -33,6 +34,7 @@ pub enum EntityKind {
     Clusters,
     Targets,
     Cabinets,
+    Materials,
     Scenes,
     Sounds,
 }
@@ -80,6 +82,9 @@ entity!(TargetGroup, Targets, "targets", "Cette target", fn check(&self) -> Resu
 });
 entity!(CabinetModel, Cabinets, "cabinets", "Cette enceinte", fn check(&self) -> Result<(), String> {
     CabinetModel::check(self)
+});
+entity!(Material, Materials, "materials", "Ce matériau", fn check(&self) -> Result<(), String> {
+    Material::check(self)
 });
 entity!(Sound, Sounds, "sounds", "Ce son", fn check(&self) -> Result<(), String> {
     Sound::check(self)
@@ -196,6 +201,7 @@ pub fn unreadable(app: &AppHandle) -> Result<Vec<Unreadable>, String> {
     of::<BumperModel>(app, &mut out)?;
     of::<BumperBarModel>(app, &mut out)?;
     of::<TargetGroup>(app, &mut out)?;
+    of::<Material>(app, &mut out)?;
     of::<Sound>(app, &mut out)?;
     Ok(out)
 }
@@ -272,11 +278,8 @@ trait ForEachBuiltin {
     fn run<T: Entity>(&mut self, items: Vec<Builtin<T>>) -> Result<(), String>;
 
     fn run_all(&mut self) -> Result<(), String> {
-        self.run(seed::builtin_speakers())?;
-        self.run(seed::builtin_bumpers())?;
-        self.run(seed::builtin_bumper_bars())?;
         self.run(seed::builtin_targets())?;
-        self.run(seed::builtin_cabinets())
+        self.run(seed::builtin_materials())
     }
 }
 
@@ -329,7 +332,8 @@ fn stale(previous: &BuiltinIds, current: &BuiltinIds, kind: EntityKind) -> Vec<S
 /// éléments livrés sont réécrits tels quels ; ceux qu'une version précédente
 /// avait installés et qui ne sont plus livrés sont retirés — et uniquement
 /// ceux-là, d'où le manifeste. Tout ce que l'utilisateur a créé est laissé
-/// intact.
+/// intact. Une famille qui n'est plus livrée du tout n'est pas parcourue : ses
+/// fiches restent, et appartiennent à l'utilisateur.
 pub fn sync_builtins(app: &AppHandle) -> Result<(), String> {
     let previous: BuiltinIds = match fs::read_to_string(builtins_manifest_path(app)?) {
         Ok(raw) => serde_json::from_str(&raw).unwrap_or_default(),
@@ -356,6 +360,12 @@ pub fn sync_builtins(app: &AppHandle) -> Result<(), String> {
         }
     }
     Sync { app, previous: &previous, current: &current }.run_all()?;
+
+    // La SA303 était livrée avec le logiciel. Elle reste là, et devient une graine téléchargée :
+    // elle se modifie, se supprime, et ses mises à jour sont signalées.
+    if contains(&previous, EntityKind::Speakers, online::FORMERLY_SHIPPED) {
+        online::adopt_shipped(app, &previous)?;
+    }
 
     let raw = serde_json::to_string_pretty(&current).map_err(|e| e.to_string())?;
     speaker_files::write_bytes(&builtins_manifest_path(app)?, raw.as_bytes())
@@ -415,6 +425,23 @@ fn give_clusters_to_projects(app: &AppHandle) -> Result<(), String> {
     fs::rename(&from, data.join(FORMER_CLUSTERS)).map_err(|e| e.to_string())
 }
 
+/// Où vont les fiches des projets sans fichier, une fois le fichier écrit : rien n'est effacé.
+const FORMER_DRAFTS: &str = "projets-sans-fichier";
+
+/// Les projets que l'application gardait faute de fichier, et leur fiche. `unreadable` signale ceux
+/// qui ne se lisent pas ; ils restent où ils sont.
+pub fn drafts(app: &AppHandle) -> Result<Vec<(PathBuf, Scene)>, String> {
+    let found = list::<Scene>(app)?;
+    found.into_iter().map(|s| Ok((entity_path::<Scene>(app, &s.id)?, s))).collect()
+}
+
+/// Ce projet a maintenant son fichier.
+pub fn retire_draft(app: &AppHandle, sheet: &Path) -> Result<(), String> {
+    let dir = data_dir(app)?.join(FORMER_DRAFTS);
+    ensure_dir(&dir)?;
+    fs::rename(sheet, dir.join(sheet.file_name().expect("une fiche a un nom"))).map_err(|e| format!("{} : {e}", sheet.display()))
+}
+
 /// Peuple le répertoire de données au premier lancement, puis installe et met à
 /// jour le catalogue de base.
 pub fn ensure_seeded(app: &AppHandle) -> Result<(), String> {
@@ -433,10 +460,13 @@ pub fn ensure_seeded(app: &AppHandle) -> Result<(), String> {
     sync_builtins(app)?;
     // Un dossier abîmé ne doit pas empêcher le logiciel de démarrer : l'éditeur
     // et la prédiction diront lequel.
-    if let Err(e) = speaker_files::install_shipped(app) {
-        eprintln!("dossiers d'enceinte livrés : {e}");
+    if let Err(e) = speaker_files::complete_library(app) {
+        eprintln!("dossiers d'enceinte : {e}");
     }
-    if let Err(e) = crate::equipment::equip_drafts(app).and_then(|()| crate::equipment::clean(app)) {
+    if let Err(e) = online::clean_downloads(app) {
+        eprintln!("graines téléchargées : {e}");
+    }
+    if let Err(e) = crate::equipment::clean(app) {
         eprintln!("matériel des projets : {e}");
     }
     Ok(())
@@ -476,7 +506,7 @@ mod tests {
     fn a_broken_file_does_not_hide_the_others() {
         let dir = std::env::temp_dir().join(format!("grappe-abimee-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
-        let good = seed::builtin_bumpers().remove(0).model;
+        let good = seed::sa303::bumpers().remove(0);
         fs::write(dir.join("bonne.json"), serde_json::to_string(&good).unwrap()).unwrap();
         fs::write(dir.join("coupée.json"), "{\"id\": \"cou").unwrap();
         fs::write(dir.join("notes.txt"), "rien").unwrap();
@@ -496,19 +526,13 @@ mod tests {
 
     /// Le perçage de couronne est déclaré par l'enceinte, plus déduit d'une
     /// parité. Ce qu'il faut vérifier n'est donc plus « chaque trou est-il du
-    /// bon côté de la parité », mais « la fiche livrée déclare-t-elle bien le
+    /// bon côté de la parité », mais « la fiche déclare-t-elle bien le
     /// perçage relevé » : c'est elle qui fait foi au calcul.
     #[test]
-    fn every_shipped_speaker_declares_the_arc_each_hole_is_drilled_on() {
+    fn every_sa303_declares_the_arc_each_hole_is_drilled_on() {
         use grappe_rigging::speaker::CrownRow;
 
-        let speakers: Vec<_> = seed::builtin_speakers()
-            .into_iter()
-            .map(|b| b.model)
-            .collect();
-        assert!(!speakers.is_empty(), "aucune enceinte livrée");
-
-        for model in &speakers {
+        for model in &seed::sa303::speakers() {
             let id = &model.id;
             let crown = &model.mechanical.crown;
 
@@ -537,18 +561,15 @@ mod tests {
     /// relit avant de l'ouvrir. Chaque grappe doit passer le solveur.
     #[test]
     fn every_cluster_of_the_sizing_project_is_buildable() {
-        fn models<T>(items: Vec<Builtin<T>>) -> Vec<T> {
-            items.into_iter().map(|b| b.model).collect()
-        }
         let clusters = seed::sizing_clusters();
         assert!(!clusters.is_empty());
-        let (speakers, bumpers) = (models(seed::builtin_speakers()), models(seed::builtin_bumpers()));
-        let speakers = grappe_core::speaker::rigging(&speakers);
-        let (bars, settings) = (models(seed::builtin_bumper_bars()), Settings::default());
+        let (bumpers, bars) = (seed::sa303::bumpers(), seed::sa303::bars());
+        let speakers = grappe_core::speaker::rigging(&seed::sa303::speakers());
+        let settings = Settings::default();
         let mut ids = std::collections::HashSet::new();
         for c in &clusters {
             assert!(ids.insert(&c.id), "deux grappes partagent l'identifiant {}", c.id);
-            let bumper = bumpers.iter().find(|b| b.id == c.bumper_model_id).expect("bumper livré");
+            let bumper = bumpers.iter().find(|b| b.id == c.bumper_model_id).expect("bumper de la SA303");
             grappe_rigging::compute_cluster(&speakers, c, &settings, bumper, &bars)
                 .unwrap_or_else(|e| panic!("« {} » : {}", c.name, e.reason));
         }
@@ -621,13 +642,14 @@ mod tests {
         // lancement suivant : une modification perdue en silence, exactement ce
         // que le brief interdit (§11.6).
         let shipped = builtin_ids();
-        let speaker = shipped[&EntityKind::Speakers].first().expect("une enceinte livrée");
-        let err = refuse_if_builtin::<SpeakerModel>(speaker)
+        let target = shipped[&EntityKind::Targets].first().expect("une target livrée");
+        let err = refuse_if_builtin::<TargetGroup>(target)
             .expect_err("un composant livré doit être refusé");
         assert!(err.contains("catalogue"), "message obtenu : {err}");
 
-        // Un identifiant inconnu du catalogue reste libre.
-        refuse_if_builtin::<SpeakerModel>("une-enceinte-a-moi").expect("id utilisateur");
+        // Un identifiant inconnu du catalogue reste libre, comme la SA303 qui n'y est plus.
+        refuse_if_builtin::<TargetGroup>("une-target-a-moi").expect("id utilisateur");
+        refuse_if_builtin::<SpeakerModel>("sa303-isophase").expect("plus livrée");
     }
 
     #[test]

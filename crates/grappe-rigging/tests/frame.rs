@@ -22,17 +22,17 @@ fn settings() -> Settings {
 
 fn speakers() -> Vec<RiggedSpeaker> {
     vec![
-        serde_json::from_str(include_str!("../../../src-tauri/assets/speakers/sa303-cca.json")).unwrap(),
-        serde_json::from_str(include_str!("../../../src-tauri/assets/speakers/sa303-isophase.json")).unwrap(),
+        serde_json::from_str(include_str!("../../../pieces/sa303/speakers/sa303-cca.json")).unwrap(),
+        serde_json::from_str(include_str!("../../../pieces/sa303/speakers/sa303-isophase.json")).unwrap(),
     ]
 }
 
 fn bumper() -> BumperModel {
-    serde_json::from_str(include_str!("../../../src-tauri/assets/bumpers/sa303-bumper.json")).unwrap()
+    serde_json::from_str(include_str!("../../../pieces/sa303/bumpers/sa303-bumper.json")).unwrap()
 }
 
 fn bar() -> BumperBarModel {
-    serde_json::from_str(include_str!("../../../src-tauri/assets/bumper-bars/sa303-bumper-bar.json")).unwrap()
+    serde_json::from_str(include_str!("../../../pieces/sa303/bumper-bars/sa303-bumper-bar.json")).unwrap()
 }
 
 fn cluster(compartment: Compartment, splays: &[f64], tilt: Option<f64>, support: RiggingSupport) -> Cluster {

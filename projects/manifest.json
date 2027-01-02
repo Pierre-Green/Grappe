@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "id": "exemple-de-salle",
+      "name": "Exemple de salle",
+      "description": "Un parterre et un gradin, deux grappes de SA303, des enceintes posées et une target. Le plus simple pour découvrir Grappe.",
+      "file": "Exemple de salle.grappe",
+      "bytes": 9125205,
+      "sha256": "803d3542d79caa707f39ece7c0d4896952e2306eff39731ad427ebbf0ca73598",
+      "speakers": [
+        "C2E ELF",
+        "SA303-CCA",
+        "SA303-ISOPHASE"
+      ]
+    },
+    {
+      "id": "salle-de-spectacle",
+      "name": "Salle de spectacle",
+      "description": "Une salle modélisée en 3D, avec scène, parterre et balcon. Sans système : à toi de le poser.",
+      "file": "Salle de spectacle.grappe",
+      "bytes": 36353,
+      "sha256": "4800a6be11e4663c619f51a15c2419754553b349fb2b20076b005508379a2087",
+      "speakers": [
+        "C2E ELF"
+      ]
+    },
+    {
+      "id": "stade",
+      "name": "Stade",
+      "description": "Un stade modélisé en 3D, avec pelouse, tribunes et scène.",
+      "file": "Stade.grappe",
+      "bytes": 36271,
+      "sha256": "afe659aab2d0d8681b8366dab1296d1b171fc59ce9a51e56412211018c9fc279",
+      "speakers": [
+        "C2E ELF"
+      ]
+    },
+    {
+      "id": "k2-ksl12-panther",
+      "name": "K2, KSL12 et Panther",
+      "description": "Trois systèmes de constructeurs dans la même salle, à gauche et à droite, pour les comparer.",
+      "file": "K2-KSL12-PANTHER.grappe",
+      "bytes": 58605540,
+      "sha256": "fb32604df13647d0427b196687516a79e90a432d509c87019eec16a34075aab0",
+      "speakers": [
+        "C2E ELF",
+        "K2 70",
+        "KSL12 Line Compression Mode",
+        "PANTHER-L"
+      ]
+    },
+    {
+      "id": "dimensionnement-accastillage-sa303",
+      "name": "Dimensionnement accastillage SA303",
+      "description": "28 grappes et stacks de SA303, sans salle, qui servent à vérifier l'accroche dans les pires cas.",
+      "file": "Dimensionnement accastillage SA303.grappe",
+      "bytes": 9107467,
+      "sha256": "8348230c3f3e7581144c91f5805d5847f2bae381b348c0b19148cccb2eb6842e",
+      "speakers": [
+        "SA303-CCA",
+        "SA303-ISOPHASE"
+      ]
+    }
+  ]
+}

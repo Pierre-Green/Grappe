@@ -21,6 +21,7 @@ files/<empreinte>     les fichiers lourds, nommés par le SHA-256 de leur conten
 | `adapters` | Adaptateurs entre deux attaches. Prévu, pas encore calculé |
 | `cabinets` | Subs et point sources posés |
 | `targets` | Groupe de targets choisi |
+| `materials` | Matériaux du sol et des modèles 3D |
 | `folders` | Mesures et modèle 3D de chaque enceinte qui en a |
 
 Un élément de `folders` :
@@ -61,10 +62,16 @@ gardant l'écart entre gauche et droite, `ideal` pour tout caler.
 raccord de son enceinte : sa `firMinHz` devient 1,5 fois cette valeur, là où ses FIR agissaient déjà.
 Sa `targetSlopeDb` est ignorée : la target dit seule la baisse avec la distance.
 
+`scene.groundMaterialId` : le matériau du sol, plat à l'altitude 0. `null` ou absent : il ne renvoie
+rien.
+
+`scene.waves` : à `true`, le grave se calcule comme une onde. Absent : non. Son résultat n'est pas
+enregistré.
+
 `scene.mics` liste les micros, des places d'écoute fixes : `id`, `name` et la position de la
 capsule `x`, `y`, `z`, en mètres.
 
-`scene.scenery` liste les modèles 3D du décor : `id`, `name`, puis
+`scene.scenery` liste les modèles 3D : `id`, `name`, puis
 
 - `file` : l'empreinte d'un GLB **allégé**, sans textures, dans l'unité et les axes du fichier
   d'origine, qui n'est pas embarqué ;
@@ -72,9 +79,23 @@ capsule `x`, `y`, `z`, en mètres.
   pour redresser un fichier dont le haut n'est pas z. Le x du fichier est ensuite tourné vers la
   gauche de la salle ;
 - `x`, `y`, `z` : milieu de l'emprise au sol et altitude du dessous, m ; `azimuthDeg` ;
-- `opacity` : de 0 à 1.
+- `opacity` : de 0 à 1 ;
+- `materialId` : son matériau, `null` ou absent pour un simple décor ;
+- `wallMm` : l'épaisseur de ses parois s'il est creux, mm ; `null` ou absent s'il est plein, et c'est
+  alors son volume qui donne l'épaisseur à chaque endroit ;
+- `enabled` : à `false`, hors du calcul ; absent : compté.
 
-Ni les uns ni les autres ne changent un niveau. Absents d'un projet d'avant.
+Un micro et un modèle sans matériau ne changent aucun niveau. Avec un matériau, les faces planes d'un
+modèle, à partir de 1 m², renvoient le son. Absents d'un projet d'avant.
+
+Un matériau porte `id`, `name`, `family`, puis
+
+- `matter` : `densityKgM3`, `thicknessMm` (l'épaisseur proposée pour une paroi), et `kind` : `solid`
+  avec `soundSpeedMS` et `lossFactor`, ou `porous` avec `flowResistivity` en Pa·s/m². `null` : matière
+  inconnue, rien ne dit ce qui traverse ;
+- `absorption` et `scattering` : six parts de 0 à 1, aux octaves de 125 Hz à 4 kHz. L'absorption
+  compte aussi ce qui traverse ;
+- `basis` : `measured`, `usual` ou `estimated`, et `note` : d'où viennent ces chiffres.
 
 `scene.layers` est la liste des calques, dans l'ordre affiché. Un calque porte `id` (celui d'une
 grappe, d'une enceinte, d'une surface, d'un micro ou d'un modèle 3D), `hidden`, `locked` et `group`. `group` vaut `null` pour

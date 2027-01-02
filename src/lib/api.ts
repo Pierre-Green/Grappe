@@ -16,6 +16,9 @@ import type {
   Release,
   PointResponse,
   TargetGroup,
+  Material,
+  Matter,
+  Wall,
   AutofilterResult,
   FilterSet,
   MeshPlacement,
@@ -43,10 +46,12 @@ import type {
   GllExisting,
   GllWanted,
   OnlineBrand,
+  ReceivedGrain,
   SpeakerData,
   SpeakerView,
   GainProposal,
   PredictionResult,
+  WavesView,
   Settings,
   SpeakerSheet,
   BumperFit,
@@ -60,6 +65,8 @@ import type {
   Difference,
   Equipment,
   EquippedScene,
+  ExampleProject,
+  MovedDrafts,
   ProjectList,
   IncomingPart,
   NewBar,
@@ -108,7 +115,7 @@ export const api = {
   downloadUpdate: () => invoke<void>("download_update"),
   /** Ferme les autres fenêtres, installe et relance. */
   installUpdate: () => invoke<void>("install_update"),
-  openLibrary: (part: "parts" | "online" | "targets" | "sounds") => invoke<void>("open_library", { part }),
+  openLibrary: (part: "parts" | "online" | "targets" | "materials" | "sounds") => invoke<void>("open_library", { part }),
   // Éditeurs, chacun dans sa fenêtre, et ce que donne la pièce telle qu'éditée.
   openEditor: (kind: PartKind, id: string) => invoke<void>("open_editor", { kind, id }),
   /** Quels bumpers se goupillent vraiment sur cette enceinte. */
@@ -166,9 +173,6 @@ export const api = {
 
   /** Fichiers du dossier de données que le logiciel ne sait pas lire. */
   listUnreadable: () => invoke<Unreadable[]>("list_unreadable"),
-  listScenes: () => invoke<EquippedScene[]>("list_scenes"),
-  saveScene: (scene: EquippedScene) => invoke<void>("save_scene", { scene }),
-  deleteScene: (id: string) => invoke<void>("delete_scene", { id }),
 
   // Fichiers projet. Les deux choix passent par la boîte du système ; `null` si annulé.
   updateProjectMenu: (list: ProjectList) => invoke<void>("update_project_menu", { list }),
@@ -177,7 +181,15 @@ export const api = {
   pickProject: () => invoke<string | null>("pick_project"),
   pickProjectDestination: (name: string) => invoke<string | null>("pick_project_destination", { name }),
   saveProjectFile: (path: string, scene: EquippedScene) => invoke<void>("save_project_file", { path, scene }),
+  /** Donne un fichier aux projets que l'application gardait sans. */
+  moveDrafts: () => invoke<MovedDrafts>("move_drafts"),
   openProjectFile: (path: string) => invoke<EquippedScene>("open_project_file", { path }),
+
+  // Projets d'exemple, en ligne. Le téléchargement dit où il en est par `example-progress`.
+  listExamples: () => invoke<ExampleProject[]>("list_examples"),
+  downloadExample: (id: string) => invoke<void>("download_example", { id }),
+  /** Écrit l'exemple téléchargé. */
+  saveExample: (path: string) => invoke<void>("save_example", { path }),
 
   // Matériel d'un projet. `extra` : celui d'un autre projet, pris avant la bibliothèque.
   equipProject: (scene: EquippedScene, extra: Equipment | null) => invoke<Equipment>("equip_project", { scene, extra }),
@@ -192,6 +204,10 @@ export const api = {
   listTargets: () => invoke<TargetGroup[]>("list_targets"),
   saveTarget: (target: TargetGroup) => invoke<void>("save_target", { target }),
   deleteTarget: (id: string) => invoke<void>("delete_target", { id }),
+  listMaterials: () => invoke<Material[]>("list_materials"),
+  saveMaterial: (material: Material) => invoke<void>("save_material", { material }),
+  deleteMaterial: (id: string) => invoke<void>("delete_material", { id }),
+  materialWall: (matter: Matter, thicknessMm: number) => invoke<Wall>("material_wall", { matter, thicknessMm }),
 
   // Morceaux à écouter. Le choix des fichiers passe par la boîte du système.
   listSounds: () => invoke<Sound[]>("list_sounds"),
@@ -220,10 +236,17 @@ export const api = {
     spacingM: number,
     sliceArrayId: string | null,
     filters: FilterSet | null,
-  ) => invoke<PredictionResult>("compute_prediction", { scene, band, spacingM, sliceArrayId, filters }),
+    waves: number | null,
+  ) => invoke<PredictionResult>("compute_prediction", { scene, band, spacingM, sliceArrayId, filters, waves }),
 
-  computePointResponse: (scene: EquippedScene, point: Point3, surfaceId: string | null, filters: FilterSet | null) =>
-    invoke<PointResponse>("compute_point_response", { scene, point, surfaceId, filters }),
+  computePointResponse: (scene: EquippedScene, point: Point3, surfaceId: string | null, filters: FilterSet | null, waves: number | null) =>
+    invoke<PointResponse>("compute_point_response", { scene, point, surfaceId, filters, waves }),
+
+  // Le grave de la même scène, calculé comme une onde : quelques secondes. Un nouvel appel
+  // arrête le précédent, qui rend alors `null`.
+  computeWaves: (scene: EquippedScene, sliceArrayId: string | null, filters: FilterSet | null) =>
+    invoke<WavesView | null>("compute_waves", { scene, sliceArrayId, filters }),
+  cancelWaves: () => invoke<void>("cancel_waves"),
 
   // Un FIR par boîte, sous les plafonds des surfaces.
   computeAutofilter: (scene: EquippedScene) => invoke<AutofilterResult>("compute_autofilter", { scene }),
@@ -244,8 +267,9 @@ export const api = {
   pickGll: () => invoke<string | null>("pick_gll"),
   openGll: (path: string) => invoke<GllContent>("open_gll", { path }),
   /** Les GLL des constructeurs, en ligne. `refresh` : relire la liste. */
-  listOnlineGll: (refresh: boolean) => invoke<OnlineBrand[]>("list_online_gll", { refresh }),
+  listOnline: (refresh: boolean) => invoke<OnlineBrand[]>("list_online", { refresh }),
   openOnlineGll: (brand: string, file: string) => invoke<GllContent>("open_online_gll", { brand, file }),
+  openOnlineGrain: (brand: string, file: string) => invoke<ReceivedGrain>("open_online_grain", { brand, file }),
   closeGll: (ticket: number) => invoke<void>("close_gll", { ticket }),
   /** Ce que la bibliothèque a déjà sous le nom de ces caisses et de ces cadres, dans le même ordre. */
   findGllExisting: (ticket: number, boxes: number[], frames: number[]) =>

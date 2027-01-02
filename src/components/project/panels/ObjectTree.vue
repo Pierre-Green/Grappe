@@ -3,8 +3,6 @@
 import { computed } from "vue";
 import { SlidersHorizontalIcon } from "@lucide/vue";
 import SaveStatus from "@/components/common/SaveStatus.vue";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { fileName } from "../composables/useProject";
 import { useProjectContext } from "../context";
 import EquipmentUpdates from "./EquipmentUpdates.vue";
@@ -23,10 +21,6 @@ const targetName = computed(() => project.catalog.targets.value.find((t) => t.id
     </div>
     <template v-if="scene">
       <p v-if="path" class="truncate text-sm" :title="path">{{ fileName(path) }}</p>
-      <template v-else>
-        <Input v-model="scene.name" aria-label="Nom du projet" />
-        <Button size="xs" variant="outline" class="self-start" @click="project.saveAs">Enregistrer dans un fichier…</Button>
-      </template>
       <button
         class="flex items-center gap-2 rounded-md px-1.5 py-1 text-left text-sm hover:bg-accent"
         :class="layers.picked.value.length > 0 ? '' : 'bg-accent text-accent-foreground'"

@@ -5,6 +5,7 @@
 use crate::equipment::{is_fingerprint, Equipment};
 use crate::layers::Layer;
 use grappe_acoustics::air::Atmosphere;
+use grappe_acoustics::material::THICKNESS_MM;
 use grappe_acoustics::matrix::Matrix;
 use grappe_acoustics::scene::{AutofilterSettings, Phase, SceneTarget, Surface};
 use grappe_acoustics::subs::SubSetup;
@@ -82,7 +83,8 @@ pub struct Mic {
     pub z: f64,
 }
 
-/// Un modèle 3D posé pour le décor : scène, pont, salle. Aucun calcul ne le lit.
+/// Un modèle 3D posé dans la salle : scène, pont, mur, bâtiment. Avec un matériau, ses grandes
+/// faces renvoient le son.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scenery {
@@ -101,6 +103,19 @@ pub struct Scenery {
     pub azimuth_deg: f64,
     /// De 0 à 1.
     pub opacity: f64,
+    /// Ce dont il est fait. `None`, comme dans un projet d'avant : un simple décor.
+    #[serde(default)]
+    pub material_id: Option<String>,
+    /// Épaisseur de ses parois s'il est creux, mm. `None` : plein, son volume dit l'épaisseur.
+    #[serde(default)]
+    pub wall_mm: Option<f64>,
+    /// `false` : hors du calcul. Absent d'un projet d'avant : compté.
+    #[serde(default = "counted")]
+    pub enabled: bool,
+}
+
+fn counted() -> bool {
+    true
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -109,6 +124,13 @@ pub struct Scene {
     pub id: String,
     pub name: String,
     pub atmosphere: Atmosphere,
+    /// Le matériau du sol, plat à `z = 0`. `None`, comme dans un projet d'avant : il ne renvoie
+    /// rien.
+    #[serde(default)]
+    pub ground_material_id: Option<String>,
+    /// Le grave se calcule comme une onde. Absent d'un projet d'avant : non.
+    #[serde(default)]
+    pub waves: bool,
     /// Absente des projets d'avant : la vraie. Un temps, un simple oui ou non, `aligned`.
     #[serde(default, alias = "aligned")]
     pub phase: Phase,
@@ -141,6 +163,13 @@ pub struct Scene {
     pub layers: Vec<Layer>,
 }
 
+impl Scenery {
+    /// Le calcul le lit : il a un matériau, et rien ne le coupe lui-même.
+    pub fn counts(&self) -> bool {
+        self.enabled && self.material_id.is_some()
+    }
+}
+
 impl Scene {
     /// Empreintes de tous les fichiers que le projet emporte.
     pub fn files(&self) -> BTreeSet<&str> {
@@ -152,6 +181,9 @@ impl Scene {
     /// Cette scène peut venir d'un fichier reçu.
     pub fn check(&self) -> Result<(), String> {
         self.equipment.check()?;
+        if let Some(wrong) = self.scenery.iter().find(|m| m.wall_mm.is_some_and(|t| !THICKNESS_MM.contains(&t))) {
+            return Err(format!("« {} » : épaisseur de paroi hors domaine", wrong.name));
+        }
         match self.scenery.iter().find(|m| !is_fingerprint(&m.file)) {
             Some(wrong) => Err(format!("empreinte invalide : « {} »", wrong.file)),
             None => Ok(()),

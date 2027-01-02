@@ -1,11 +1,10 @@
-//! Lecture et écriture des catalogues, des projets et des réglages.
+//! Lecture et écriture des catalogues et des réglages.
 
 use super::editor;
-use crate::equipment;
 use crate::persistence::{self, Entity, EntityKind};
 use crate::speaker_files;
-use grappe_acoustics::TargetGroup;
-use grappe_core::scene::Scene;
+use grappe_acoustics::material::{Matter, Wall};
+use grappe_acoustics::{Material, TargetGroup};
 use grappe_rigging::bumper::{BumperBarModel, BumperModel};
 use grappe_core::cabinet::CabinetModel;
 use grappe_rigging::settings::Settings;
@@ -68,8 +67,16 @@ list!(list_cabinets, CabinetModel);
 edit!(save_cabinet, delete_cabinet, cabinet: CabinetModel);
 list!(list_targets, TargetGroup);
 edit!(save_target, delete_target, target: TargetGroup);
+list!(list_materials, Material);
+edit!(save_material, delete_material, material: Material);
 list!(list_sounds, Sound);
 edit!(save_sound, delete_sound, sound: Sound);
+
+/// Ce que laisse passer une paroi de cette matière.
+#[tauri::command]
+pub fn material_wall(matter: Matter, thickness_mm: f64) -> Result<Wall, String> {
+    matter.wall(thickness_mm)
+}
 
 /// Copie une pièce sous un nouvel identifiant, choisi par l'interface. C'est le seul
 /// moyen de changer une pièce livrée.
@@ -117,19 +124,6 @@ pub fn duplicate_part(app: AppHandle, kind: EntityKind, id: String, copy_id: Str
 #[tauri::command(async)]
 pub fn list_unreadable(app: AppHandle) -> Result<Vec<persistence::Unreadable>, String> {
     persistence::unreadable(&app)
-}
-
-list!(list_scenes, Scene);
-
-/// Un brouillon s'enregistre avec son matériel, comme un fichier projet.
-#[tauri::command(async)]
-pub fn save_scene(app: AppHandle, scene: Scene) -> Result<(), String> {
-    persistence::save(&app, &equipment::packed(&app, scene)?)
-}
-
-#[tauri::command]
-pub fn delete_scene(app: AppHandle, id: String) -> Result<(), String> {
-    persistence::delete::<Scene>(&app, &id)
 }
 
 #[tauri::command]

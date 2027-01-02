@@ -1,0 +1,30 @@
+{
+  "id": "asphalte",
+  "name": "Asphalte",
+  "family": "ground",
+  "matter": {
+    "densityKgM3": 2300.0,
+    "thicknessMm": 100.0,
+    "kind": "solid",
+    "soundSpeedMS": 2500.0,
+    "lossFactor": 0.05
+  },
+  "absorption": [
+    0.02,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.02
+  ],
+  "scattering": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "basis": "usual",
+  "note": "Parking, place. Ordre de grandeur des tables d'acoustique. Diffusion estimée."
+}

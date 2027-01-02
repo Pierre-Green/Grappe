@@ -17,7 +17,6 @@ use grappe_rigging::bumper::BumperModel;
 use grappe_rigging::speaker::{check_joint, BelowCompatibility, SplayRange};
 use grappe_loudspeaker::{check_id, BalloonFile, Mesh, SpeakerData};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, State};
@@ -410,23 +409,14 @@ fn shelved(app: &AppHandle) -> Result<Vec<Shelved>, String> {
     Ok(speakers.chain(cabinets).chain(bumpers).collect())
 }
 
-/// Les identifiants des pièces qu'un GLL peut donner.
-pub fn part_ids(app: &AppHandle) -> Result<BTreeSet<String>, String> {
-    Ok(shelved(app)?.into_iter().map(|p| p.1).collect())
-}
-
 /// « K1 (1) », ou le premier numéro libre.
 fn numbered(name: &str, taken: impl Fn(&str) -> bool) -> String {
     (1..).map(|n| format!("{name} ({n})")).find(|n| !taken(n)).expect("il reste toujours un numéro")
 }
 
-/// La pièce de ce nom, de la même marque de préférence : l'utilisateur a pu la changer. Une
-/// pièce livrée avec le logiciel ne se remplace pas : elle ne compte pas.
+/// La pièce de ce nom, de la même marque de préférence : l'utilisateur a pu la changer.
 fn existing(library: &[Shelved], name: &str, brand: &str, bumper: bool) -> Option<Existing> {
-    let builtin = persistence::builtin_ids();
-    let same = |p: &&Shelved| {
-        (p.0 == EntityKind::Bumpers) == bumper && p.2.trim() == name.trim() && !builtin.get(&p.0).is_some_and(|ids| ids.contains(&p.1))
-    };
+    let same = |p: &&Shelved| (p.0 == EntityKind::Bumpers) == bumper && p.2.trim() == name.trim();
     let (kind, id, _, theirs) = library.iter().filter(same).min_by_key(|p| (p.3 != brand, &p.1))?;
     let copy_name = numbered(name.trim(), |n| library.iter().any(|p| p.2.trim() == n));
     Some(Existing { kind: *kind, id: id.clone(), brand: theirs.clone(), copy_name, replaceable: true })
@@ -596,14 +586,12 @@ mod tests {
         use EntityKind::{Bumpers, Speakers};
         let library = shelf(&[
             (Speakers, "a", "K1", "Autre"), (Speakers, "b", "K1", "L-Acoustics"), (Speakers, "c", "K1 (1)", "L-Acoustics"),
-            (Bumpers, "d", "K2", ""), (Speakers, "sa303-isophase", "Livrée", "Sound Agency"),
+            (Bumpers, "d", "K2", ""), (Speakers, "sa303-isophase", "SA303", "Sound Agency"),
         ]);
         let found = existing(&library, "K1", "L-Acoustics", false).unwrap();
         assert_eq!((found.id.as_str(), found.copy_name.as_str()), ("b", "K1 (2)"));
         assert!(existing(&library, "K2", "", false).is_none(), "un bumper n'est pas une enceinte");
         assert_eq!(existing(&library, "K2", "L-Acoustics", true).unwrap().id, "d", "la marque a pu être changée");
-        let builtin = persistence::builtin_ids()[&Speakers][0].clone();
-        assert!(existing(&shelf(&[(Speakers, &builtin, "X", "")]), "X", "", false).is_none());
     }
 
     #[test]

@@ -1,0 +1,24 @@
+{
+  "id": "public-assis",
+  "name": "Public assis",
+  "family": "audience",
+  "matter": null,
+  "absorption": [
+    0.39,
+    0.57,
+    0.8,
+    0.94,
+    0.92,
+    0.87
+  ],
+  "scattering": [
+    0.2,
+    0.3,
+    0.45,
+    0.6,
+    0.7,
+    0.7
+  ],
+  "basis": "usual",
+  "note": "Sur fauteuils rembourrés, par m² au sol. Ordre de grandeur des tables d'acoustique. Diffusion estimée."
+}

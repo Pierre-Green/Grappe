@@ -59,7 +59,7 @@ const mics = computed<MicView[]>(() =>
     return { id: m.id, name: m.name, point: at, floor: under && under.floor <= m.z ? under.floor : 0, active: mic.value?.id === m.id };
   }),
 );
-/** Déplacer, tourner ou estomper un décor ne passe par aucun calcul : il se redessine d'ici. */
+/** Un objet 3D se redessine d'ici, sans attendre le calcul, qui n'en lit d'ailleurs pas tous. */
 const decor = computed(() => JSON.stringify(scene.value?.scenery ?? []));
 
 /** Position d'un objet ; pour une grappe, z est la hauteur du bumper. */

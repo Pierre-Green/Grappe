@@ -1,11 +1,11 @@
 // Relance le calcul à chaque modification du projet, des grappes qu'il montre ou
 // de la lecture. Un seul calcul à la fois (voir `coalesced`).
 
-import { computed, reactive, ref, shallowRef, watch, type Ref } from "vue";
+import { computed, onScopeDispose, reactive, ref, shallowRef, watch, type Ref } from "vue";
 import { api } from "@/lib/api";
 import { coalesced } from "@/lib/objects";
 import { footingAt, isOn } from "@/lib/surfaces";
-import type { AutofilterResult, BandSelection, Equipment, GainProposal, Layer, Point3, PointResponse, PredictionResult, Scene } from "@/lib/types";
+import type { AutofilterResult, BandSelection, Equipment, GainProposal, Layer, Point3, PointResponse, PredictionResult, Scene, WavesView } from "@/lib/types";
 
 /** Tiers d'octave proposés, Hz ; 0 = large bande. */
 export const BANDS_HZ = [
@@ -84,6 +84,10 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
     }
   });
 
+  /** Le calcul d'ondes : le dernier fini, tant qu'il vaut pour la scène, ou pourquoi il n'y en a pas. */
+  const waves = reactive<{ done: WavesView | null; error: string | null }>({ done: null, error: null });
+  const wavesId = computed(() => waves.done?.id ?? null);
+
   const refresh = coalesced(async () => {
     const current = scene.value;
     if (!current) {
@@ -92,7 +96,7 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
       return;
     }
     try {
-      const r = await api.computePrediction(equipped(current), band.value, display.spacingM, sliceId.value, filters.value);
+      const r = await api.computePrediction(equipped(current), band.value, display.spacingM, sliceId.value, filters.value, wavesId.value);
       // Scène fermée ou changée entre-temps : ce résultat n'est plus le bon.
       if (scene.value === current) {
         result.value = r;
@@ -113,7 +117,7 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
       return;
     }
     try {
-      const r = await api.computePointResponse(equipped(current), p, pointSurface.value, filters.value);
+      const r = await api.computePointResponse(equipped(current), p, pointSurface.value, filters.value, wavesId.value);
       if (scene.value === current && point.value) response.value = r;
     } catch {
       // Rien ne joue, ou scène invalide : `refresh` porte le message.
@@ -145,15 +149,57 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
   /** Ce que le calcul lit du projet : masquer, verrouiller ou ranger ne le relance pas. */
   const heard = computed(() => {
     if (!scene.value) return null;
-    const { layers, mics: _mics, scenery: _scenery, ...rest } = scene.value;
+    const { layers, mics: _mics, scenery, ...rest } = scene.value;
+    // D'un objet, le calcul lit la forme, la place et le matériau.
+    const solids = scenery
+      .filter((s) => s.materialId && s.enabled)
+      .map(({ name: _name, opacity: _opacity, wallMm, ...s }) => ({ ...s, hollow: wallMm !== null }));
     const cut = (list: Layer[], off: boolean): string[] =>
       list.flatMap((l) => (l.group ? cut(l.group.layers, off || !l.group.enabled) : off ? [l.id] : []));
-    return JSON.stringify([rest, cut(layers, false).sort()]);
+    return JSON.stringify([rest, solids, cut(layers, false).sort()]);
+  });
+  /** De quoi arrêter ou renvoyer le son. */
+  const wavesWanted = computed(() => {
+    const s = scene.value;
+    return !!s?.waves && s.phase === "real" && (s.groundMaterialId !== null || s.scenery.some((m) => m.materialId && m.enabled));
+  });
+  /** Ce que lit le calcul d'ondes ; `null` : il ne sert pas. */
+  const wavesKey = computed(() => {
+    if (!wavesWanted.value || !heard.value) return null;
+    // Les filtres suivent la target et l'autofilter ; les niveaux visés n'y changent rien.
+    return JSON.stringify([heard.value, parts.value, filters.value, sliceId.value, scene.value!.mics.map((m) => [m.x, m.y, m.z])]);
+  });
+  let waiting: ReturnType<typeof setTimeout> | undefined;
+  watch(
+    wavesKey,
+    (key) => {
+      clearTimeout(waiting);
+      waves.done = null;
+      waves.error = null;
+      void api.cancelWaves();
+      if (!key) return;
+      // On attend la fin d'un glissement ou d'une saisie.
+      waiting = setTimeout(async () => {
+        const current = scene.value;
+        if (!current) return;
+        try {
+          const done = await api.computeWaves(equipped(current), sliceId.value, filters.value);
+          if (wavesKey.value === key) waves.done = done;
+        } catch (e) {
+          if (wavesKey.value === key) waves.error = String(e);
+        }
+      }, 600);
+    },
+    { immediate: true },
+  );
+  onScopeDispose(() => {
+    clearTimeout(waiting);
+    void api.cancelWaves();
   });
   watch([heard, parts], refreshFilters, { immediate: true });
-  watch([heard, parts, filters, band, () => display.spacingM, sliceId], refresh, { immediate: true });
+  watch([heard, parts, filters, band, () => display.spacingM, sliceId, wavesId], refresh, { immediate: true });
   watch([heard, parts], refreshGains, { immediate: true });
-  watch([heard, parts, filters, point, pointSurface], refreshPoint);
+  watch([heard, parts, filters, point, pointSurface, wavesId], refreshPoint);
   watch(
     () => scene.value?.id,
     () => {
@@ -162,7 +208,7 @@ export function usePrediction(scene: Ref<Scene | null>, equipment: Ref<Equipment
     },
   );
 
-  return { display, result, error, answered, point, pointSurface, mic, probe, probeMic, againstTarget, response, autofilter, autofilterError, gains, filters, parts, heard };
+  return { display, result, error, answered, point, pointSurface, mic, probe, probeMic, againstTarget, response, autofilter, autofilterError, gains, filters, parts, heard, waves, wavesWanted };
 }
 
 export type Prediction = ReturnType<typeof usePrediction>;

@@ -3,6 +3,8 @@
 mod common;
 
 use glam::DVec3;
+use grappe_core::shape::{Shape, ShapeLibrary};
+use grappe_acoustics::Material;
 use grappe_acoustics::air::Atmosphere;
 use grappe_acoustics::scene::{Surface, SurfaceRole};
 use grappe_acoustics::{point_response, BalloonLibrary, BandSelection};
@@ -24,6 +26,8 @@ struct Catalog {
     clusters: Vec<Cluster>,
     settings: Settings,
     balloons: BalloonLibrary,
+    materials: Vec<Material>,
+    shapes: ShapeLibrary,
 }
 
 impl Catalog {
@@ -43,18 +47,20 @@ impl Catalog {
         }))
         .expect("grappe lisible");
         let speakers: Vec<SpeakerModel> = vec![
-            asset(include_str!("../../../src-tauri/assets/speakers/sa303-isophase.json")),
-            asset(include_str!("../../../src-tauri/assets/speakers/sa303-cca.json")),
+            asset(include_str!("../../../pieces/sa303/speakers/sa303-isophase.json")),
+            asset(include_str!("../../../pieces/sa303/speakers/sa303-cca.json")),
         ];
         Self {
             balloons: common::balloons(&speakers, &[]),
             speakers,
-            bumpers: vec![asset(include_str!("../../../src-tauri/assets/bumpers/sa303-bumper.json"))],
+            bumpers: vec![asset(include_str!("../../../pieces/sa303/bumpers/sa303-bumper.json"))],
             bars: vec![asset(include_str!(
-                "../../../src-tauri/assets/bumper-bars/sa303-bumper-bar.json"
+                "../../../pieces/sa303/bumper-bars/sa303-bumper-bar.json"
             ))],
             clusters: vec![cluster],
             settings: Settings::default(),
+            materials: vec![asset(include_str!("../../../src-tauri/assets/materials/beton.json"))],
+            shapes: ShapeLibrary::default(),
         }
     }
     fn ctx(&self) -> PredictionContext<'_> {
@@ -67,6 +73,9 @@ impl Catalog {
             targets: &[],
             cabinets: &[],
             balloons: &self.balloons,
+            materials: &self.materials,
+            shapes: &self.shapes,
+            waves: None,
         }
     }
 }
@@ -88,6 +97,7 @@ fn floor() -> Surface {
 
 fn scene(arrays: Vec<PlacedArray>) -> Scene {
     Scene {
+        ground_material_id: None, waves: false,
         clusters: vec![],
         equipment: Default::default(),
         layers: Vec::new(),
@@ -279,4 +289,65 @@ fn balloons_reach_the_map_of_an_array() {
         assert!(said.contains(expected), "« {expected} » manque dans :\n{said}");
     }
     assert!(!said.contains("horizontale supposée"), "le ballon importé la donne");
+}
+
+/// Un pavé de 10 m de large, 4 de haut et 1 d'épaisseur, écrit comme le fait `src/lib/glb.ts`.
+fn wall_file() -> Vec<u8> {
+    let corner = |i: usize| [[-5f32, 5.0][i & 1], [0.0, 4.0][i >> 1 & 1], [-0.5, 0.5][i >> 2]];
+    let quads = [[0u32, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]];
+    let index: Vec<u32> = quads.iter().flat_map(|[a, b, c, d]| [*a, *b, *c, *a, *c, *d]).collect();
+    let mut body: Vec<u8> = (0..8).flat_map(corner).flat_map(f32::to_le_bytes).collect();
+    let split = body.len();
+    body.extend(index.iter().flat_map(|i| i.to_le_bytes()));
+    // Deux couleurs : deux parties du même maillage.
+    let json = serde_json::json!({
+        "asset": { "version": "2.0" },
+        "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 }, "indices": 1 }, { "attributes": { "POSITION": 0 }, "indices": 2 }] }],
+        "accessors": [
+            { "bufferView": 0, "componentType": 5126, "count": 8, "type": "VEC3" },
+            { "bufferView": 1, "byteOffset": 0, "componentType": 5125, "count": 12, "type": "SCALAR" },
+            { "bufferView": 1, "byteOffset": 48, "componentType": 5125, "count": 24, "type": "SCALAR" }
+        ],
+        "bufferViews": [{ "byteOffset": 0 }, { "byteOffset": split }]
+    });
+    let mut json = serde_json::to_vec(&json).unwrap();
+    json.resize(json.len().next_multiple_of(4), b' ');
+    let word = |v: usize| (v as u32).to_le_bytes();
+    let head = [*b"glTF", word(2), word(28 + json.len() + body.len()), word(json.len()), *b"JSON"].concat();
+    [head, json, word(body.len()).to_vec(), b"BIN\0".to_vec(), body].concat()
+}
+
+/// Un mur en béton et un sol, posés dans un projet, renvoient le son ; coupés ou sans matériau, non.
+#[test]
+fn the_ground_and_the_objects_of_a_project_send_sound_back() {
+    let mut c = Catalog::new();
+    c.shapes.shapes.insert("mur".into(), Shape::read(&wall_file(), 1000.0).unwrap().into());
+    let mut s = scene(vec![array("a", 0.0)]);
+    let level = |s: &Scene, c: &Catalog| {
+        let maps = predict(s, BAND, 2.0, None, None, &c.ctx()).unwrap().maps;
+        (maps.reference_db.unwrap(), maps.assumptions.join("\n"))
+    };
+    let (dry, said) = level(&s, &c);
+    assert!(said.contains("Champ direct seul"));
+
+    s.ground_material_id = Some("beton".into());
+    let (ground, said) = level(&s, &c);
+    assert!(ground > dry + 0.5 && said.contains("le sol (Béton)"), "{dry} puis {ground}");
+
+    s.scenery = serde_json::from_value(serde_json::json!([{
+        "id": "mur", "name": "Mur", "file": "", "unitMm": 1000.0, "tiltDeg": [90.0, 0.0],
+        "x": 46.0, "y": 0.0, "z": 0.0, "azimuthDeg": 0.0, "opacity": 1.0
+    }]))
+    .unwrap();
+    // Sans matériau : un simple décor.
+    assert_eq!(level(&s, &c).0, ground);
+    s.scenery[0].material_id = Some("beton".into());
+    let (wall, said) = level(&s, &c);
+    assert!(wall > ground && said.contains("6 faces"), "{ground} puis {wall}");
+    s.scenery[0].enabled = false;
+    assert_eq!(level(&s, &c).0, ground);
+
+    c.materials.clear();
+    let (lost, said) = level(&s, &c);
+    assert!(lost == dry && said.contains("son matériau a été supprimé"));
 }

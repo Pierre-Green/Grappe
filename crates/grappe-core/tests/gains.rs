@@ -13,7 +13,7 @@ use serde_json::{json, Value};
 
 macro_rules! asset {
     ($path:literal) => {
-        serde_json::from_str(include_str!(concat!("../../../src-tauri/assets/", $path))).unwrap()
+        serde_json::from_str(include_str!(concat!("../../../", $path))).unwrap()
     };
 }
 
@@ -30,16 +30,19 @@ fn with<T>(run: impl FnOnce(&PredictionContext) -> T) -> T {
         "massKg": 80.0, "bandHz": [30.0, 100.0], "coverageHorizontalDeg": 360.0, "coverageVerticalDeg": 360.0
     }))
     .unwrap();
-    let (speakers, cabinets) = ([asset!("speakers/sa303-isophase.json"), asset!("speakers/sa303-cca.json")], [sub]);
+    let (speakers, cabinets) = ([asset!("pieces/sa303/speakers/sa303-isophase.json"), asset!("pieces/sa303/speakers/sa303-cca.json")], [sub]);
     run(&PredictionContext {
         clusters: &clusters,
         speakers: &speakers,
-        bumpers: &[asset!("bumpers/sa303-bumper.json")],
-        bumper_bars: &[asset!("bumper-bars/sa303-bumper-bar.json")],
+        bumpers: &[asset!("pieces/sa303/bumpers/sa303-bumper.json")],
+        bumper_bars: &[asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json")],
         settings: &Settings::default(),
-        targets: &[asset!("targets/techno.json")],
+        targets: &[asset!("src-tauri/assets/targets/techno.json")],
         cabinets: &cabinets,
         balloons: &common::balloons(&speakers, &cabinets),
+        materials: &[],
+        shapes: &Default::default(),
+        waves: None,
     })
 }
 

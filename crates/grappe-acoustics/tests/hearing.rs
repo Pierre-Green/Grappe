@@ -29,7 +29,7 @@ fn cabinet(id: &str, azimuth_deg: f64, elevation_deg: f64, r: f64, delay_s: f64)
 fn scene(cabinets: Vec<PlacedSystem<'_>>) -> SoundScene<'_> {
     SoundScene {
         name: "essai", atmosphere: Atmosphere::default(), phase: Default::default(), surfaces: Default::default(), autofilter: Default::default(), target: None,
-        arrays: Vec::new(), cabinets, playing: Vec::new(), problems: &[],
+        arrays: Vec::new(), cabinets, playing: Vec::new(), problems: Vec::new(), reflections: Default::default(), solids: Vec::new(), waves: None,
     }
 }
 

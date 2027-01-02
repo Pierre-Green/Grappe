@@ -17,7 +17,7 @@ export interface LayerNode {
   layer: Layer;
   kind: ObjectKind | "group";
   name: string;
-  /** Faux pour un micro ou un décor, que le calcul ne lit pas, et un groupe qui n'a que cela. */
+  /** Faux pour un micro ou un décor sans matériau, que le calcul ne lit pas, et un groupe qui n'a que cela. */
   acoustic: boolean;
   /** Du plus haut au plus proche. */
   parents: string[];
@@ -96,7 +96,8 @@ export function useLayers(scene: Ref<Scene | null>) {
   const counts = (layer: Layer): boolean => {
     if (layer.group) return layer.group.layers.length === 0 || layer.group.layers.some(counts);
     const found = objects.value.get(layer.id);
-    return !!found && "enabled" in found.object;
+    if (!found || !("enabled" in found.object)) return false;
+    return !("materialId" in found.object) || found.object.materialId !== null;
   };
   /** Tout l'arbre, dans l'ordre de la liste. */
   const nodes = computed(() => {

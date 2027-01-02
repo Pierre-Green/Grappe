@@ -1,4 +1,4 @@
-import type { Scene, TargetGroup, CabinetModel } from "./acoustics";
+import type { Scene, TargetGroup, CabinetModel, Material } from "./acoustics";
 import type { SpeakerData } from "./loudspeaker";
 import type { BumperBarModel, BumperModel, SpeakerModel } from "./rigging";
 
@@ -38,6 +38,7 @@ export interface Equipment {
   adapters: AdapterModel[];
   cabinets: CabinetModel[];
   targets: TargetGroup[];
+  materials: Material[];
   folders: Folder[];
 }
 

@@ -17,7 +17,7 @@ use serde_json::{json, Value};
 
 macro_rules! asset {
     ($path:literal) => {
-        serde_json::from_str(include_str!(concat!("../../../src-tauri/assets/", $path))).unwrap()
+        serde_json::from_str(include_str!(concat!("../../../", $path))).unwrap()
     };
 }
 
@@ -35,7 +35,7 @@ fn models() -> Vec<CabinetModel> {
 
 /// Un sub qui se vole : la caisse et le perçage de la CCA, sans guide.
 fn flown_sub() -> SpeakerModel {
-    let mut raw: Value = asset!("speakers/sa303-cca.json");
+    let mut raw: Value = asset!("pieces/sa303/speakers/sa303-cca.json");
     raw["id"] = json!("flown-sub");
     raw["acoustics"]["direct"] = json!({ "kind": "subwoofer", "bandHz": [30.0, 90.0] });
     let mut below = raw["compatibleBelow"][0].clone();
@@ -54,7 +54,7 @@ fn mixed_cluster() -> Cluster {
 }
 
 fn bumper() -> BumperModel {
-    let mut raw: Value = asset!("bumpers/sa303-bumper.json");
+    let mut raw: Value = asset!("pieces/sa303/bumpers/sa303-bumper.json");
     let accepts = json!({ "speakerModelId": "flown-sub", "flown": true, "stacked": true });
     raw["compatibleSpeakers"].as_array_mut().unwrap().push(accepts);
     serde_json::from_value(raw).unwrap()
@@ -90,16 +90,19 @@ fn scene(arrays: Value, cabinets: Value) -> Scene {
 }
 
 fn with<T>(clusters: &[Cluster], run: impl FnOnce(&PredictionContext) -> T) -> T {
-    let (speakers, cabinets) = ([asset!("speakers/sa303-isophase.json"), asset!("speakers/sa303-cca.json"), flown_sub()], models());
+    let (speakers, cabinets) = ([asset!("pieces/sa303/speakers/sa303-isophase.json"), asset!("pieces/sa303/speakers/sa303-cca.json"), flown_sub()], models());
     run(&PredictionContext {
         clusters,
         speakers: &speakers,
         bumpers: &[bumper()],
-        bumper_bars: &[asset!("bumper-bars/sa303-bumper-bar.json")],
+        bumper_bars: &[asset!("pieces/sa303/bumper-bars/sa303-bumper-bar.json")],
         settings: &Settings::default(),
-        targets: &[asset!("targets/techno.json")],
+        targets: &[asset!("src-tauri/assets/targets/techno.json")],
         cabinets: &cabinets,
         balloons: &common::balloons(&speakers, &cabinets),
+        materials: &[],
+        shapes: &Default::default(),
+        waves: None,
     })
 }
 

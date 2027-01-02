@@ -1,5 +1,5 @@
 //! Commande `gll` : ce que contiennent des GLL, une ligne de JSON par fichier. Lancée par
-//! `scripts/gll.mjs`, qui l'écrit dans les manifests.
+//! `scripts/online.mjs`, qui l'écrit dans les manifests.
 
 use grappe_acoustics::gll::{Gll, Model};
 use serde::Serialize;

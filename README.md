@@ -21,8 +21,15 @@ prédire le son et régler les filtres.
   et *Écouter* s'y place ; les deux suivent quand on le déplace. Clic droit sur une surface, *Poser
   un micro ici*, ou *Garder en micro* sur la courbe d'un point cliqué.
 - **Modèles 3D** : *Ajouter* › *Modèle 3D* importe une scène, un pont ou une salle en GLB, OBJ, STL
-  ou 3MF. Le projet en embarque une copie allégée. C'est un décor : il n'arrête ni ne réfléchit le
-  son.
+  ou 3MF. Le projet en embarque une copie allégée. On dit de quel matériau il est fait, et s'il est plein
+  ou creux : ses faces planes de 1 m² et plus renvoient alors le son. Sans le calcul d'ondes, il n'arrête pas
+  le son direct.
+- **Sol** : dans les réglages du projet, son matériau dit ce qu'il renvoie. Sans matériau, le
+  calcul reste en champ libre. Une réflexion rebondit une fois, ou deux si l'un des rebonds est au
+  sol.
+- **Calcul d'ondes dans le grave** : dans les réglages du projet. Jusqu'à 175 Hz, le son contourne
+  les objets, résonne dans une salle et traverse les parois légères. Il tourne sur la carte
+  graphique, même intégrée, ou à défaut sur le processeur, et se relance après chaque changement.
 - **Vue d'accueil** : un clic droit sur la maison du cube de vue garde la vue actuelle comme
   accueil du projet, sur cet ordinateur. Le projet s'ouvre alors dessus.
 - **Écouter** : dans la salle, ce mode joue un morceau comme il sonne à la place
@@ -32,8 +39,8 @@ prédire le son et régler les filtres.
 - **Panneaux** : la salle s'ouvre sans ses réglages, pour laisser la place à la 3D. Les
   boutons aux deux bouts de l'en-tête, ou le menu Présentation, affichent et masquent
   les côtés ; dans les calques, un double-clic renomme.
-- **Bibliothèque** : le matériel (enceintes, bumpers, barres de déport), les targets et les
-  sons à écouter (WAV, AIFF, FLAC, MP3), dans sa fenêtre : bouton de l'en-tête ou menu Outils.
+- **Bibliothèque** : le matériel (enceintes, bumpers, barres de déport), les targets, les
+  matériaux et les sons à écouter (WAV, AIFF, FLAC, MP3), dans sa fenêtre : bouton de l'en-tête ou menu Outils.
   Un onglet pour chacun. Le matériel se range par marque, et se filtre par type.
   *Ajouter une source* ouvre le même navigateur, réduit à ce qui se pose dans la
   salle, grappes du projet comprises. Chaque ligne a sa vignette 3D, et l'aperçu se fait tourner.
@@ -52,11 +59,11 @@ prédire le son et régler les filtres.
 Une grappe appartient à son projet : la modifier ne change aucun autre projet. Pour
 en réutiliser une, on la reprend d'un autre projet, en copie. L'accastillage de la
 SA303 se dimensionne dans `projects/Dimensionnement accastillage SA303.grappe` ; des
-tests lisent ce fichier. Tout s'enregistre de soi-même dans un projet : dans son fichier, ou dans
-le dossier de l'application tant qu'il n'en a pas. Ctrl+Z et
+tests lisent ce fichier. Un projet a toujours son fichier, choisi dès sa création, et tout s'y
+enregistre de soi-même. Ctrl+Z et
 Ctrl+Y (⌘ sur Mac) annulent et rétablissent, tant qu'on reste sur la page.
 
-Un projet emporte tout son matériel : fiches, accroche, targets, mesures et modèles 3D.
+Un projet emporte tout son matériel : fiches, accroche, targets, matériaux, mesures et modèles 3D.
 Les morceaux à écouter n'en font pas partie : ils restent sur l'ordinateur, pour tous les projets.
 Il s'ouvre et se calcule donc pareil partout, sans toucher à la bibliothèque. Si
 celle-ci a une autre version d'une pièce, l'application propose la mise à jour. Format
@@ -72,24 +79,33 @@ avec son ballon mesuré et son modèle 3D, et ses cadres deviennent des bumpers.
 donner son ballon à une fiche existante. Ce qui est repris et ce qui ne l'est pas :
 [docs/format-gll.md](docs/format-gll.md).
 
-Les GLL rangés dans [`gll`](gll/README.md) se téléchargent depuis la bibliothèque, « GLL en
-ligne ». L'application lit ce dossier au tag de sa propre version : une nouvelle version de Grappe
-apporte les mises à jour des constructeurs. Sans Internet, seule cette liste manque.
+Aucune enceinte n'est livrée dans l'application. Le bouton « Télécharger… » de la bibliothèque
+montre dans une même fenêtre les GLL des constructeurs ([`gll`](gll/README.md)) et les graines, des
+pièces entières comme la SA303 ([`grains`](grains/README.md)), avec leur provenance. L'application
+lit ces dossiers au tag de sa propre version : une nouvelle version de Grappe apporte les mises à
+jour. Sans Internet, seule cette liste manque.
+
+Fichier › *Projets d'exemple…* lit de la même façon ceux de [`projects`](projects/README.md), et en
+enregistre une copie où l'on veut.
 
 ## Organisation du code
 
 | Dossier | Rôle |
 | --- | --- |
 | `crates/grappe-rigging` | La statique : pièces qui s'accrochent, efforts d'une grappe, vérifications, exports Ansys et cadre |
-| `crates/grappe-acoustics` | Le son : prédiction, autofilter, gains, targets, critères WST |
+| `crates/grappe-acoustics` | Le son : prédiction, autofilter, gains, targets, matériaux, critères WST |
+| `crates/grappe-wave` | Le calcul d'ondes dans le grave, sur carte graphique (wgpu) ou processeur |
 | `crates/grappe-loudspeaker` | Le dossier d'une enceinte : relevés binaires, import, directivité |
 | `crates/grappe-measure` | L'assistant de mesure : sweep, réponse impulsionnelle, plan du banc, prises |
 | `crates/grappe-playback` | Jouer un morceau à travers les réponses d'une place : rééchantillonnage, convolution, limiteur |
 | `crates/grappe-core` | Les fiches complètes, les projets, les fichiers `.grappe` et `.grain`, et le pont entre statique et son |
 | `crates/grain-format` | Une proposition plus complète du format, dont l'application ne lit que les ballons ([spec](docs/grain/spec-0.1.md)) |
 | `crates/grappe-cli` | Mis de côté : les commandes de `grain-format`, et la somme complexe de ballons mesurés (`grappe-acoustics`) |
-| `grains` | Les éléments SA303 au format Grain, à empaqueter |
+| `docs/grain/sa303` | Les éléments SA303 au format de cette spec, à empaqueter |
+| `pieces/sa303` | Les fiches, relevés et modèle 3D de la SA303 : les tests les lisent, et sa graine en est faite |
+| `grains` | Les graines proposées en ligne, par marque et par version ([mode d'emploi](grains/README.md)) |
 | `gll` | Les GLL des constructeurs proposés en ligne, par marque et par version ([mode d'emploi](gll/README.md)) |
+| `projects` | Les projets d'exemple proposés en ligne ([mode d'emploi](projects/README.md)) |
 | `src-tauri` | Commandes, fichiers JSON de l'utilisateur, catalogue livré (`assets`) |
 | `src/components/project` | L'espace de travail |
 | `src/components/cluster-editor` | Montage d'une grappe : formulaire, accroche, enceintes |
@@ -106,7 +122,8 @@ Chaque domaine se compile et se teste seul, par exemple `cargo test -p grappe-ri
 grappe-rigging      ne dépend d'aucun autre
 grappe-loudspeaker  ne dépend d'aucun autre
 grappe-measure      → grappe-loudspeaker
-grappe-acoustics    → grappe-loudspeaker
+grappe-wave         ne dépend d'aucun autre
+grappe-acoustics    → grappe-loudspeaker, grappe-wave
 grappe-playback     ne dépend d'aucun autre
 grappe-core         → réunit la statique, les enceintes et le son
 ```
@@ -141,7 +158,7 @@ pnpm build
 Fabriquer, vérifier et décrire un fichier `.grain` :
 
 ```bash
-cargo run -p grappe-cli --bin grain -- pack grains/sa303
+cargo run -p grappe-cli --bin grain -- pack docs/grain/sa303/sa303
 ```
 
 ```bash
@@ -190,8 +207,7 @@ Windows demandent une confirmation.
 
 Une pièce en cours de saisie s'enregistre même si ses cotes ne ferment pas, mais le
 solveur refuse alors toute grappe qui l'utilise (`check_joint`, `check_closure`).
-Pour livrer une pièce avec le logiciel, voir
-[src-tauri/assets/README.md](src-tauri/assets/README.md).
+Pour proposer une pièce en ligne, voir [grains/README.md](grains/README.md).
 
 ## Limites connues
 
@@ -204,9 +220,13 @@ Pour livrer une pièce avec le logiciel, voir
   pas mesurée : un retard trouvé ici est un point de départ, à vérifier sur place.
 - Les montages de subs (endfire, gradient, cardioïde retourné, en ligne ou en arc) supposent des
   caisses omnidirectionnelles et sans masquage : l'arrière s'annule mieux ici qu'en vrai.
-- L'écoute suit la prédiction : champ direct seul, enceintes supposées plates. Chaque
-  source reçoit L et R selon son matriçage ; les cartes, elles, supposent le même signal
-  partout. On écoute tourné vers la scène, sans suivi de tête et sans réverbération.
+- Le calcul d'ondes s'arrête à 175 Hz, plus bas si la scène est très étendue, et demande la phase
+  réelle. Sous 125 Hz, l'absorption des matériaux est supposée la même qu'à 125 Hz, sauf celle d'un
+  sol poreux. Une caisse n'y arrête pas le son. L'écoute, l'autofilter et les gains proposés gardent
+  le calcul rapide.
+- L'écoute suit la prédiction : champ direct et premières réflexions, sans réverbération, enceintes
+  supposées plates. Chaque source reçoit L et R selon son matriçage ; les cartes, elles,
+  supposent le même signal partout. On écoute tourné vers la scène, sans suivi de tête et sans réverbération.
   Au casque, la tête est celle d'un mannequin (KU100), rendue symétrique : ce n'est pas celle
   de l'auditeur, et l'avant peut encore se confondre avec l'arrière. Ce qui est au milieu
   arrive pareil aux deux oreilles et risque de rester dans la tête. Une sphère, l'ancien
@@ -227,7 +247,8 @@ Copyright (C) 2026 les auteurs de Grappe.
 | L'application et les moteurs de calcul | [AGPL-3.0 ou ultérieure](LICENSE) : une version modifiée, même proposée en ligne, doit publier son code |
 | `crates/grain-format` et les schémas JSON | [MPL-2.0](crates/grain-format/LICENSE) : utilisable dans tout logiciel, les fichiers modifiés restent ouverts |
 | La tête mesurée (`crates/grappe-acoustics/data`), de l'université de York | [Apache 2.0](crates/grappe-acoustics/data/NOTICE.md) : à citer |
+| La police [Geist](https://github.com/vercel/geist-font), livrée dans l'application | SIL OFL 1.1 |
 | Le texte de la spec Grain | [CC BY 4.0](docs/grain/LICENSE) |
 
-Les données de la SA303 (`grains`, `src-tauri/assets`, `projects` : cotes, modèles 3D,
+Les données de la SA303 (`pieces/sa303`, `grains`, `docs/grain/sa303`, `projects` : cotes, modèles 3D,
 relevés) ne sont couvertes par aucune de ces licences : tous droits réservés.

@@ -120,7 +120,7 @@ export interface Mic {
   z: number;
 }
 
-/** Un modèle 3D posé pour le décor : aucun calcul ne le lit. */
+/** Un modèle 3D posé dans la salle : décor, mur, bâtiment. Avec un matériau, il renvoie le son. */
 export interface Scenery {
   id: string;
   name: string;
@@ -136,6 +136,44 @@ export interface Scenery {
   azimuthDeg: number;
   /** De 0 à 1. */
   opacity: number;
+  /** `null` : un simple décor. */
+  materialId: string | null;
+  /** Épaisseur des parois d'un objet creux, mm ; `null` : plein. */
+  wallMm: number | null;
+  enabled: boolean;
+}
+
+/** La matière d'un obstacle, sans son épaisseur : c'est l'objet qui la donne. */
+export type Matter = {
+  densityKgM3: number;
+  /** Proposée pour les parois d'un objet creux, mm. */
+  thicknessMm: number;
+} & (
+  | { kind: "solid"; soundSpeedMS: number; lossFactor: number }
+  /** Pa·s/m² */
+  | { kind: "porous"; flowResistivity: number }
+);
+
+export interface Material {
+  id: string;
+  name: string;
+  family: "masonry" | "wood" | "metal" | "glass" | "membrane" | "absorber" | "ground" | "audience" | "other";
+  /** `null` : inconnue. */
+  matter: Matter | null;
+  /** De 0 à 1, par octave de 125 Hz à 4 kHz. */
+  absorption: number[];
+  scattering: number[];
+  /** D'où viennent les chiffres de la surface. */
+  basis: "measured" | "usual" | "estimated";
+  note: string;
+}
+
+/** Une paroi d'une épaisseur donnée. */
+export interface Wall {
+  massKgM2: number;
+  bandsHz: number[];
+  /** Ce que le son perd en la traversant, dB. */
+  throughDb: number[];
 }
 
 export interface TargetCurve {
@@ -176,6 +214,10 @@ export interface Scene {
   id: string;
   name: string;
   atmosphere: Atmosphere;
+  /** Le matériau du sol, plat à l'altitude 0 ; `null` : il ne renvoie rien. */
+  groundMaterialId: string | null;
+  /** Le grave se calcule comme une onde. */
+  waves: boolean;
   phase: Phase;
   /** Les montages du projet, posés dans la salle ou non. */
   clusters: Cluster[];
@@ -214,10 +256,23 @@ interface ListedProject {
 export interface ProjectList {
   /** Fichiers, par leur chemin. */
   recent: ListedProject[];
-  drafts: ListedProject[];
   opened: boolean;
-  /** Le projet ouvert n'a pas de fichier. */
-  draft: boolean;
+}
+
+/** Projets que l'application gardait sans fichier. */
+export interface MovedDrafts {
+  files: { id: string; path: string }[];
+  problems: string[];
+}
+
+/** Un projet d'exemple, à télécharger. */
+export interface ExampleProject {
+  id: string;
+  name: string;
+  description: string;
+  bytes: number;
+  /** Les enceintes qu'il utilise. */
+  speakers: string[];
 }
 
 /** Gain qui amène une source à la target dans sa zone. */
@@ -391,6 +446,16 @@ export interface AutofilterResult {
   levelChangeDb: number;
   target: TargetReport | null;
   caps: CapReport[];
+}
+
+/** Un calcul d'ondes fini. */
+export interface WavesView {
+  /** À donner aux cartes et à la réponse de la même scène. */
+  id: number;
+  engine: string;
+  topHz: number;
+  tookS: number;
+  cutShort: boolean;
 }
 
 export interface PointResponse {

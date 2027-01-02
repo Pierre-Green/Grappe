@@ -13,14 +13,14 @@ use std::io::Cursor;
 
 macro_rules! assets {
     ($path:literal) => {
-        concat!("../../../src-tauri/assets/", $path)
+        concat!("../../../", $path)
     };
 }
 
 type Raw = (Vec<Mic>, Levels);
 
 fn sheet(cca: bool) -> SpeakerAcousticsModel {
-    let raw = if cca { include_str!(assets!("speakers/sa303-cca.json")) } else { include_str!(assets!("speakers/sa303-isophase.json")) };
+    let raw = if cca { include_str!(assets!("pieces/sa303/speakers/sa303-cca.json")) } else { include_str!(assets!("pieces/sa303/speakers/sa303-isophase.json")) };
     let sheet: serde_json::Value = serde_json::from_str(raw).unwrap();
     serde_json::from_value(sheet["acoustics"].clone()).unwrap()
 }
@@ -35,14 +35,14 @@ macro_rules! set {
 /// Le dossier livré, sa coupe verticale et l'horizontale.
 fn shipped(cca: bool) -> (SpeakerData, [Raw; 2]) {
     let (json, sets) = if cca {
-        (include_str!(assets!("speaker-data/sa303-cca/speaker.json")), [
-            set!("speaker-data/sa303-cca/measurements/guide-20deg-vertical.set"),
-            set!("speaker-data/sa303-cca/measurements/guide-isophase-horizontal.set"),
+        (include_str!(assets!("pieces/sa303/speaker-data/sa303-cca/speaker.json")), [
+            set!("pieces/sa303/speaker-data/sa303-cca/measurements/guide-20deg-vertical.set"),
+            set!("pieces/sa303/speaker-data/sa303-cca/measurements/guide-isophase-horizontal.set"),
         ])
     } else {
-        (include_str!(assets!("speaker-data/sa303-isophase/speaker.json")), [
-            set!("speaker-data/sa303-isophase/measurements/guide-isophase-vertical.set"),
-            set!("speaker-data/sa303-isophase/measurements/guide-isophase-horizontal.set"),
+        (include_str!(assets!("pieces/sa303/speaker-data/sa303-isophase/speaker.json")), [
+            set!("pieces/sa303/speaker-data/sa303-isophase/measurements/guide-isophase-vertical.set"),
+            set!("pieces/sa303/speaker-data/sa303-isophase/measurements/guide-isophase-horizontal.set"),
         ])
     };
     (serde_json::from_str(json).unwrap(), sets)

@@ -13,13 +13,7 @@ import type { BuiltinIds } from "@/lib/types";
  * donc un seul chargement suffit.
  */
 export const useBuiltinsStore = defineStore("builtins", () => {
-  const ids = ref<BuiltinIds>({
-    speakers: [],
-    bumpers: [],
-    bumperBars: [],
-    targets: [],
-    cabinets: [],
-  });
+  const ids = ref<BuiltinIds>({});
   const loaded = ref(false);
 
   async function fetchOnce() {
@@ -28,8 +22,9 @@ export const useBuiltinsStore = defineStore("builtins", () => {
     loaded.value = true;
   }
 
-  const isBuiltin = (kind: keyof BuiltinIds, id: string) => ids.value[kind].includes(id);
+  const isBuiltin = (kind: keyof BuiltinIds, id: string) => (ids.value[kind]?.includes(id) ?? false);
   const isTarget = (id: string) => isBuiltin("targets", id);
+  const isMaterial = (id: string) => isBuiltin("materials", id);
 
-  return { fetchOnce, isBuiltin, isTarget };
+  return { fetchOnce, isBuiltin, isTarget, isMaterial };
 });

@@ -9,8 +9,8 @@ import { usePanels, viewOf } from "./usePanels";
 import { useUpdate } from "./useUpdate";
 
 export type ProjectCommand =
-  | { kind: "new" | "open" | "asked" | "save" | "saveAs" | "settings" | "delete" }
-  | { kind: "recent" | "draft"; id: string };
+  | { kind: "new" | "open" | "asked" | "save" | "saveAs" | "settings" | "examples" }
+  | { kind: "recent"; id: string };
 
 /** Demande en attente : la page du projet n'est peut-être pas encore affichée. */
 const pending = shallowRef<ProjectCommand | null>(null);

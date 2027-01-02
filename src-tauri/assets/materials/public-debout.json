@@ -1,0 +1,24 @@
+{
+  "id": "public-debout",
+  "name": "Public debout",
+  "family": "audience",
+  "matter": null,
+  "absorption": [
+    0.15,
+    0.35,
+    0.65,
+    0.9,
+    0.95,
+    0.95
+  ],
+  "scattering": [
+    0.2,
+    0.3,
+    0.45,
+    0.6,
+    0.7,
+    0.7
+  ],
+  "basis": "estimated",
+  "note": "Foule dense, par m² au sol. Estimation : aucune mesure derrière ces chiffres."
+}

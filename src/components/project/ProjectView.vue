@@ -27,8 +27,9 @@ import LevelLegend from "./overlays/LevelLegend.vue";
 import ListeningBar from "./overlays/ListeningBar.vue";
 import PointSpectrum from "./overlays/PointSpectrum.vue";
 import AddSourceDialog from "./panels/AddSourceDialog.vue";
-import DeleteProjectDialog from "./panels/DeleteProjectDialog.vue";
+import ExamplesDialog from "./panels/ExamplesDialog.vue";
 import ImportClustersDialog from "./panels/ImportClustersDialog.vue";
+import MovedNotice from "./panels/MovedNotice.vue";
 import ObjectTree from "./panels/ObjectTree.vue";
 import SidePanel from "./panels/SidePanel.vue";
 import SceneCanvas from "./viewer/SceneCanvas.vue";
@@ -55,13 +56,12 @@ shareLoadsProject(() => {
   // Le projet se charge : rien à dire d'ici là.
   if (!loaded.value) return undefined;
   if (!scene.value) return null;
-  const { name, clusters } = scene.value;
-  return { name: project.path.value ? fileName(project.path.value) : name, clusters, equipment: project.equipment.value };
+  return { name: fileName(project.path.value!), clusters: scene.value.clusters, equipment: project.equipment.value };
 });
 const { objectMenu } = useProjectMenus(context);
 provideEditor(mount.editor);
 useLayerShortcuts(project, () => page.value === "room");
-const { confirmingDelete } = useProjectCommands(project, layout);
+const { examples } = useProjectCommands(project, layout);
 
 const { result, error } = prediction;
 const { active: listens } = listening;
@@ -74,7 +74,8 @@ onMounted(project.init);
 
 <template>
   <div class="relative flex h-full">
-    <DeleteProjectDialog v-model:open="confirmingDelete" />
+    <ExamplesDialog v-model:open="examples" />
+    <MovedNotice class="absolute top-3 left-1/2 z-10 -translate-x-1/2" />
     <template v-if="scene">
       <AddSourceDialog />
       <ImportClustersDialog />
@@ -156,6 +157,7 @@ onMounted(project.init);
           <div class="flex gap-2">
             <Button @click="project.create">Nouveau projet</Button>
             <Button variant="outline" @click="project.pick">Ouvrir…</Button>
+            <Button variant="outline" @click="examples = true">Projets d'exemple…</Button>
           </div>
           <p v-if="projectError" role="alert" class="text-destructive">{{ projectError }}</p>
         </template>

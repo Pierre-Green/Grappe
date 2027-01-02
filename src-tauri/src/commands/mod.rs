@@ -3,6 +3,7 @@
 
 pub mod acoustics;
 pub mod editor;
+pub mod examples;
 pub mod gll;
 pub mod library;
 pub mod listening;
@@ -14,6 +15,7 @@ pub mod project;
 pub mod rigging;
 pub mod sounds;
 pub mod update;
+pub mod waves;
 
 use serde::Serialize;
 use tauri::AppHandle;

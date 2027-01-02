@@ -184,17 +184,19 @@ export type PartKind = "speakers" | "cabinets" | "bumpers" | "bumperBars";
 
 /** Un fichier du dossier de données que le logiciel ne sait pas lire. */
 export interface Unreadable {
-  kind: PartKind | "scenes" | "targets" | "sounds";
+  kind: PartKind | "scenes" | "targets" | "materials" | "sounds";
   path: string;
   reason: string;
 }
 
+/** Une famille que le logiciel ne livre pas est absente : les enceintes, par exemple. */
 export interface BuiltinIds {
-  speakers: string[];
-  bumpers: string[];
-  bumperBars: string[];
-  targets: string[];
-  cabinets: string[];
+  speakers?: string[];
+  bumpers?: string[];
+  bumperBars?: string[];
+  targets?: string[];
+  materials?: string[];
+  cabinets?: string[];
 }
 
 export interface Cluster {
